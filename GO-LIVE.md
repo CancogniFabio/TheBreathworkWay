@@ -55,12 +55,15 @@ Il dominio è già su GreenGeeks (server LiteSpeed, come il WordPress di oggi): 
 I file di WordPress restano nella cartella ma non si aprono più (.htaccess: index.html prima di index.php, PHP bloccato). Si cancellano dopo qualche settimana.
 
 Fabio:
-- [ ] Backup completo di WordPress in cPanel (file e database) e Purge All di LiteSpeed Cache
-- [ ] cPanel > Domains: cartella del sito (document root) di thebreathworkway.com
-- [ ] cPanel > FTP Accounts: account solo per quella cartella
-- [ ] GitHub > repo > Settings > Secrets and variables > Actions: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-Claude, dopo:
-- [ ] Avviare la pubblicazione, provare https://, www, senza www, 404, vecchi indirizzi, moduli, italiano
+- [x] Backup: JetBackup di GreenGeeks, copie automatiche ogni notte; Purge All di LiteSpeed Cache
+- [x] Cartella del sito: /home/essent42/public_html/thebreathworkway (server ams204.greengeeks.net)
+- [x] FTP account deploy@thebreathworkway.com solo per quella cartella
+- [x] Secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD nel repo
+- [x] 1 dic 2026: SITO ONLINE. Verificati https, http e senza www (-> https://www.), pagine EN e IT, /offerings/ e vecchi indirizzi (301), 404, sitemap, robots, wp-login (410), immagini e font
+Dopo:
+- [ ] Google Search Console: verificare il dominio e inviare https://www.thebreathworkway.com/sitemap.xml
+- [ ] Provare i moduli (Contatti, Book this session) con un invio vero
+- [ ] Tra qualche settimana: cancellare i file di WordPress dalla cartella (prima un ultimo backup)
 - [ ] Email del dominio: non toccare i record MX quando si sposta il DNS
 - [ ] SSL attivo su GreenGeeks prima di cambiare il DNS
 - [ ] Caricare `dist/` in public_html, provare https://, www, 404 e qualche vecchio indirizzo
