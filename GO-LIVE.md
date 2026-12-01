@@ -48,7 +48,19 @@ Obiettivo: modulo normale che manda un'email a Fabio, poi eventualmente anche a 
 - [ ] Portogallo: link al Livro de Reclamações Eletrónico, informazioni sulla risoluzione alternativa delle controversie, dati aziendali (nome, NIF, indirizzo) nel footer o nei Termini
 - [ ] Registration Form della cerimonia: contiene dati sanitari, serve consenso esplicito e conservazione sicura
 
-## Il giorno del passaggio
+## Il giorno del passaggio (preparato il 1 dic 2026)
+Pubblicazione automatica: `.github/workflows/deploy.yml` crea dist/ e la carica via FTP a ogni push su main.
+Parte solo quando nei Secrets del repo ci sono FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
+Il dominio è già su GreenGeeks (server LiteSpeed, come il WordPress di oggi): niente cambio DNS, email intatta.
+I file di WordPress restano nella cartella ma non si aprono più (.htaccess: index.html prima di index.php, PHP bloccato). Si cancellano dopo qualche settimana.
+
+Fabio:
+- [ ] Backup completo di WordPress in cPanel (file e database) e Purge All di LiteSpeed Cache
+- [ ] cPanel > Domains: cartella del sito (document root) di thebreathworkway.com
+- [ ] cPanel > FTP Accounts: account solo per quella cartella
+- [ ] GitHub > repo > Settings > Secrets and variables > Actions: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+Claude, dopo:
+- [ ] Avviare la pubblicazione, provare https://, www, senza www, 404, vecchi indirizzi, moduli, italiano
 - [ ] Email del dominio: non toccare i record MX quando si sposta il DNS
 - [ ] SSL attivo su GreenGeeks prima di cambiare il DNS
 - [ ] Caricare `dist/` in public_html, provare https://, www, 404 e qualche vecchio indirizzo
