@@ -23,6 +23,8 @@ Redirect 301 /contact-copy/ https://www.thebreathworkway.com/cookies-policy/
 Redirect 301 /terms-conditions-2/ https://www.thebreathworkway.com/terms-conditions/
 Redirect 301 /behind-the-guild-of-slowing-down/ https://www.thebreathworkway.com/behind-the-guilt-of-slowing-down/
 Redirect 301 /offerings/ https://www.thebreathworkway.com/breathwork-lisbon/
+Redirect 301 /it/breathwork-lisbon/ https://www.thebreathworkway.com/it/percorsi/
+Redirect 301 /it/offerings/ https://www.thebreathworkway.com/it/percorsi/
 
 # resti di WordPress
 RedirectMatch 301 ^/sitemap_index\.xml$ https://www.thebreathworkway.com/sitemap.xml

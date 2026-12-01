@@ -32,6 +32,12 @@ Ritocchi di stile in tools/quality.css (header e menu mobile, margini su tablet 
 ## Italiano
 Pagine italiane in /it/ generate da tools/i18n.py (traduzioni in tools/i18n/it.json, chiave = testo inglese). finalize.py le rigenera da solo: se una pagina inglese cambia, i testi nuovi restano in inglese finché non si aggiungono a it.json (lo script li elenca).
 
+## Chiamata gratuita e versione italiana (1 dic 2026)
+- Bottone fisso "Book a free call / Prenota una chiamata gratuita" su tutte le pagine (non su Contatti e sul Test), invito alla chiamata nel Test dopo l'invio dei risultati, link nelle Offerings
+- Tutti portano a Contatti con "Una chiamata gratuita di 20 minuti" già scelta. Per usare Calendly: metti il link in `CALL_URL` in tools/ux.js e rilancia ./tools/rebuild.sh
+- Italiano senza Lisbona: Offerings italiana su /it/percorsi/ (IT_SLUG in tools/i18n.py, redirect 301 da /it/breathwork-lisbon/ in golive/.htaccess). La pagina della Breathwork Ceremony resta com'è (evento fatto a Lisbona)
+- Tolte da tutte le pagine le sezioni nascoste ovunque (vecchio Framework a 4 fasi) e il carrello WooCommerce (clean_all in tools/layout.py)
+
 ## Da ricordare
 - Moduli (newsletter, contatti, prenotazioni) da collegare
 - Offerings: "Book this session" apre un modulo di richiesta che invia a Formspree (xkjgawre, lo stesso delle richieste ritiri)

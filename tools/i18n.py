@@ -25,6 +25,12 @@ NOT_TEXT = re.compile(r'^[\s\d.,:;·•|/\\\-–—+*#@%&()\[\]→←↓↑✓�
 
 # pagine a sé, senza versione italiana
 NO_IT = {'sandys-retreat'}
+# indirizzo diverso nella versione italiana (dic 2026: niente Lisbona nell'italiano)
+IT_SLUG = {'breathwork-lisbon': 'percorsi'}
+
+
+def it_path(slug):
+    return '' if slug == 'home' else IT_SLUG.get(slug, slug) + '/'
 
 
 def page_files():
@@ -188,7 +194,7 @@ def add_common(soup, slug, lang):
         old.decompose()
     path = '' if slug == 'home' else slug + '/'
     if lang == 'en':
-        target = ('it/' if slug == 'home' else '../it/' + path)
+        target = ('it/' if slug == 'home' else '../it/' + it_path(slug))
     else:
         target = ('../' if slug == 'home' else '../../' + path)
     label_on, label_off = ('EN', 'IT') if lang == 'en' else ('IT', 'EN')
@@ -209,7 +215,7 @@ def add_common(soup, slug, lang):
         a.string = label_off
         tog.insert_before(a)
     head = soup.head
-    for hl, url in (('en', LIVE + path), ('it', LIVE + 'it/' + path), ('x-default', LIVE + path)):
+    for hl, url in (('en', LIVE + path), ('it', LIVE + 'it/' + it_path(slug)), ('x-default', LIVE + path)):
         head.append(soup.new_tag('link', attrs={'rel': 'alternate', 'hreflang': hl, 'href': url}))
     st = soup.new_tag('style', attrs={'id': 'tbw-lang-css'})
     st.string = TOGGLE_CSS
@@ -282,20 +288,27 @@ def build():
                 if isinstance(o, dict):
                     for k2, v2 in list(o.items()):
                         if isinstance(v2, str):
-                            if k2 in ('@id', 'url') and (v2 == enu or v2.startswith(enu + '#')) and o.get('@type') not in ('WebSite',):
+                            if k2 in ('@id', 'url') and (v2 == enu or v2.startswith(enu + '#')) and not v2.endswith(('#organization', '#website', '#logo', '#place', '#person')) and not ({o.get('@type')} if isinstance(o.get('@type'), str) else set(o.get('@type') or [])) & {'WebSite', 'Organization', 'ProfessionalService', 'Person', 'ImageObject'}:
                                 o[k2] = itu + v2[len(enu):]
                             elif k2 == 'inLanguage':
                                 o[k2] = 'it-IT'
-                            elif k2 in ('name', 'headline', 'description') and norm(v2) in it:
+                            elif k2 in ('name', 'headline', 'description', 'caption', 'alternateName') and norm(v2) in it:
                                 o[k2] = BeautifulSoup(it[norm(v2)], 'html.parser').get_text()
                         else:
                             walk(v2)
                 elif isinstance(o, list):
                     for x in o:
                         walk(x)
+            j['@graph'] = [n for n in j.get('@graph', []) if n.get('@type') != 'Place']
             for n in j.get('@graph', []):
-                if n.get('@type') in ('WebPage', 'BlogPosting', 'Article', 'BreadcrumbList', 'Service', 'FAQPage'):
-                    walk(n)
+                for k3 in ('address', 'location', 'geo', 'hasMap'):
+                    n.pop(k3, None)
+                if isinstance(n.get('description'), str) and 'Based in Lisbon' in n['description']:
+                    n['description'] = ('Breathwork e regolazione del sistema nervoso per founder, CEO e professionisti '
+                                        'sotto pressione, online e in presenza. Teoria polivagale, psicologia somatica '
+                                        'e breathwork consapevole connesso.')
+            for n in j.get('@graph', []):
+                walk(n)
             ld.string = json.dumps(j, ensure_ascii=False).replace('</', '<\\/')
         if soup.html:
             soup.html['lang'] = 'it-IT'
@@ -310,6 +323,16 @@ def build():
             out = re.sub(r'(?<![\w./-])assets/', '../assets/', out)
         else:
             out = re.sub(r'(?<![\w./-])\.\./assets/', '../../assets/', out)
+        if IT_SLUG:
+            # indirizzi italiani rinominati; restano quelli che puntano alla versione inglese
+            keep = [LIVE + k + '/' for k in IT_SLUG] + ['../../' + k + '/' for k in IT_SLUG]
+            for i, kk in enumerate(keep):
+                out = out.replace(kk, '@@KEEP%d@@' % i)
+            for a_, b_ in IT_SLUG.items():
+                out = re.sub(r'(?<![\w-])' + re.escape(a_) + r'/', b_ + '/', out)
+            for i, kk in enumerate(keep):
+                out = out.replace('@@KEEP%d@@' % i, kk)
+        f = f if slug == 'home' else IT_SLUG.get(slug, slug) + '/index.html'
         dest = os.path.join(ROOT, 'it', f)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, 'w', encoding='utf-8').write(out)

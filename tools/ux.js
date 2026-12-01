@@ -222,4 +222,41 @@
       } catch (e) { clearInterval(t); }
     }, 250);
   });
+
+  /* ---------- chiamata gratuita di 20 minuti ----------
+     CALL_URL: link Calendly della chiamata. Vuoto = i bottoni portano al modulo Contatti con "chiamata" già scelta. */
+  var CALL_URL = '';
+  var menuContact = document.querySelector('#ast-hf-menu-1 a[href$="contact/"], #ast-hf-mobile-menu a[href$="contact/"]');
+  var callHref = CALL_URL || (menuContact ? menuContact.getAttribute('href') + '?call' : null);
+  if (CALL_URL) {
+    [].forEach.call(document.querySelectorAll('a[data-tbw-call]'), function (a) {
+      a.href = CALL_URL; a.target = '_blank'; a.rel = 'noopener';
+    });
+  }
+  var onContact = /\/(contact|nervous-system-test)\/?$/.test(location.pathname);
+  if (callHref && !onContact && !document.querySelector('.tbw-call')) {
+    var cb = document.createElement('a');
+    cb.className = 'tbw-call';
+    cb.href = callHref;
+    if (CALL_URL) { cb.target = '_blank'; cb.rel = 'noopener'; }
+    cb.textContent = IT ? 'Prenota una chiamata gratuita' : 'Book a free call';
+    cb.setAttribute('aria-label', IT ? 'Prenota una chiamata gratuita di 20 minuti' : 'Book a free 20-minute call');
+    document.body.appendChild(cb);
+    var foot = document.querySelector('footer, .site-footer, [data-elementor-type="footer"]');
+    function callShow() {
+      var past = window.scrollY > window.innerHeight * 0.6;
+      var atFoot = foot && foot.getBoundingClientRect().top < window.innerHeight - 40;
+      var on = past && !atFoot && !document.documentElement.classList.contains('tbw-modal-open');
+      cb.classList.toggle('on', on);
+      document.body.classList.toggle('tbw-call-on', on);
+    }
+    window.addEventListener('scroll', callShow, { passive: true });
+    window.addEventListener('resize', callShow);
+    callShow();
+  }
+  if (cf && /[?&]call\b/.test(location.search)) {
+    var pk = cf.querySelector('select[name="interest"]');
+    if (pk) { pk.value = 'call'; pk.dispatchEvent(new Event('change')); }
+    setTimeout(function () { cf.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); }, 300);
+  }
 })();

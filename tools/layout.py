@@ -8,7 +8,7 @@ Uso: python3 tools/layout.py   (lo lancia tools/rebuild.sh prima di i18n)
 - Retreats & Events: Desert Way con bottone verso Ritiri Itineranti
 """
 import os, re
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -32,8 +32,8 @@ APPLY = '''<div id="apply" class="tbw-modal" role="dialog" aria-modal="true" ari
 </select></label>
 <label><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
 <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
-<label><span>Lisbon or online?</span><select name="where">
-<option value="Lisbon">Lisbon</option>
+<label><span>In person or online?</span><select name="where">
+<option value="In person">In person</option>
 <option value="Online">Online</option>
 <option value="Not sure yet">Not sure yet</option>
 </select></label>
@@ -76,6 +76,14 @@ def home(soup):
 
 
 def offerings(soup):
+    # "book a free 20-minute call" diventa un link alla chiamata
+    for t in soup.find_all(string=lambda x: x and 'book a free 20-minute call' in x):
+        if t.parent.name == 'a':
+            continue
+        a_, b_ = str(t).split('book a free 20-minute call', 1)
+        link = soup.new_tag('a', attrs={'href': '../contact/?call', 'data-tbw-call': ''})
+        link.string = 'book a free 20-minute call'
+        t.replace_with(NavigableString(a_), link, NavigableString(b_))
     m = soup.find(id='bwm-method')
     if m and m.find('canvas'):
         m.find('canvas')['data-tbw-preview'] = '../assets/media/onion-offerings.webp'
@@ -99,9 +107,10 @@ def offerings(soup):
             ul.decompose()
         if tech and tech.get_text().endswith(' · 6 weeks'):  # già detto nel titolo
             tech.string = tech.get_text()[:-len(' · 6 weeks')]
-    if not soup.find(id='apply'):
-        frag = BeautifulSoup(APPLY, 'html.parser')
-        soup.body.append(frag)
+    old = soup.find(id='apply')
+    if old:
+        old.decompose()
+    soup.body.append(BeautifulSoup(APPLY, 'html.parser'))
 
 
 def corporate(soup):
@@ -135,8 +144,9 @@ CONTACT_FORM = """<form class="tbw-contact-form" action="%s" method="POST" noval
 <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
 <label><span>I'm interested in</span><select name="interest" required>
 <option value="">Choose one</option>
+<option value="call">A free 20-minute call</option>
 <option value="1-1">A one-to-one session or programme</option>
-<option value="group">Group breathwork and events in Lisbon</option>
+<option value="group">Group breathwork and events</option>
 <option value="retreat">Joining a retreat</option>
 <option value="corporate">Corporate breathwork for my team</option>
 <option value="collab">A collaboration</option>
@@ -149,8 +159,8 @@ CONTACT_FORM = """<form class="tbw-contact-form" action="%s" method="POST" noval
 <option value="Make it last">Make it last · 6-week programme</option>
 <option value="Not sure yet">Not sure yet, help me choose</option>
 </select></label>
-<label><span>Lisbon or online?</span><select name="where">
-<option value="Lisbon">Lisbon</option><option value="Online">Online</option><option value="Not sure yet">Not sure yet</option>
+<label><span>In person or online?</span><select name="where">
+<option value="In person">In person</option><option value="Online">Online</option><option value="Not sure yet">Not sure yet</option>
 </select></label></div>
 <div class="tbw-sub" data-for="group"><label><span>Which one?</span><select name="event">
 <option value="Weekly Breathwork">Weekly Breathwork</option>
@@ -187,7 +197,7 @@ CONTACT_FORM = """<form class="tbw-contact-form" action="%s" method="POST" noval
 
 def contact(soup):
     w = soup.select_one('.elementor-element-78e9bec')
-    if w and not w.select_one('.tbw-contact-form'):
+    if w:
         box = w.select_one('.elementor-widget-container') or w
         box.clear()
         box.append(BeautifulSoup(CONTACT_FORM, 'html.parser'))
@@ -198,7 +208,49 @@ def contact(soup):
         el.decompose()
 
 
-PAGES = {'contact/index.html': contact, 'index.html': home, 'framework/index.html': framework, 'breathwork-lisbon/index.html': offerings,
+CALL_CTA = """<div id="tbw-call-cta" class="tbw-call-cta" hidden>
+<div class="tbw-call-cta-eye">Next step</div>
+<p class="tbw-call-cta-tx">Want to talk through your results? Book a free 20-minute call and we'll look at where to start.</p>
+<a class="tbw-modal-send tbw-call-btn" data-tbw-call href="../contact/?call">Book a free call</a>
+</div>"""
+
+
+def test(soup):
+    old = soup.find(id='tbw-call-cta')
+    if old:
+        old.decompose()
+    slot = soup.find(id='brevo-embed-slot')
+    if slot:
+        slot.insert_after(BeautifulSoup(CALL_CTA, 'html.parser'))
+    for sc in soup.find_all('script'):
+        t = sc.string or ''
+        a = "tbwFi('brevo-embed-slot').style.display='none';"
+        if a in t and 'tbw-call-cta' not in t:
+            sc.string = t.replace(a, a + "var tcc=document.getElementById('tbw-call-cta');if(tcc)tcc.hidden=false;")
+
+
+def clean_all():
+    """su tutte le pagine inglesi: via sezioni nascoste ovunque e resti del carrello WooCommerce"""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import i18n
+    n = 0
+    for slug, f in i18n.page_files():
+        p = os.path.join(ROOT, f)
+        soup = BeautifulSoup(open(p, encoding='utf-8').read(), 'html.parser')
+        ch = False
+        for el in soup.select('.elementor-hidden-desktop.elementor-hidden-tablet.elementor-hidden-mobile'):
+            el.decompose(); ch = True; n += 1
+        for el in soup.select('#storeengine-mini-cart-drawer-root, .storeengine-mini-cart, .ast-site-header-cart, .ast-header-woo-cart'):
+            el.decompose(); ch = True; n += 1
+        if ch:
+            open(p, 'w', encoding='utf-8').write(str(soup))
+    print('pulizia:', n, 'blocchi nascosti tolti')
+
+
+clean_all()
+
+PAGES = {'nervous-system-test/index.html': test, 'contact/index.html': contact, 'index.html': home, 'framework/index.html': framework, 'breathwork-lisbon/index.html': offerings,
          'corporate-breathwork/index.html': corporate, 'retreats-events/index.html': retreats}
 
 for f, fn in PAGES.items():

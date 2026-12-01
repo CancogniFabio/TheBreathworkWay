@@ -1702,6 +1702,30 @@ html body .tbw-contact-form :is(input, select, textarea) { background: #fff !imp
   .elementor-3524 .elementor-element-7ebd347 > .e-con-inner { flex-direction: column !important; }
   .elementor-3524 .elementor-element-7ebd347 > .e-con-inner > .e-con { width: 100% !important; --width: 100% !important; }
 }
+
+/* ---------- bottone fisso "chiamata gratuita" (tools/ux.js) ---------- */
+.tbw-call { position: fixed; right: 24px; bottom: 24px; z-index: 9990; display: inline-block; padding: 15px 24px;
+  font-family: Archivo, sans-serif; font-size: 16px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1;
+  color: #fff !important; background: #3E5F5C; border: 1px solid #3E5F5C; border-radius: 0; text-decoration: none !important;
+  box-shadow: 0 10px 30px rgba(28,39,36,.25); opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease, background .2s ease; }
+.tbw-call.on { opacity: 1; transform: none; pointer-events: auto; }
+.tbw-call:hover, .tbw-call:focus-visible { background: #1C2724; border-color: #1C2724; color: #fff !important; }
+@media (max-width: 767px) {
+  .tbw-call { left: 0; right: 0; bottom: 0; text-align: center; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(28,39,36,.18); }
+}
+@media (prefers-reduced-motion: reduce) { .tbw-call { transition: none; } }
+/* test del sistema nervoso: invito alla chiamata dopo l'invio */
+html body .tbw-call-cta { margin-top: 32px; padding-top: 28px; border-top: 1px solid rgba(28,39,36,.15); text-align: center; }
+.tbw-call-cta[hidden] { display: none; }
+html body .tbw-call-cta .tbw-call-cta-eye { font-family: Archivo, sans-serif !important; font-size: 16px !important; letter-spacing: .08em !important; text-transform: uppercase !important; margin: 0 0 12px !important; color: #3E5F5C !important; }
+html body .tbw-call-cta .tbw-call-cta-tx { margin: 0 0 22px !important; }
+html body a.tbw-call-btn { display: inline-block; width: auto; padding: 15px 28px !important; text-decoration: none !important; color: #fff !important; }
+/* con il bottone fisso acceso, il "Breathe with me" di Offerings sale sopra */
+html body.tbw-call-on #bwb { transition: bottom .3s ease; }
+@media (max-width: 767px) { html body.tbw-call-on #bwb { bottom: 78px !important; } }
+@media (min-width: 768px) { html body.tbw-call-on #bwb { bottom: 22px; } }
+html body #sEmail .tbw-call-cta .tbw-call-cta-eye { text-transform: uppercase !important; font-size: 16px !important; }
 </style><style id="tbw-seo-css">@media (max-width: 767px){.tbw-hfix-1.tbw-hfix-1{line-height:45.5px !important}}@media (min-width: 768px){.tbw-hfix-1.tbw-hfix-1{line-height:65px !important}}</style><link href="https://www.thebreathworkway.com/cookies-policy/" hreflang="en" rel="alternate"/><link href="https://www.thebreathworkway.com/it/cookies-policy/" hreflang="it" rel="alternate"/><link href="https://www.thebreathworkway.com/cookies-policy/" hreflang="x-default" rel="alternate"/><style id="tbw-lang-css">.tbw-lang>a.menu-link{font-size:.8em;letter-spacing:.08em;opacity:.75}.tbw-lang>a.menu-link:hover{opacity:1}.tbw-lang .tbw-lang-on{font-weight:700}</style></head><body class="wp-singular page-template-default page page-id-2965 wp-theme-astra theme-astra woocommerce-js ehf-template-astra ehf-stylesheet-astra ast-desktop ast-page-builder-template ast-no-sidebar astra-4.11.2 ast-single-post ast-inherit-site-logo-transparent ast-hfb-header ast-normal-title-enabled elementor-default elementor-template-full-width elementor-kit-47 elementor-page elementor-page-2965 cmplz-functional cmplz-eu cmplz-optin e--ua-blink e--ua-chrome e--ua-webkit" data-elementor-device-mode="desktop" data-rsssl="1" itemscope="itemscope" itemtype="https://schema.org/WebPage" style=""><a class="skip-link screen-reader-text" href="#content" title="Skip to content">
 Skip to content</a><div class="hfeed site" id="page"><header class="site-header header-main-layout-1 ast-primary-menu-enabled ast-hide-custom-menu-mobile ast-builder-menu-toggle-icon ast-mobile-header-inline" id="masthead" itemid="#masthead" itemscope="itemscope" itemtype="https://schema.org/WPHeader"><div data-toggle-type="dropdown" id="ast-desktop-header"><div class="ast-main-header-wrap main-header-bar-wrap"><div class="ast-primary-header-bar ast-primary-header main-header-bar site-header-focus-item" data-section="section-primary-header-builder"><div class="site-primary-header-wrap ast-builder-grid-row-container site-header-focus-item ast-container" data-section="section-primary-header-builder"><div class="ast-builder-grid-row ast-builder-grid-row-has-sides ast-builder-grid-row-no-center"><div class="site-header-primary-section-left site-header-section ast-flex site-header-section-left"><div class="ast-builder-layout-element ast-flex site-header-focus-item" data-section="title_tagline"><div class="site-branding ast-site-identity" itemscope="itemscope" itemtype="https://schema.org/Organization"><div class="ast-site-title-wrap">
 <span class="site-title" itemprop="name">
@@ -1750,7 +1774,7 @@ The Breathwork Way
 <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"></path>
 </svg>
 <span class="storeengine-floating-cart-count storeengine-cart-count">0</span></div>
-</button><div id="storeengine-mini-cart-drawer-root"><div class="storeengine-mini-cart"><div class="EZDrawer" id="EZDrawerrqnu1"><input class="EZDrawer__checkbox" id="EZDrawer__checkboxrqnu1" type="checkbox"/><nav class="EZDrawer__container storeengine-mini-cart-drawer" id="EZDrawer__containerrqnu1" role="navigation" style="z-index: 101; transition-duration: 500ms; top: 0px; right: 0px; transform: translate3d(100%, 0px, 0px); width: 250px; height: 100vh;"><div class="storeengine-mini-cart-drawer-content"><button class="storeengine-mini-cart-drawer-close-btn" type="button"><svg fill="none" height="24" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><div class="storeengine-mini-cart-empty-container"><p><strong>Your cart is currently empty!</strong></p><a class="storeengine-btn storeengine-btn--bg-blue" href="https://www.thebreathworkway.com">Start Shopping</a></div></div></nav><label class="EZDrawer__overlay" for="EZDrawer__checkboxrqnu1" id="EZDrawer__overlayrqnu1" style="background-color: rgb(0, 0, 0); opacity: 0.4; z-index: 100;"></label></div></div></div><div class="ast-scroll-top-icon ast-scroll-to-top-right" data-on-devices="both" id="ast-scroll-top" style="display: none;" tabindex="0">
+</button><div class="ast-scroll-top-icon ast-scroll-to-top-right" data-on-devices="both" id="ast-scroll-top" style="display: none;" tabindex="0">
 <span class="ast-icon icon-arrow"><svg class="ast-arrow-svg" enable-background="new 57 35.171 26 16.043" height="16.043px" version="1.1" viewbox="57 35.171 26 16.043" width="26px" x="0px" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" y="0px">
 <path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z"></path>
 </svg></span> <span class="screen-reader-text">Scroll to Top</span></div> <script>(()=>{const lazyloadRunObserver=()=>{const lazyloadBackgrounds=document.querySelectorAll(`.e-con.e-parent:not(.e-lazyloaded)`);const lazyloadBackgroundObserver=new IntersectionObserver((entries)=>{entries.forEach((entry)=>{if(entry.isIntersecting){let lazyloadBackground=entry.target;if(lazyloadBackground){lazyloadBackground.classList.add('e-lazyloaded')}
@@ -1985,5 +2009,42 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
       } catch (e) { clearInterval(t); }
     }, 250);
   });
+
+  /* ---------- chiamata gratuita di 20 minuti ----------
+     CALL_URL: link Calendly della chiamata. Vuoto = i bottoni portano al modulo Contatti con "chiamata" già scelta. */
+  var CALL_URL = '';
+  var menuContact = document.querySelector('#ast-hf-menu-1 a[href$="contact/"], #ast-hf-mobile-menu a[href$="contact/"]');
+  var callHref = CALL_URL || (menuContact ? menuContact.getAttribute('href') + '?call' : null);
+  if (CALL_URL) {
+    [].forEach.call(document.querySelectorAll('a[data-tbw-call]'), function (a) {
+      a.href = CALL_URL; a.target = '_blank'; a.rel = 'noopener';
+    });
+  }
+  var onContact = /\/(contact|nervous-system-test)\/?$/.test(location.pathname);
+  if (callHref && !onContact && !document.querySelector('.tbw-call')) {
+    var cb = document.createElement('a');
+    cb.className = 'tbw-call';
+    cb.href = callHref;
+    if (CALL_URL) { cb.target = '_blank'; cb.rel = 'noopener'; }
+    cb.textContent = IT ? 'Prenota una chiamata gratuita' : 'Book a free call';
+    cb.setAttribute('aria-label', IT ? 'Prenota una chiamata gratuita di 20 minuti' : 'Book a free 20-minute call');
+    document.body.appendChild(cb);
+    var foot = document.querySelector('footer, .site-footer, [data-elementor-type="footer"]');
+    function callShow() {
+      var past = window.scrollY > window.innerHeight * 0.6;
+      var atFoot = foot && foot.getBoundingClientRect().top < window.innerHeight - 40;
+      var on = past && !atFoot && !document.documentElement.classList.contains('tbw-modal-open');
+      cb.classList.toggle('on', on);
+      document.body.classList.toggle('tbw-call-on', on);
+    }
+    window.addEventListener('scroll', callShow, { passive: true });
+    window.addEventListener('resize', callShow);
+    callShow();
+  }
+  if (cf && /[?&]call\b/.test(location.search)) {
+    var pk = cf.querySelector('select[name="interest"]');
+    if (pk) { pk.value = 'call'; pk.dispatchEvent(new Event('change')); }
+    setTimeout(function () { cf.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); }, 300);
+  }
 })();
 </script><script id="tbw-menu-js">(function(){var b=document.querySelector('#ast-mobile-header .menu-toggle');if(!b)return;b.addEventListener('click',function(){var o=!document.body.classList.contains('ast-main-header-nav-open');document.body.classList.toggle('ast-main-header-nav-open',o);document.body.classList.toggle('ast-header-break-point',o);b.classList.toggle('toggled',o);b.setAttribute('aria-expanded',o?'true':'false');});})();</script></body></html>

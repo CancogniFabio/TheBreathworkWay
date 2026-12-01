@@ -314,3 +314,27 @@ html body .tbw-contact-form :is(input, select, textarea) { background: #fff !imp
   .elementor-3524 .elementor-element-7ebd347 > .e-con-inner { flex-direction: column !important; }
   .elementor-3524 .elementor-element-7ebd347 > .e-con-inner > .e-con { width: 100% !important; --width: 100% !important; }
 }
+
+/* ---------- bottone fisso "chiamata gratuita" (tools/ux.js) ---------- */
+.tbw-call { position: fixed; right: 24px; bottom: 24px; z-index: 9990; display: inline-block; padding: 15px 24px;
+  font-family: Archivo, sans-serif; font-size: 16px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1;
+  color: #fff !important; background: #3E5F5C; border: 1px solid #3E5F5C; border-radius: 0; text-decoration: none !important;
+  box-shadow: 0 10px 30px rgba(28,39,36,.25); opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease, background .2s ease; }
+.tbw-call.on { opacity: 1; transform: none; pointer-events: auto; }
+.tbw-call:hover, .tbw-call:focus-visible { background: #1C2724; border-color: #1C2724; color: #fff !important; }
+@media (max-width: 767px) {
+  .tbw-call { left: 0; right: 0; bottom: 0; text-align: center; padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(28,39,36,.18); }
+}
+@media (prefers-reduced-motion: reduce) { .tbw-call { transition: none; } }
+/* test del sistema nervoso: invito alla chiamata dopo l'invio */
+html body .tbw-call-cta { margin-top: 32px; padding-top: 28px; border-top: 1px solid rgba(28,39,36,.15); text-align: center; }
+.tbw-call-cta[hidden] { display: none; }
+html body .tbw-call-cta .tbw-call-cta-eye { font-family: Archivo, sans-serif !important; font-size: 16px !important; letter-spacing: .08em !important; text-transform: uppercase !important; margin: 0 0 12px !important; color: #3E5F5C !important; }
+html body .tbw-call-cta .tbw-call-cta-tx { margin: 0 0 22px !important; }
+html body a.tbw-call-btn { display: inline-block; width: auto; padding: 15px 28px !important; text-decoration: none !important; color: #fff !important; }
+/* con il bottone fisso acceso, il "Breathe with me" di Offerings sale sopra */
+html body.tbw-call-on #bwb { transition: bottom .3s ease; }
+@media (max-width: 767px) { html body.tbw-call-on #bwb { bottom: 78px !important; } }
+@media (min-width: 768px) { html body.tbw-call-on #bwb { bottom: 22px; } }
+html body #sEmail .tbw-call-cta .tbw-call-cta-eye { text-transform: uppercase !important; font-size: 16px !important; }
