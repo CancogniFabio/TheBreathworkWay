@@ -1,0 +1,53 @@
+# Pubblica il sito su www.thebreathworkway.com (GreenGeeks) a ogni modifica del ramo main.
+# Prepara dist/ con tools/golive.py (senza noindex, con .htaccess, robots.txt e sitemap) e la carica via FTP.
+# Credenziali nei Secrets del repository: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD.
+# Finché i Secrets non ci sono, il lavoro si ferma senza toccare nulla.
+name: Pubblica su GreenGeeks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+    steps:
+      - name: Credenziali presenti?
+        if: env.HAS_FTP != 'true'
+        run: echo "Secrets FTP non ancora impostati, nessuna pubblicazione."
+      - uses: actions/checkout@v4
+        if: env.HAS_FTP == 'true'
+      - name: Prepara dist/
+        if: env.HAS_FTP == 'true'
+        run: python3 tools/golive.py
+      - name: Carica i file via FTP
+        id: ftp1
+        if: env.HAS_FTP == 'true'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          timeout: 120000
+          local-dir: ./dist/
+          server-dir: ./
+      - name: Attende un minuto se il server non ha risposto
+        if: env.HAS_FTP == 'true' && steps.ftp1.outcome == 'failure'
+        run: sleep 60
+      - name: Secondo tentativo se il primo è fallito
+        if: env.HAS_FTP == 'true' && steps.ftp1.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          timeout: 120000
+          local-dir: ./dist/
+          server-dir: ./
