@@ -199,6 +199,18 @@ def fix_ld(slug, t):
     return t.replace('</head>', '<script type="application/ld+json" id="tbw-ld">%s</script></head>' % js, 1)
 
 
+def fix_icon(slug, t):
+    # icona della scheda: il logo tondo THE BWK WAY (al posto dell'icona rimasta dall'estrazione)
+    up = '' if slug == 'home' else '../'
+    t = re.sub(r'<link\b[^>]*rel="(?:shortcut )?icon"[^>]*/?>', '', t)
+    t = re.sub(r'<link\b[^>]*rel="apple-touch-icon"[^>]*/?>', '', t)
+    m = up + 'assets/media/2025/09/cropped-icon-1-'
+    tags = ('<link href="%s32x32.png" rel="icon" sizes="32x32" type="image/png"/>'
+            '<link href="%s192x192.png" rel="icon" sizes="192x192" type="image/png"/>'
+            '<link href="%s180x180.png" rel="apple-touch-icon"/>') % (m, m, m)
+    return t.replace('</head>', tags + '</head>', 1)
+
+
 def fix_css(slug, t):
     t = re.sub(r'<style id="tbw-seo-css">.*?</style>', '', t, flags=re.S)
     t = re.sub(r'<style id="tbw-quality">.*?</style>', '', t, flags=re.S)
@@ -229,6 +241,7 @@ for slug, f in pages():
     t = fix_fonts(slug, t)
     t = fix_media(slug, t)
     t = fix_ld(slug, t)
+    t = fix_icon(slug, t)
     t = fix_css(slug, t)
     open(f, 'w', encoding='utf-8').write(t)
 print('seo ok')

@@ -29,6 +29,7 @@ if os.path.isdir(os.path.join(ROOT, 'assets')):
     shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(DIST, 'assets'))
 for f in ('robots.txt', '.htaccess'):
     shutil.copy(os.path.join(ROOT, 'golive', f), os.path.join(DIST, f))
+shutil.copy(os.path.join(ROOT, 'favicon.ico'), os.path.join(DIST, 'favicon.ico'))
 today = datetime.date.today().isoformat()
 urls = [LIVE] + [LIVE + s + '/' for s in slugs if s not in NOT_IN_SITEMAP and s != 'assets']
 urls += [u.replace(LIVE, LIVE + 'it/', 1) for u in urls if os.path.exists(os.path.join(ROOT, 'it', u[len(LIVE):], 'index.html'))]
