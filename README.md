@@ -38,6 +38,13 @@ Pagine italiane in /it/ generate da tools/i18n.py (traduzioni in tools/i18n/it.j
 - Italiano senza Lisbona: Offerings italiana su /it/percorsi/ (IT_SLUG in tools/i18n.py, redirect 301 da /it/breathwork-lisbon/ in golive/.htaccess). La pagina della Breathwork Ceremony resta com'è (evento fatto a Lisbona)
 - Tolte da tutte le pagine le sezioni nascoste ovunque (vecchio Framework a 4 fasi) e il carrello WooCommerce (clean_all in tools/layout.py)
 
+## Sfondi, home e prenotazioni (2 dic 2026)
+- Sfondi: tutte le immagini di sfondo sono cover, senza ripetizione, con la posizione in % (le posizioni in px lasciavano bande vuote, per esempio a destra nella Corporate su telefono). Se cambi uno sfondo: `python3 tools/bgmeasure.py` (serve playwright e il sito su localhost:8811), poi `python3 tools/bgfix.py`, poi ./tools/rebuild.sh
+- Home: titolo del primo riquadro spostato in alto, non copre più Fabio seduto
+- Corporate: i bottoni dicono "Book a Free Call", l'invio del modulo "Send Request"
+- Moduli con "In person or online?": scegliendo Online compare il calendario della chiamata, solo quando `CALL_URL` in tools/ux.js ha il link Calendly
+- La finestra "Book this session" va messa prima dello script tbw-ux (altrimenti non si apre): lo fa layout.py
+
 ## Da ricordare
 - Moduli (newsletter, contatti, prenotazioni) da collegare
 - Offerings: "Book this session" apre un modulo di richiesta che invia a Formspree (xkjgawre, lo stesso delle richieste ritiri)

@@ -37,6 +37,7 @@ APPLY = '''<div id="apply" class="tbw-modal" role="dialog" aria-modal="true" ari
 <option value="Online">Online</option>
 <option value="Not sure yet">Not sure yet</option>
 </select></label>
+<div class="tbw-cal" hidden><p class="tbw-cal-tx">Prefer to talk first? Pick a time for a free 20-minute online call.</p><div class="tbw-cal-frame"></div></div>
 <label><span>Anything you'd like me to know</span><textarea name="message" rows="4"></textarea></label>
 <button type="submit" class="tbw-modal-send">Send request</button>
 <p class="tbw-form-note">Your details are only used to reply to your request. <a href="../privacy-policy/">Privacy Policy</a></p>
@@ -110,7 +111,13 @@ def offerings(soup):
     old = soup.find(id='apply')
     if old:
         old.decompose()
-    soup.body.append(BeautifulSoup(APPLY, 'html.parser'))
+    # la finestra deve stare PRIMA dello script tbw-ux, che la cerca appena parte
+    frag = BeautifulSoup(APPLY, 'html.parser')
+    ux = soup.find('script', id='tbw-ux')
+    if ux:
+        ux.insert_before(frag)
+    else:
+        soup.body.append(frag)
 
 
 def corporate(soup):
@@ -161,7 +168,8 @@ CONTACT_FORM = """<form class="tbw-contact-form" action="%s" method="POST" noval
 </select></label>
 <label><span>In person or online?</span><select name="where">
 <option value="In person">In person</option><option value="Online">Online</option><option value="Not sure yet">Not sure yet</option>
-</select></label></div>
+</select></label>
+<div class="tbw-cal" hidden><p class="tbw-cal-tx">Prefer to talk first? Pick a time for a free 20-minute online call.</p><div class="tbw-cal-frame"></div></div></div>
 <div class="tbw-sub" data-for="group"><label><span>Which one?</span><select name="event">
 <option value="Weekly Breathwork">Weekly Breathwork</option>
 <option value="Breathwork Ceremony">Breathwork Ceremony</option>

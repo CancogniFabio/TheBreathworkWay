@@ -2322,6 +2322,10 @@
 "corporate-breathwork",
 "retreats-events"
 ],
+"Prefer to talk first? Pick a time for a free 20-minute online call.": [
+"breathwork-lisbon",
+"contact"
+],
 "Anything you'd like me to know": [
 "breathwork-lisbon"
 ],
@@ -2993,7 +2997,7 @@
 "Breathwork for <b>Companies</b>": [
 "corporate-breathwork"
 ],
-"Let's Talk": [
+"Book a Free Call": [
 "corporate-breathwork"
 ],
 "€<b>617</b>B": [
@@ -3180,9 +3184,6 @@
 "corporate-breathwork"
 ],
 "Annual conferences and summits": [
-"corporate-breathwork"
-],
-"Start the Conversation": [
 "corporate-breathwork"
 ],
 "questions": [
@@ -3725,6 +3726,9 @@
 "I use your details only to reply to your request, as described in my <a>Privacy Policy</a>.": [
 "corporate-breathwork"
 ],
+"Send Request": [
+"corporate-breathwork"
+],
 "We've received your request and will reach out within 48 hours with a tailored proposal for your team.": [
 "corporate-breathwork"
 ],
@@ -3816,7 +3820,7 @@
 "js:Something went wrong, please try again or email us directly.": [
 "corporate-breathwork"
 ],
-"js:Start the Conversation": [
+"js:Send Request": [
 "corporate-breathwork"
 ],
 "A step-by-step process to regulate your system and reconnect with yourself.": [

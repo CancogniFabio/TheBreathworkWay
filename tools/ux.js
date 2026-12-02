@@ -259,4 +259,23 @@
     if (pk) { pk.value = 'call'; pk.dispatchEvent(new Event('change')); }
     setTimeout(function () { cf.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); }, 300);
   }
+
+  /* calendario della chiamata dentro i moduli: compare quando si sceglie "Online" (solo se c'è CALL_URL) */
+  [].forEach.call(document.querySelectorAll('select[name="where"]'), function (sel) {
+    var box = sel.closest('label') && sel.closest('label').nextElementSibling;
+    if (!box || !box.classList.contains('tbw-cal')) return;
+    function upd() {
+      var on = !!CALL_URL && sel.value === 'Online';
+      box.hidden = !on;
+      if (on && !box.querySelector('iframe')) {
+        var f = document.createElement('iframe');
+        f.src = CALL_URL + (CALL_URL.indexOf('?') < 0 ? '?' : '&') + 'embed_type=Inline&hide_gdpr_banner=1&embed_domain=' + encodeURIComponent(location.hostname);
+        f.title = IT ? 'Calendario per prenotare la chiamata' : 'Calendar to book the call';
+        f.loading = 'lazy';
+        box.querySelector('.tbw-cal-frame').appendChild(f);
+      }
+    }
+    sel.addEventListener('change', upd);
+    upd();
+  });
 })();
