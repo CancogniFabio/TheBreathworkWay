@@ -225,7 +225,7 @@
 
   /* ---------- chiamata gratuita di 20 minuti ----------
      CALL_URL: link Calendly della chiamata. Vuoto = i bottoni portano al modulo Contatti con "chiamata" già scelta. */
-  var CALL_URL = '';
+  var CALL_URL = 'https://calendly.com/hello-thebreathworkway/new-meeting';
   var menuContact = document.querySelector('#ast-hf-menu-1 a[href$="contact/"], #ast-hf-mobile-menu a[href$="contact/"]');
   var callHref = CALL_URL || (menuContact ? menuContact.getAttribute('href') + '?call' : null);
   if (CALL_URL) {
