@@ -456,5 +456,7 @@ html body .elementor-2313 .elementor-element.elementor-element-bb994fa.e-con { b
 }
 @media (max-width: 767px) {
   html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 250px !important; }
+  /* "bring you home" su una riga sua */
+  html body .elementor-2313 .elementor-element-59fc0f8 .elementor-heading-title b { display: block; }
   html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 250px !important; }
 }
