@@ -45,6 +45,10 @@ Pagine italiane in /it/ generate da tools/i18n.py (traduzioni in tools/i18n/it.j
 - Moduli con "In person or online?": scegliendo Online compare il calendario della chiamata, solo quando `CALL_URL` in tools/ux.js ha il link Calendly
 - La finestra "Book this session" va messa prima dello script tbw-ux (altrimenti non si apre): lo fa layout.py
 
+## Spaziature dei testi (2 dic 2026)
+Una scala unica in tutto il sito, misurata tra i riquadri dei testi: occhiello → titolo 12 · titolo → sottotitolo 12 · titolo → testo 24 · sottotitolo → testo 16 · titoletto → testo 10 · paragrafo → paragrafo 16 · testo o titolo → bottone 32 · titolo → inizio dei contenuti (card, passi) 48, 40 su telefono. I ruoli si decidono sul desktop e valgono per tutti i formati.
+Le regole sono per pagina in tools/spacefix.json (seo.py le mette solo nella pagina giusta). Se cambi testi o sezioni: sito su localhost:8811, poi `python3 tools/spacefix.py`, poi ./tools/rebuild.sh
+
 ## Da ricordare
 - Moduli (newsletter, contatti, prenotazioni) da collegare
 - Offerings: "Book this session" apre un modulo di richiesta che invia a Formspree (xkjgawre, lo stesso delle richieste ritiri)

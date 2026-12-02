@@ -214,6 +214,7 @@ def fix_icon(slug, t):
 def fix_css(slug, t):
     t = re.sub(r'<style id="tbw-seo-css">.*?</style>', '', t, flags=re.S)
     t = re.sub(r'<style id="tbw-quality">.*?</style>', '', t, flags=re.S)
+    t = re.sub(r'<style id="tbw-space">.*?</style>', '', t, flags=re.S)
     q = open(os.path.join(ROOT, 'tools', 'quality.css'), encoding='utf-8').read()
     # impaginazione su iPad e telefono (richieste di Fabio, nov 2026)
     r = os.path.join(ROOT, 'tools', 'responsive.css')
@@ -231,6 +232,11 @@ def fix_css(slug, t):
         t = t[:i] + '<script id="tbw-ux">%s</script>' % js + t[i:]
     if css:
         t = t.replace('</head>', '<style id="tbw-seo-css">%s</style></head>' % css, 1)
+    # spaziature coerenti tra i testi, solo le regole di questa pagina (tools/spacefix.py)
+    sp = os.path.join(ROOT, 'tools', 'spacefix.json')
+    sc = json.load(open(sp)).get(slug, '') if os.path.exists(sp) else ''
+    if sc:
+        t = t.replace('</head>', '<style id="tbw-space">%s</style></head>' % sc, 1)
     return t
 
 
