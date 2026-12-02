@@ -50,7 +50,7 @@
    "openingHours": [
     "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday 09:00-17:00"
    ],
-   "description": "Breathwork and nervous system regulation for founders, CEOs and high-performing leaders. Based in Lisbon, working across Europe. Combining Polyvagal Theory, somatic psychology and conscious connected breathwork.",
+   "description": "Breathwork and nervous system regulation for people who carry a lot and want to slow down. Based in Lisbon, working across Europe. Combining Polyvagal Theory, somatic psychology and conscious connected breathwork.",
    "vatID": "Italian P.IVA: 12824440015",
    "location": {
     "@id": "https://www.thebreathworkway.com/#place"
@@ -103,7 +103,7 @@
   {
    "@type": "Service",
    "name": "Breathwork in Lisbon | Nervous System Regulation for Leaders",
-   "description": "Discover breathwork in Lisbon with The Breathwork Way. Nervous system regulation and somatic coaching for high-performing founders and CEOs",
+   "description": "Discover breathwork in Lisbon with The Breathwork Way. Nervous system regulation and somatic coaching for anyone ready to slow down",
    "serviceType": "Breathwork and Nervous System Coaching",
    "offers": {
     "@type": "Offer",

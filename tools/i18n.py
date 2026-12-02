@@ -304,8 +304,8 @@ def build():
                 for k3 in ('address', 'location', 'geo', 'hasMap'):
                     n.pop(k3, None)
                 if isinstance(n.get('description'), str) and 'Based in Lisbon' in n['description']:
-                    n['description'] = ('Breathwork e regolazione del sistema nervoso per founder, CEO e professionisti '
-                                        'sotto pressione, online e in presenza. Teoria polivagale, psicologia somatica '
+                    n['description'] = ('Breathwork e regolazione del sistema nervoso per chi si fa carico di tanto '
+                                        'e vuole rallentare, online e in presenza. Teoria polivagale, psicologia somatica '
                                         'e breathwork consapevole connesso.')
             for n in j.get('@graph', []):
                 walk(n)

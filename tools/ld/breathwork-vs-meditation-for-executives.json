@@ -50,7 +50,7 @@
    "openingHours": [
     "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday 09:00-17:00"
    ],
-   "description": "Breathwork and nervous system regulation for founders, CEOs and high-performing leaders. Based in Lisbon, working across Europe. Combining Polyvagal Theory, somatic psychology and conscious connected breathwork.",
+   "description": "Breathwork and nervous system regulation for people who carry a lot and want to slow down. Based in Lisbon, working across Europe. Combining Polyvagal Theory, somatic psychology and conscious connected breathwork.",
    "vatID": "Italian P.IVA: 12824440015",
    "location": {
     "@id": "https://www.thebreathworkway.com/#place"
@@ -158,7 +158,7 @@
    "publisher": {
     "@id": "https://www.thebreathworkway.com/#organization"
    },
-   "description": "Tried meditation and given up? Discover why breathwork works better for busy executives. Science-backed comparison for high performers.",
+   "description": "Tried meditation and given up? Discover why breathwork works better for busy executives. A science-backed comparison for busy minds.",
    "name": "Breathwork vs Meditation for Executives | The Breathwork Way",
    "@id": "https://www.thebreathworkway.com/breathwork-vs-meditation-for-executives/#richSnippet",
    "isPartOf": {
