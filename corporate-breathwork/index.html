@@ -2247,6 +2247,12 @@ html body #sEmail .tbw-call-cta .tbw-call-cta-eye { text-transform: uppercase !i
 .tbw-cal-frame iframe { display: block; width: 100%; height: 680px; border: 1px solid rgba(28,39,36,.15); background: #fff; }
 @media (max-width: 767px) { .tbw-cal-frame iframe { height: 760px; } }
 
+/* Corporate: il primo "Book a Free Call" su una riga sola anche su telefono */
+html body .tbw-cta-wrap-dark { width: auto !important; max-width: 100%; }
+html body .tbw-cta-btn-dark { width: auto !important; white-space: nowrap !important; }
+@media (max-width: 767px) { html body .tbw-cta-btn-dark { font-size: 18px !important; padding: 15px 28px !important; } }
+@media (max-width: 360px) { html body .tbw-cta-btn-dark { font-size: 16px !important; padding: 14px 18px !important; } }
+
 /* BGFIX start: generato da tools/bgfix.py, non modificare a mano */
 @media (max-width: 767px) {
   html body .elementor-2233 .elementor-element.elementor-element-1e2d4b11{background-size:cover!important;background-repeat:no-repeat!important;background-position:0% 50%!important}
@@ -2435,7 +2441,7 @@ Book a Free Call
 </button></div><div class="tbw-modal-overlay" id="tbw-form-modal" onclick="if(event.target === this) this.classList.remove('tbw-modal-open')"><div aria-labelledby="tbw-corp-title" aria-modal="true" class="tbw-modal-box" role="dialog">
 <button aria-label="Close" class="tbw-modal-close" onclick="document.getElementById('tbw-form-modal').classList.remove('tbw-modal-open')" type="button">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-</button><div id="tbw-form-view"><h2 class="tbw-modal-title" id="tbw-corp-title">The Breathwork Way</h2><p class="tbw-modal-sub">Tell us a bit about your organisation and what you're looking for. We'll reach out within 48 hours with a tailored proposal.</p><form class="tbw-form" id="tbw-corp-form" onsubmit="return tbwHandleSubmit(event)"><div class="tbw-form-row"><div class="tbw-field">
+</button><div id="tbw-form-view"><h2 class="tbw-modal-title" id="tbw-corp-title">Book a free call</h2><p class="tbw-modal-sub">Tell me a bit about your organisation and what you're looking for. I'll get back to you within 48 hours to set up a free 20-minute call.</p><form class="tbw-form" id="tbw-corp-form" onsubmit="return tbwHandleSubmit(event)"><div class="tbw-form-row"><div class="tbw-field">
 <label>First Name *</label>
 <input name="first_name" required="" type="text"/></div><div class="tbw-field">
 <label>Last Name *</label>

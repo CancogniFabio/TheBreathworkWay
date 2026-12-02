@@ -3246,10 +3246,11 @@
 "Tell me about your organisation and what you’re looking for. I’ll get back to you within 48 hours": [
 "corporate-breathwork"
 ],
-"The Breathwork Way": [
-"corporate-breathwork"
+"Book a free call": [
+"corporate-breathwork",
+"nervous-system-test"
 ],
-"Tell us a bit about your organisation and what you're looking for. We'll reach out within 48 hours with a tailored proposal.": [
+"Tell me a bit about your organisation and what you're looking for. I'll get back to you within 48 hours to set up a free 20-minute call.": [
 "corporate-breathwork"
 ],
 "First Name *": [
@@ -3729,6 +3730,9 @@
 "Send Request": [
 "corporate-breathwork"
 ],
+"The Breathwork Way": [
+"corporate-breathwork"
+],
 "We've received your request and will reach out within 48 hours with a tailored proposal for your team.": [
 "corporate-breathwork"
 ],
@@ -4137,9 +4141,6 @@
 "nervous-system-test"
 ],
 "Want to talk through your results? Book a free 20-minute call and we'll look at where to start.": [
-"nervous-system-test"
-],
-"Book a free call": [
 "nervous-system-test"
 ],
 "Your details are used to send your results and occasional emails from The Breathwork Way. Never sold, unsubscribe in one click. <a>Privacy Policy</a>": [
