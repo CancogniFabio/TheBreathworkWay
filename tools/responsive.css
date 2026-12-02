@@ -445,11 +445,16 @@ html body #sEmail .tbw-call-cta .tbw-call-cta-eye { text-transform: uppercase !i
 }
 /* BGFIX end */
 
-/* Home: titolo e sottotitolo del primo riquadro più in alto, così non coprono Fabio seduto.
-   L'altezza totale resta uguale: quello che si toglie sopra si aggiunge sotto. */
-html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 200px !important; }
-html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 400px !important; }
+/* Home, primo riquadro: testo centrato in verticale, foto spostata in modo che Fabio stia
+   al centro ma quasi in fondo (circa all'82% dell'altezza), con cielo e palme dietro al testo. */
+html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 300px !important; }
+html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 300px !important; }
+html body .elementor-2313 .elementor-element.elementor-element-bb994fa.e-con { background-size: auto 140% !important; background-position: 52% 0% !important; background-repeat: no-repeat !important; }
+@media (min-width: 1490px) {
+  /* schermi larghi: la foto deve coprire tutta la larghezza, quindi si sposta su quanto serve */
+  html body .elementor-2313 .elementor-element.elementor-element-bb994fa.e-con { background-size: max(100%, 1489px) auto !important; background-position: 52% calc(581px - 0.39 * max(100vw, 1489px)) !important; }
+}
 @media (max-width: 767px) {
-  html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 150px !important; }
-  html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 350px !important; }
+  html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 250px !important; }
+  html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 250px !important; }
 }

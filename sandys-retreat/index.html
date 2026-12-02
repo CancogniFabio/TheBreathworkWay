@@ -2088,13 +2088,18 @@ html body #sEmail .tbw-call-cta .tbw-call-cta-eye { text-transform: uppercase !i
 }
 /* BGFIX end */
 
-/* Home: titolo e sottotitolo del primo riquadro più in alto, così non coprono Fabio seduto.
-   L'altezza totale resta uguale: quello che si toglie sopra si aggiunge sotto. */
-html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 200px !important; }
-html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 400px !important; }
+/* Home, primo riquadro: testo centrato in verticale, foto spostata in modo che Fabio stia
+   al centro ma quasi in fondo (circa all'82% dell'altezza), con cielo e palme dietro al testo. */
+html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 300px !important; }
+html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 300px !important; }
+html body .elementor-2313 .elementor-element.elementor-element-bb994fa.e-con { background-size: auto 140% !important; background-position: 52% 0% !important; background-repeat: no-repeat !important; }
+@media (min-width: 1490px) {
+  /* schermi larghi: la foto deve coprire tutta la larghezza, quindi si sposta su quanto serve */
+  html body .elementor-2313 .elementor-element.elementor-element-bb994fa.e-con { background-size: max(100%, 1489px) auto !important; background-position: 52% calc(581px - 0.39 * max(100vw, 1489px)) !important; }
+}
 @media (max-width: 767px) {
-  html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 150px !important; }
-  html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 350px !important; }
+  html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 250px !important; }
+  html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 250px !important; }
 }
 </style></head><body class="wp-singular page-template page-template-elementor_canvas page page-id-3577 wp-theme-astra theme-astra woocommerce-js ehf-template-astra ehf-stylesheet-astra ast-desktop ast-page-builder-template ast-no-sidebar astra-4.11.2 ast-single-post ast-inherit-site-logo-transparent ast-hfb-header ast-normal-title-enabled elementor-default elementor-template-canvas elementor-kit-47 elementor-page elementor-page-3577 cmplz-functional cmplz-eu cmplz-optin e--ua-blink e--ua-chrome e--ua-webkit" data-elementor-device-mode="desktop" data-rsssl="1" style=""><div class="elementor elementor-3577" data-elementor-id="3577" data-elementor-type="wp-page"><div class="elementor-element elementor-element-70318ca e-flex e-con-boxed e-con e-parent e-lazyloaded" data-e-type="container" data-element_type="container" data-id="70318ca"><div class="e-con-inner"><div class="elementor-element elementor-element-c35ab70 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="c35ab70" data-widget_type="html.default"><div class="elementor-widget-container">
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Sandy's Morocco Birthday Retreat · September 2026</title><section class="hero"><div class="hero-bg"></div><div class="hero-content"><p class="hero-eyebrow">The Breathwork Way · Birthday Retreat</p><h1>Morocco<br/><em>for Sandy's 60th</em></h1><div class="hero-rule"></div><div class="hero-meta">

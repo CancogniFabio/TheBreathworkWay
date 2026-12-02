@@ -2276,13 +2276,18 @@ html body #sEmail .tbw-call-cta .tbw-call-cta-eye { text-transform: uppercase !i
 }
 /* BGFIX end */
 
-/* Home: titolo e sottotitolo del primo riquadro più in alto, così non coprono Fabio seduto.
-   L'altezza totale resta uguale: quello che si toglie sopra si aggiunge sotto. */
-html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 200px !important; }
-html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 400px !important; }
+/* Home, primo riquadro: testo centrato in verticale, foto spostata in modo che Fabio stia
+   al centro ma quasi in fondo (circa all'82% dell'altezza), con cielo e palme dietro al testo. */
+html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 300px !important; }
+html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 300px !important; }
+html body .elementor-2313 .elementor-element.elementor-element-bb994fa.e-con { background-size: auto 140% !important; background-position: 52% 0% !important; background-repeat: no-repeat !important; }
+@media (min-width: 1490px) {
+  /* schermi larghi: la foto deve coprire tutta la larghezza, quindi si sposta su quanto serve */
+  html body .elementor-2313 .elementor-element.elementor-element-bb994fa.e-con { background-size: max(100%, 1489px) auto !important; background-position: 52% calc(581px - 0.39 * max(100vw, 1489px)) !important; }
+}
 @media (max-width: 767px) {
-  html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 150px !important; }
-  html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 350px !important; }
+  html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 250px !important; }
+  html body .elementor-2313 .elementor-element-604bb46 > .elementor-widget-container { margin-bottom: 250px !important; }
 }
 </style><style id="tbw-seo-css">@media (max-width: 767px){.tbw-hfix-1.tbw-hfix-1{line-height:49px !important}}@media (min-width: 768px){.tbw-hfix-1.tbw-hfix-1{line-height:70px !important}}</style><link href="https://www.thebreathworkway.com/breathwork-lisbon/" hreflang="en" rel="alternate"/><link href="https://www.thebreathworkway.com/it/percorsi/" hreflang="it" rel="alternate"/><link href="https://www.thebreathworkway.com/breathwork-lisbon/" hreflang="x-default" rel="alternate"/><style id="tbw-lang-css">.tbw-lang>a.menu-link{font-size:.8em;letter-spacing:.08em;opacity:.75}.tbw-lang>a.menu-link:hover{opacity:1}.tbw-lang .tbw-lang-on{font-weight:700}</style></head><body class="wp-singular page-template-default page page-id-2471 wp-theme-astra theme-astra woocommerce-js ehf-template-astra ehf-stylesheet-astra ast-desktop ast-page-builder-template ast-no-sidebar astra-4.11.2 ast-single-post ast-inherit-site-logo-transparent ast-hfb-header ast-normal-title-enabled elementor-default elementor-template-full-width elementor-kit-47 elementor-page elementor-page-2471 cmplz-functional cmplz-eu cmplz-optin e--ua-blink e--ua-chrome e--ua-webkit" data-elementor-device-mode="desktop" data-rsssl="1" itemscope="itemscope" itemtype="https://schema.org/WebPage" style=""><a class="skip-link screen-reader-text" href="#content" title="Skip to content">
 Skip to content</a><div class="hfeed site" id="page"><header class="site-header header-main-layout-1 ast-primary-menu-enabled ast-hide-custom-menu-mobile ast-builder-menu-toggle-icon ast-mobile-header-inline" id="masthead" itemid="#masthead" itemscope="itemscope" itemtype="https://schema.org/WPHeader"><div data-toggle-type="dropdown" id="ast-desktop-header"><div class="ast-main-header-wrap main-header-bar-wrap"><div class="ast-primary-header-bar ast-primary-header main-header-bar site-header-focus-item" data-section="section-primary-header-builder"><div class="site-primary-header-wrap ast-builder-grid-row-container site-header-focus-item ast-container" data-section="section-primary-header-builder"><div class="ast-builder-grid-row ast-builder-grid-row-has-sides ast-builder-grid-row-no-center"><div class="site-header-primary-section-left site-header-section ast-flex site-header-section-left"><div class="ast-builder-layout-element ast-flex site-header-focus-item" data-section="title_tagline"><div class="site-branding ast-site-identity" itemscope="itemscope" itemtype="https://schema.org/Organization"><div class="ast-site-title-wrap">
