@@ -2959,12 +2959,29 @@ html body label.tbw-optin { display: flex !important; align-items: flex-start; g
 html body label.tbw-optin input { flex: none; width: 20px !important; height: 20px !important; margin: 3px 0 0 !important; accent-color: #729A94; }
 html body .tbw-optin-tx { font-family: Archivo, sans-serif !important; font-size: 15px !important; line-height: 1.5 !important; color: #3d4744 !important; text-transform: none !important; letter-spacing: -.2px !important; font-weight: 400 !important; }
 html body .tbw-optin-tx b { color: #1C2724; font-weight: 500; }
+
+/* Offerings, "Hey, I'm Fabio": le quattro voci su telefono una sotto l'altra (si sovrapponevano) */
+@media (max-width: 767px) {
+  html body .elementor-2471 .elementor-element.elementor-element-ed97c7b { display: flex !important; flex-direction: column !important; gap: 22px !important; grid-template-rows: none !important; }
+  html body .elementor-2471 .elementor-element-ed97c7b > .e-con { display: flex !important; flex-direction: column !important; gap: 6px !important; height: auto !important; min-height: 0 !important; }
+  html body .elementor-2471 .elementor-element-ed97c7b > .e-con > .elementor-widget, html body .elementor-2471 .elementor-element-ed97c7b > .e-con > .elementor-widget > .elementor-widget-container { position: static !important; margin: 0 !important; }
+}
+@media (max-width: 767px) {
+  html body .elementor-2471 .elementor-element-ed97c7b > .e-con { padding: 0 !important; gap: 8px !important; }
+  html body .elementor-2471 .elementor-element-ed97c7b > .e-con p { margin: 0 !important; }
+  html body .elementor-2471 .elementor-element.elementor-element-ed97c7b { gap: 24px !important; padding-left: 0 !important; padding-right: 0 !important; }
+}
+
+/* Offerings, "Retreats & Collaborations": niente spazio vuoto sotto il bottone */
+html body .elementor-2471 .elementor-element.elementor-element-dfa2cfd { padding-bottom: 36px !important; height: auto !important; min-height: 0 !important; align-self: flex-start !important; --min-height: 0px !important; }
+html body .elementor-2471 .elementor-element-dfa2cfd > .elementor-element:last-child,
+html body .elementor-2471 .elementor-element-dfa2cfd > .elementor-element:last-child > .elementor-widget-container { margin-bottom: 0 !important; }
 </style><style id="tbw-space">@media (min-width: 1025px){
 html body .elementor-2313 .elementor-element.elementor-element-029dd76{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-0a8287d{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-0a8287d > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-0b11479{margin-top:16px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-0b11da3{margin-top:16px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-0b11479{margin-top:40px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-0b11da3{margin-top:40px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-134820fd{margin-top:16px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-14501a6{margin-top:12px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-18a2ced > :nth-child(1){margin-bottom:0px!important;}
@@ -2975,20 +2992,21 @@ html body .elementor-2313 .elementor-element.elementor-element-33168ee{margin-bo
 html body .elementor-2313 .elementor-element.elementor-element-33168ee > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-3559df8 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-3d09d521 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-3ef616e{margin-top:16px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-3ef616e{margin-top:40px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4048c65{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4048c65 > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3){margin-top:24px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3){margin-top:16px!important;margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4){margin-top:16px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4){margin-top:16px!important;margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(3){margin-top:16px!important;margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(4){margin-top:16px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(4){margin-top:16px!important;margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(2){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(3){margin-top:16px!important;margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(4){margin-top:16px!important;margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3){margin-top:11px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-494f085{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4deb9f0{margin-top:12px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4f7cf15 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
@@ -3011,9 +3029,6 @@ html body .elementor-2313 .elementor-element.elementor-element-9973fdb{margin-bo
 html body .elementor-2313 .elementor-element.elementor-element-9973fdb > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-9cd5a75{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-a31cb6c{margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-a4ef530{margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-a4ef530 > :nth-child(1){margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-ac663bc{margin-top:16px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-ad80003{margin-top:12px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-ad80003 > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-aea73e6{margin-bottom:0px!important;}
@@ -3030,7 +3045,7 @@ html body .elementor-2313 .elementor-element.elementor-element-d270b01 > :nth-ch
 html body .elementor-2313 .elementor-element.elementor-element-d9a3a14 > :nth-child(1){margin-top:24px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-e1c3610 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-ea77095{margin-top:12px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-f17b620{margin-top:16px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-f17b620{margin-top:40px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-f325869{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-f325869 > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-f981d5d{margin-top:24px!important;}
@@ -3040,8 +3055,8 @@ html body .elementor-2313 .elementor-element.elementor-element-fba44ff > :nth-ch
 html body .elementor-2313 .elementor-element.elementor-element-029dd76{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-0a8287d{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-0a8287d > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-0b11479{margin-top:16px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-0b11da3{margin-top:16px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-0b11479{margin-top:40px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-0b11da3{margin-top:40px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-134820fd{margin-top:16px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-14501a6{margin-top:12px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-18a2ced > :nth-child(1){margin-bottom:0px!important;}
@@ -3052,7 +3067,7 @@ html body .elementor-2313 .elementor-element.elementor-element-33168ee{margin-bo
 html body .elementor-2313 .elementor-element.elementor-element-33168ee > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-3559df8 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-3d09d521 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-3ef616e{margin-top:16px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-3ef616e{margin-top:40px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4048c65{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4048c65 > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2){margin-bottom:0px!important;}
@@ -3065,7 +3080,8 @@ html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-ch
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(4){margin-top:16px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(2){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(3){margin-top:16px!important;margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(4){margin-top:16px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(4){margin-top:16px!important;margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3){margin-top:40px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-494f085{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4deb9f0{margin-top:12px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4f7cf15 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
@@ -3088,9 +3104,6 @@ html body .elementor-2313 .elementor-element.elementor-element-9973fdb{margin-bo
 html body .elementor-2313 .elementor-element.elementor-element-9973fdb > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-9cd5a75{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-a31cb6c{margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-a4ef530{margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-a4ef530 > :nth-child(1){margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-ac663bc{margin-top:16px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-ad80003{margin-top:12px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-ad80003 > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-aea73e6{margin-bottom:0px!important;}
@@ -3107,7 +3120,7 @@ html body .elementor-2313 .elementor-element.elementor-element-d270b01 > :nth-ch
 html body .elementor-2313 .elementor-element.elementor-element-d9a3a14 > :nth-child(1){margin-top:24px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-e1c3610 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-ea77095{margin-top:12px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-f17b620{margin-top:16px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-f17b620{margin-top:40px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-f325869{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-f325869 > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-f981d5d{margin-top:24px!important;}
@@ -3115,12 +3128,19 @@ html body .elementor-2313 .elementor-element.elementor-element-fba44ff > :nth-ch
 }
 @media (max-width: 767px){
 html body .elementor-2313 .elementor-element.elementor-element-029dd76{margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-0a8287d{margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-0a8287d > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-0b11479{margin-top:40px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-0b11da3{margin-top:40px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-14501a6{margin-top:10px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-14501a6 > :nth-child(1){margin-top:2px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-18a2ced > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-2d9120c > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-33168ee{margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-33168ee > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-3559df8 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-3d09d521 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-3ef616e{margin-top:40px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4048c65{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4048c65 > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2){margin-bottom:0px!important;}
@@ -3133,7 +3153,8 @@ html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-ch
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(4){margin-top:16px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(2){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(3){margin-top:16px!important;margin-bottom:0px!important;}
-html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(4){margin-top:16px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(4){margin-top:16px!important;margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-4747496 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3){margin-top:40px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-494f085{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4deb9f0{margin-top:12px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-4f7cf15 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
@@ -3151,6 +3172,8 @@ html body .elementor-2313 .elementor-element.elementor-element-8f65802{margin-to
 html body .elementor-2313 .elementor-element.elementor-element-8f65802 > :nth-child(1){margin-top:2px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-91e6190{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-9279cf7{margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-9804b15{margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-9804b15 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-9973fdb{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-9973fdb > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-9cd5a75{margin-bottom:0px!important;}
@@ -3167,9 +3190,12 @@ html body .elementor-2313 .elementor-element.elementor-element-cdfbc81{margin-to
 html body .elementor-2313 .elementor-element.elementor-element-cdfbc81 > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-ceb8d1c{margin-top:10px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-ceb8d1c > :nth-child(1){margin-top:2px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-d270b01{margin-bottom:0px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-d270b01 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-d9a3a14 > :nth-child(1){margin-top:24px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-e1c3610 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-ea77095{margin-top:12px!important;}
+html body .elementor-2313 .elementor-element.elementor-element-f17b620{margin-top:40px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-f325869{margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-f325869 > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-2313 .elementor-element.elementor-element-f981d5d{margin-top:24px!important;}
@@ -3585,19 +3611,19 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
 
   /* campo messaggio: domanda e suggerimento cambiano in base a cosa si sceglie */
   var MSG = {
-    'Calm my system': ['What keeps you on alert?', 'For example: poor sleep, racing thoughts, stress at work.',
-                       'Cosa ti tiene in allerta?', 'Per esempio: dormi male, pensieri che girano, stress al lavoro.'],
-    'Fix how I breathe': ['What do you notice in your breathing?', 'For example: mouth breathing, short of breath, tight chest, breathing in sport.',
-                          'Cosa noti nel tuo respiro?', 'Per esempio: respiri con la bocca, fiato corto, petto contratto, il respiro nello sport.'],
-    'Go deeper': ['What would you like to work through?', 'A few lines on what feels stuck, and any inner work you have already done.',
-                  'Su cosa vorresti lavorare?', 'Qualche riga su cosa senti bloccato e sul lavoro interiore che hai già fatto.'],
-    '6-week program': ['What would you like to change in these six weeks?', 'Where you are today and where you would like to be at the end.',
-                       'Cosa vorresti cambiare in queste sei settimane?', 'Da dove parti oggi e dove vorresti arrivare alla fine.'],
+    'Calm my system': ['What makes you want to find calm right now?', 'For example: you sleep badly, your mind won’t switch off, work feels like a lot.',
+                       'Perché senti il bisogno di ritrovare la calma?', 'Per esempio: dormi male, la testa non si spegne, il lavoro ti pesa.'],
+    'Fix how I breathe': ['Why would you like to work on your breathing?', 'For example: you breathe through your mouth, run out of breath, or want to breathe better in sport.',
+                          'Perché vorresti lavorare sul tuo respiro?', 'Per esempio: respiri con la bocca, ti manca il fiato o vuoi respirare meglio nello sport.'],
+    'Go deeper': ['What would you like to explore in this session?', 'For example: something that feels stuck, an emotion you keep pushing down, a change you are going through.',
+                  'Cosa vorresti esplorare in questa sessione?', 'Per esempio: qualcosa che senti bloccato, un’emozione che continui a reprimere, un cambiamento che stai vivendo.'],
+    '6-week program': ['What would you like to be different after six weeks?', 'For example: sleeping better, feeling less anxious, having a practice that sticks.',
+                       'Cosa vorresti che fosse diverso tra sei settimane?', 'Per esempio: dormire meglio, sentirti meno in ansia, avere una pratica che resta.'],
     'Make it last': null,
-    'Not sure yet': ['How are you feeling these days?', 'A few lines are enough. We will choose the right session together.',
-                     'Come ti senti in questo periodo?', 'Bastano poche righe. La sessione giusta la scegliamo insieme.'],
-    call: ['What would you like to talk about?', 'Two lines are enough, so I can prepare the call.',
-           'Di cosa vorresti parlare?', 'Bastano due righe, così preparo la chiamata.'],
+    'Not sure yet': ['What is going on for you at the moment?', 'A few lines are enough. We will choose the right session together.',
+                     'Cosa sta succedendo in questo periodo?', 'Bastano poche righe. La sessione giusta la scegliamo insieme.'],
+    call: ['What would you like to talk about on the call?', 'Two lines are enough, so I can prepare.',
+           'Di cosa vorresti parlare nella chiamata?', 'Bastano due righe, così mi preparo.'],
     group: ['Anything I should know?', 'For example: if it is your first time, or if you are coming with friends.',
             'C’è qualcosa che dovrei sapere?', 'Per esempio: se è la prima volta o se vieni con amici.'],
     retreat: ['What draws you to this retreat?', 'A few lines about you and what you are hoping for.',

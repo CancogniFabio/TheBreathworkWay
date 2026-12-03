@@ -13,19 +13,22 @@ async (opts) => {
     if (ROLES) { const k = path(el); if (k in ROLES) return ROLES[k]; }
     const cs = getComputedStyle(el);
     const fam = cs.fontFamily.toLowerCase(), fs = parseFloat(cs.fontSize);
-    if (el.matches('.elementor-button,button,a[class*="btn"],a.tbw-modal-send')) return 'button';
+    if (el.closest('.bwo-tabs > .bwo-tab, .bwo-tab')) return 'text';
+    const BTN = '.elementor-button,a[class*="btn"],a.tbw-modal-send,.tbw-cta-btn-dark,.tbw-dw-more';
+    if (el.closest(BTN)) return 'button';
+    { const q = el.querySelector(BTN); if (q && q.textContent.trim() === el.textContent.trim()) return 'button'; }
     if (fam.includes('antonio')) return fs >= 40 ? 'title' : (fs >= 26 ? 'subtitle' : 'smalltitle');
     if (fam.includes('archivo')) return (cs.textTransform === 'uppercase' && fs <= 18) ? 'eyebrow' : 'text';
     return null;
   }
   function collect() {
-    const all = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,blockquote,div,.elementor-button,button,a[class*="btn"]')].filter(el => {
+    const all = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,blockquote,div,.elementor-button,a[class*="btn"],a.tbw-modal-send,a.tbw-dw-more')].filter(el => {
       if (el.closest(EXCL)) return false;
       const r = el.getBoundingClientRect();
       if (r.width < 20 || r.height < 8) return false;
       const cs = getComputedStyle(el);
-      if (cs.visibility === 'hidden' || cs.display === 'none' || cs.display.startsWith('inline') && !el.matches('.elementor-button,a[class*="btn"]')) return false;
-      const isBtn = el.matches('.elementor-button,button,a[class*="btn"]');
+      if (cs.visibility === 'hidden' || cs.display === 'none' || cs.display.startsWith('inline') && !el.matches('.elementor-button,a[class*="btn"],a.tbw-modal-send,a.tbw-dw-more')) return false;
+      const isBtn = el.matches('.elementor-button,a[class*="btn"],a.tbw-modal-send,a.tbw-dw-more');
       const own = [...el.childNodes].some(n => (n.nodeType === 3 && n.textContent.trim().length > 1) || (n.nodeType === 1 && getComputedStyle(n).display.startsWith('inline') && n.textContent.trim().length > 1));
       if (!own && !isBtn) return false;
       return !!role(el);
@@ -70,7 +73,7 @@ async (opts) => {
     if (a === 'subtitle' && b === 'text') return gap <= 60 ? 16 : null;
     if (a === 'smalltitle' && b === 'text') return gap <= 40 ? 10 : null;
     if (a === 'text' && b === 'text') return (btag === 'li' || atag === 'li' || gap < 8) ? null : (gap <= 40 ? 16 : null);
-    if ((a === 'text' || a === 'title' || a === 'subtitle') && b === 'button') return gap <= 140 ? 32 : null;
+    if ((a === 'text' || a === 'title' || a === 'subtitle') && b === 'button') return gap <= 60 ? 40 : null;
     return null;
   }
   const rules = new Map();   // selettore -> {mt, mb}
@@ -146,7 +149,27 @@ async (opts) => {
       render(); await sleep(80);
     }
   }
+  // colonne allungate dalla colonna accanto (es. foto alta): contenuto centrato invece di un vuoto sotto
+  const center = [];
+  if (!opts.check) {
+    document.querySelectorAll('.e-con').forEach(c => {
+      if (c.closest(EXCL)) return;
+      const cs = getComputedStyle(c), par = c.parentElement && c.parentElement.closest('.e-con');
+      if (!par || cs.display !== 'flex' || !cs.flexDirection.startsWith('column')) return;
+      const pcs = getComputedStyle(c.parentElement.classList.contains('e-con-inner') ? c.parentElement : par);
+      if (!pcs.flexDirection.startsWith('row')) return;
+      const inner = c.querySelector(':scope > .e-con-inner') || c;
+      const kids = [...inner.children].filter(k => k.getBoundingClientRect().height > 0);
+      if (!kids.length) return;
+      const r = c.getBoundingClientRect(), last = kids[kids.length - 1].getBoundingClientRect(), first = kids[0].getBoundingClientRect();
+      const below = r.bottom - parseFloat(cs.paddingBottom) - last.bottom, above = first.top - r.top - parseFloat(cs.paddingTop);
+      if (below > 80 && above < 40 && kids.some(k => k.querySelector('.elementor-button, a[class*="btn"]'))) {
+        const sl = sel(c); if (sl) center.push(sl);
+      }
+    });
+    if (center.length) { style.textContent += '\n' + center.map(s => s + '{justify-content:center!important}').join('\n'); }
+  }
   const roles = {};
   if (!ROLES) { style.textContent = ''; collect().forEach(el => { roles[path(el)] = role(el); }); render(); }
-  return {rules: [...rules].map(([s, v]) => [s, v]), report, roles};
+  return {rules: [...rules].map(([s, v]) => [s, v]), report, roles, center};
 }

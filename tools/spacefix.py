@@ -3,7 +3,7 @@
 Scala (distanza tra i riquadri dei testi):
   occhiello -> titolo/sottotitolo 12 · titolo -> sottotitolo 12 · titolo -> testo 24
   sottotitolo -> testo 16 · titoletto -> testo 10 · paragrafo -> paragrafo 16
-  testo/titolo -> bottone 32 · titolo -> inizio dei contenuti (card, passi) 48 (40 su telefono)
+  testo/titolo -> bottone 40 · titolo -> inizio dei contenuti (card, passi) 48 (40 su telefono)
 Serve il sito su localhost:8811 e playwright. Misura nel browser, prova le regole finché le
 distanze tornano, poi scrive le regole in responsive.css tra i marcatori SPACEFIX.
 Dopo: ./tools/rebuild.sh
@@ -15,6 +15,7 @@ os.chdir(ROOT)
 SKIP = ('dist', 'golive', 'tools', 'assets', 'sandys-retreat', 'coherent-breathing', 'box-breathing', 'centering-process', 'it')
 pages = [''] + sorted(set(os.path.dirname(f) for f in glob.glob('*/index.html') if not f.startswith(SKIP)))
 JS = open(os.path.join(ROOT, 'tools', 'spacefix.js')).read()
+SKIP_BP = {('contact', 390)}  # a mano: qui le regole stringevano troppo il blocco contatti
 BP = {1440: '(min-width: 1025px)', 820: '(min-width: 768px) and (max-width: 1024px)', 390: '(max-width: 767px)'}
 
 
@@ -39,6 +40,8 @@ async def main():
                 slug = pth or 'home'
                 for s, v in r['rules']:
                     out.setdefault(slug, {}).setdefault(w, {})[s] = v
+                for s in r.get('center', []):
+                    out.setdefault(slug, {}).setdefault(w, {}).setdefault(s, {})['jc'] = 1
                 rep[(pth or 'home') + '@' + str(w)] = r['report']
             await pg.close()
         await b.close()
@@ -48,12 +51,14 @@ async def main():
     for pth, per in out.items():
         css = []
         for w, bp in BP.items():
-            rs = per.get(w, {})
+            rs = per.get(w, {}) if (pth, w) not in SKIP_BP else {}
             if not rs:
                 continue
             css.append('@media %s{' % bp)
             for s, v in sorted(rs.items()):
                 d = ''.join('%s:%dpx!important;' % (k, v[kk]) for k, kk in (('margin-top', 'mt'), ('margin-bottom', 'mb')) if kk in v)
+                if v.get('jc'):
+                    d += 'justify-content:center!important;'
                 css.append('%s{%s}' % (s, d)); n += 1
             css.append('}')
         res[pth] = '\n'.join(css)

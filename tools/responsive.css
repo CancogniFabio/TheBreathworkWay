@@ -507,3 +507,20 @@ html body label.tbw-optin { display: flex !important; align-items: flex-start; g
 html body label.tbw-optin input { flex: none; width: 20px !important; height: 20px !important; margin: 3px 0 0 !important; accent-color: #729A94; }
 html body .tbw-optin-tx { font-family: Archivo, sans-serif !important; font-size: 15px !important; line-height: 1.5 !important; color: #3d4744 !important; text-transform: none !important; letter-spacing: -.2px !important; font-weight: 400 !important; }
 html body .tbw-optin-tx b { color: #1C2724; font-weight: 500; }
+
+/* Offerings, "Hey, I'm Fabio": le quattro voci su telefono una sotto l'altra (si sovrapponevano) */
+@media (max-width: 767px) {
+  html body .elementor-2471 .elementor-element.elementor-element-ed97c7b { display: flex !important; flex-direction: column !important; gap: 22px !important; grid-template-rows: none !important; }
+  html body .elementor-2471 .elementor-element-ed97c7b > .e-con { display: flex !important; flex-direction: column !important; gap: 6px !important; height: auto !important; min-height: 0 !important; }
+  html body .elementor-2471 .elementor-element-ed97c7b > .e-con > .elementor-widget, html body .elementor-2471 .elementor-element-ed97c7b > .e-con > .elementor-widget > .elementor-widget-container { position: static !important; margin: 0 !important; }
+}
+@media (max-width: 767px) {
+  html body .elementor-2471 .elementor-element-ed97c7b > .e-con { padding: 0 !important; gap: 8px !important; }
+  html body .elementor-2471 .elementor-element-ed97c7b > .e-con p { margin: 0 !important; }
+  html body .elementor-2471 .elementor-element.elementor-element-ed97c7b { gap: 24px !important; padding-left: 0 !important; padding-right: 0 !important; }
+}
+
+/* Offerings, "Retreats & Collaborations": niente spazio vuoto sotto il bottone */
+html body .elementor-2471 .elementor-element.elementor-element-dfa2cfd { padding-bottom: 36px !important; height: auto !important; min-height: 0 !important; align-self: flex-start !important; --min-height: 0px !important; }
+html body .elementor-2471 .elementor-element-dfa2cfd > .elementor-element:last-child,
+html body .elementor-2471 .elementor-element-dfa2cfd > .elementor-element:last-child > .elementor-widget-container { margin-bottom: 0 !important; }
