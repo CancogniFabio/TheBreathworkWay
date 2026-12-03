@@ -497,3 +497,7 @@ html body .bwo-panel .bwo-chips + .bwo-lbl { margin-top: 28px !important; }
   html body .bwo-panel .bwo-side .bwo-in { height: auto !important; padding: 20px 48px !important; flex-direction: row !important; justify-content: flex-end !important; align-items: center; }
   html body .bwo-panel .bwo-side .bwo-btn { width: auto !important; }
 }
+
+/* moduli: prefisso e numero WhatsApp sulla stessa riga */
+html body .tbw-wa .tbw-phone { display: grid !important; grid-template-columns: 130px 1fr; gap: 8px; }
+html body .tbw-wa .tbw-phone select, html body .tbw-wa .tbw-phone input { width: 100%; min-width: 0; }

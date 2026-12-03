@@ -1885,6 +1885,10 @@ html body .bwo-panel .bwo-chips + .bwo-lbl { margin-top: 28px !important; }
   html body .bwo-panel .bwo-side .bwo-in { height: auto !important; padding: 20px 48px !important; flex-direction: row !important; justify-content: flex-end !important; align-items: center; }
   html body .bwo-panel .bwo-side .bwo-btn { width: auto !important; }
 }
+
+/* moduli: prefisso e numero WhatsApp sulla stessa riga */
+html body .tbw-wa .tbw-phone { display: grid !important; grid-template-columns: 130px 1fr; gap: 8px; }
+html body .tbw-wa .tbw-phone select, html body .tbw-wa .tbw-phone input { width: 100%; min-width: 0; }
 </style><style id="tbw-seo-css">@media (max-width: 767px){.tbw-hfix-1.tbw-hfix-1{line-height:45.5px !important}}@media (min-width: 768px){.tbw-hfix-1.tbw-hfix-1{line-height:65px !important}}</style><style id="tbw-space">@media (min-width: 1025px){
 html body .elementor-2979 .elementor-element.elementor-element-134820fd{margin-top:16px!important;}
 html body .elementor-2979 .elementor-element.elementor-element-14501a6{margin-top:12px!important;}
@@ -2153,7 +2157,7 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
       e.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
       var sel = form.querySelector('select[name="option"]');
-      form.querySelector('input[name="_subject"]').value = 'Book this session: ' + sel.options[sel.selectedIndex].text;
+      form.querySelector('input[name="subject"]').value = 'Book this session: ' + sel.options[sel.selectedIndex].text;
       btn.disabled = true;
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
@@ -2187,7 +2191,7 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
       if (bad.length) { bad.forEach(function (x) { x.classList.add('tbw-bad'); }); bad[0].focus(); return; }
       var btn = cf.querySelector('button[type="submit"]');
       var sub = cf.querySelector('.tbw-sub.on select');
-      cf.querySelector('input[name="_subject"]').value = 'Contact: ' + pick.options[pick.selectedIndex].text +
+      cf.querySelector('input[name="subject"]').value = 'Contact: ' + pick.options[pick.selectedIndex].text +
         (sub ? ' · ' + sub.options[sub.selectedIndex].value : '');
       btn.disabled = true;
       fetch(cf.action, { method: 'POST', body: new FormData(cf), headers: { Accept: 'application/json' } })
@@ -2225,6 +2229,9 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
       } catch (e) { clearInterval(t); }
     }, 250);
   });
+
+  /* prefisso WhatsApp: sulle pagine italiane parte da +39 */
+  if (IT) [].forEach.call(document.querySelectorAll('select[name="whatsapp_country"]'), function (s) { if (s.value === '+351') s.value = '+39'; });
 
   /* ---------- chiamata gratuita di 20 minuti ----------
      CALL_URL: link Calendly della chiamata. Vuoto = i bottoni portano al modulo Contatti con "chiamata" già scelta. */

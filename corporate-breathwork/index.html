@@ -2398,6 +2398,10 @@ html body .bwo-panel .bwo-chips + .bwo-lbl { margin-top: 28px !important; }
   html body .bwo-panel .bwo-side .bwo-in { height: auto !important; padding: 20px 48px !important; flex-direction: row !important; justify-content: flex-end !important; align-items: center; }
   html body .bwo-panel .bwo-side .bwo-btn { width: auto !important; }
 }
+
+/* moduli: prefisso e numero WhatsApp sulla stessa riga */
+html body .tbw-wa .tbw-phone { display: grid !important; grid-template-columns: 130px 1fr; gap: 8px; }
+html body .tbw-wa .tbw-phone select, html body .tbw-wa .tbw-phone input { width: 100%; min-width: 0; }
 </style><style id="tbw-seo-css">@media (max-width: 767px){.tbw-hfix-1.tbw-hfix-1{line-height:49px !important}}@media (min-width: 768px){.tbw-hfix-1.tbw-hfix-1{line-height:70px !important}}@media (max-width: 767px){.tbw-hfix-2.tbw-hfix-2{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-2.tbw-hfix-2{line-height:22.4px !important}}@media (max-width: 767px){.tbw-hfix-3.tbw-hfix-3{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-3.tbw-hfix-3{line-height:22.4px !important}}@media (max-width: 767px){.tbw-hfix-4.tbw-hfix-4{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-4.tbw-hfix-4{line-height:22.4px !important}}@media (max-width: 767px){.tbw-hfix-5.tbw-hfix-5{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-5.tbw-hfix-5{line-height:22.4px !important}}@media (max-width: 767px){.tbw-hfix-6.tbw-hfix-6{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-6.tbw-hfix-6{line-height:22.4px !important}}@media (max-width: 767px){.tbw-hfix-7.tbw-hfix-7{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-7.tbw-hfix-7{line-height:22.4px !important}}</style><style id="tbw-space">@media (min-width: 1025px){
 html body .elementor-3524 .elementor-element.elementor-element-000f0e4{margin-top:12px!important;}
 html body .elementor-3524 .elementor-element.elementor-element-0055cd5 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3){margin-bottom:0px!important;}
@@ -2723,7 +2727,7 @@ Book a Free Call
 </button></div><div class="tbw-modal-overlay" id="tbw-form-modal" onclick="if(event.target === this) this.classList.remove('tbw-modal-open')"><div aria-labelledby="tbw-corp-title" aria-modal="true" class="tbw-modal-box" role="dialog">
 <button aria-label="Close" class="tbw-modal-close" onclick="document.getElementById('tbw-form-modal').classList.remove('tbw-modal-open')" type="button">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-</button><div id="tbw-form-view"><h2 class="tbw-modal-title" id="tbw-corp-title">Book a free call</h2><p class="tbw-modal-sub">Tell me a bit about your organisation and what you're looking for. I'll get back to you within 48 hours to set up a free 20-minute call.</p><form class="tbw-form" id="tbw-corp-form" onsubmit="return tbwHandleSubmit(event)"><div class="tbw-form-row"><div class="tbw-field">
+</button><div id="tbw-form-view"><h2 class="tbw-modal-title" id="tbw-corp-title">Book a free call</h2><p class="tbw-modal-sub">Tell me a bit about your organisation and what you're looking for. I'll get back to you within 48 hours to set up a free 20-minute call.</p><form class="tbw-form" id="tbw-corp-form" onsubmit="return tbwHandleSubmit(event)"><input name="subject" type="hidden" value="Corporate enquiry"/><div class="tbw-form-row"><div class="tbw-field">
 <label>First Name *</label>
 <input name="first_name" required="" type="text"/></div><div class="tbw-field">
 <label>Last Name *</label>
@@ -2747,11 +2751,11 @@ Book a Free Call
 <label>Venue *</label>
 <select name="venue" required=""><option disabled="" selected="" value="">Select an option</option><option>I have a venue</option><option>I will need a venue</option>
 </select></div><div class="tbw-field">
-<label>Message</label><textarea name="message" rows="3"></textarea></div><div class="tbw-field tbw-checkbox-field">
+<label>Message *</label><textarea name="message" placeholder="A few lines about your team and what you have in mind." required="" rows="3"></textarea></div><div class="tbw-field tbw-checkbox-field">
 <label class="tbw-checkbox-label">
 <input name="newsletter" type="checkbox" value="yes"/>
 <span>Send me breathe on sunday too, my weekly email (optional).</span>
-</label><p class="tbw-form-note">I use your details only to reply to your request, as described in my <a href="../privacy-policy/" rel="noopener" target="_blank">Privacy Policy</a>.</p></div><button class="tbw-submit-btn" type="submit">Send Request</button></form></div><div class="tbw-thankyou" id="tbw-thankyou-view" style="display: none;"><h2 class="tbw-modal-title">The Breathwork Way</h2><p class="tbw-modal-sub">Thank you, your request has been sent. I'll get back to you within 48 hours to set up the call.</p>
+</label><p class="tbw-form-note">I use your details only to reply to your request, as described in my <a href="../privacy-policy/" rel="noopener" target="_blank">Privacy Policy</a>.</p></div><button class="tbw-submit-btn" type="submit">Send Request</button></form></div><div class="tbw-thankyou" id="tbw-thankyou-view" style="display: none;"><h2 class="tbw-modal-title">Thank you</h2><p class="tbw-modal-sub">Thank you, your request has been sent. I'll get back to you within 48 hours to set up the call.</p>
 <button class="tbw-submit-btn" onclick="document.getElementById('tbw-form-modal').classList.remove('tbw-modal-open')" type="button">Close</button></div></div></div> <script>document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.getElementById('tbw-form-modal');if(m)m.classList.remove('tbw-modal-open')}});async function tbwHandleSubmit(event){event.preventDefault();const form=event.target;const data=new FormData(form);const submitBtn=form.querySelector('.tbw-submit-btn');submitBtn.disabled=!0;submitBtn.textContent='Sending...';try{const response=await fetch('https://formspree.io/f/mqpkwprq',{method:'POST',body:data,headers:{'Accept':'application/json'}});if(response.ok){document.getElementById('tbw-form-view').style.display='none';document.getElementById('tbw-thankyou-view').style.display='block';form.reset()}else{alert('Something went wrong, please try again or email us directly.');submitBtn.disabled=!1;submitBtn.textContent='Send Request'}}catch(error){alert('Something went wrong, please try again or email us directly.');submitBtn.disabled=!1;submitBtn.textContent='Send Request'}}</script> </div></div></div></div><div class="elementor-element elementor-element-550f72b9 e-flex e-con-boxed e-con e-parent e-lazyloaded" data-e-type="container" data-element_type="container" data-id="550f72b9" data-settings='{"background_background":"classic"}'><div class="e-con-inner"><div class="elementor-element elementor-element-44e95776 e-con-full e-flex e-con e-child" data-e-type="container" data-element_type="container" data-id="44e95776"><div class="elementor-element elementor-element-3d09d521 elementor-widget elementor-widget-heading" data-e-type="widget" data-element_type="widget" data-id="3d09d521" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">The <b>Breathwork </b>Way</h2></div></div><div class="elementor-element elementor-element-2548646f elementor-widget elementor-widget-text-editor" data-e-type="widget" data-element_type="widget" data-id="2548646f" data-widget_type="text-editor.default"><div class="elementor-widget-container"><p>Breathwork and nervous system regulation in Lisbon, Portugal. Grounded, trauma-informed practice, in person and online.</p></div></div><div class="elementor-element elementor-element-134820fd elementor-shape-circle e-grid-align-left e-grid-align-mobile-center elementor-grid-0 elementor-widget elementor-widget-social-icons" data-e-type="widget" data-element_type="widget" data-id="134820fd" data-widget_type="social-icons.default"><div class="elementor-widget-container"><div class="elementor-social-icons-wrapper elementor-grid" role="list">
 <span class="elementor-grid-item" role="listitem">
 <a class="elementor-icon elementor-social-icon elementor-social-icon-instagram elementor-repeater-item-4940b6c" href="https://www.instagram.com/thebreathworkway/" rel="noopener" target="_blank">
@@ -2947,7 +2951,7 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
       e.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
       var sel = form.querySelector('select[name="option"]');
-      form.querySelector('input[name="_subject"]').value = 'Book this session: ' + sel.options[sel.selectedIndex].text;
+      form.querySelector('input[name="subject"]').value = 'Book this session: ' + sel.options[sel.selectedIndex].text;
       btn.disabled = true;
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
@@ -2981,7 +2985,7 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
       if (bad.length) { bad.forEach(function (x) { x.classList.add('tbw-bad'); }); bad[0].focus(); return; }
       var btn = cf.querySelector('button[type="submit"]');
       var sub = cf.querySelector('.tbw-sub.on select');
-      cf.querySelector('input[name="_subject"]').value = 'Contact: ' + pick.options[pick.selectedIndex].text +
+      cf.querySelector('input[name="subject"]').value = 'Contact: ' + pick.options[pick.selectedIndex].text +
         (sub ? ' · ' + sub.options[sub.selectedIndex].value : '');
       btn.disabled = true;
       fetch(cf.action, { method: 'POST', body: new FormData(cf), headers: { Accept: 'application/json' } })
@@ -3019,6 +3023,9 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
       } catch (e) { clearInterval(t); }
     }, 250);
   });
+
+  /* prefisso WhatsApp: sulle pagine italiane parte da +39 */
+  if (IT) [].forEach.call(document.querySelectorAll('select[name="whatsapp_country"]'), function (s) { if (s.value === '+351') s.value = '+39'; });
 
   /* ---------- chiamata gratuita di 20 minuti ----------
      CALL_URL: link Calendly della chiamata. Vuoto = i bottoni portano al modulo Contatti con "chiamata" già scelta. */

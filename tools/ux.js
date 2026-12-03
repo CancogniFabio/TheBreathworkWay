@@ -150,7 +150,7 @@
       e.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
       var sel = form.querySelector('select[name="option"]');
-      form.querySelector('input[name="_subject"]').value = 'Book this session: ' + sel.options[sel.selectedIndex].text;
+      form.querySelector('input[name="subject"]').value = 'Book this session: ' + sel.options[sel.selectedIndex].text;
       btn.disabled = true;
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
@@ -184,7 +184,7 @@
       if (bad.length) { bad.forEach(function (x) { x.classList.add('tbw-bad'); }); bad[0].focus(); return; }
       var btn = cf.querySelector('button[type="submit"]');
       var sub = cf.querySelector('.tbw-sub.on select');
-      cf.querySelector('input[name="_subject"]').value = 'Contact: ' + pick.options[pick.selectedIndex].text +
+      cf.querySelector('input[name="subject"]').value = 'Contact: ' + pick.options[pick.selectedIndex].text +
         (sub ? ' · ' + sub.options[sub.selectedIndex].value : '');
       btn.disabled = true;
       fetch(cf.action, { method: 'POST', body: new FormData(cf), headers: { Accept: 'application/json' } })
@@ -222,6 +222,9 @@
       } catch (e) { clearInterval(t); }
     }, 250);
   });
+
+  /* prefisso WhatsApp: sulle pagine italiane parte da +39 */
+  if (IT) [].forEach.call(document.querySelectorAll('select[name="whatsapp_country"]'), function (s) { if (s.value === '+351') s.value = '+39'; });
 
   /* ---------- chiamata gratuita di 20 minuti ----------
      CALL_URL: link Calendly della chiamata. Vuoto = i bottoni portano al modulo Contatti con "chiamata" già scelta. */

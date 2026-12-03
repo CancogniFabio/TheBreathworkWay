@@ -2328,6 +2328,10 @@ html body .bwo-panel .bwo-chips + .bwo-lbl { margin-top: 28px !important; }
   html body .bwo-panel .bwo-side .bwo-in { height: auto !important; padding: 20px 48px !important; flex-direction: row !important; justify-content: flex-end !important; align-items: center; }
   html body .bwo-panel .bwo-side .bwo-btn { width: auto !important; }
 }
+
+/* moduli: prefisso e numero WhatsApp sulla stessa riga */
+html body .tbw-wa .tbw-phone { display: grid !important; grid-template-columns: 130px 1fr; gap: 8px; }
+html body .tbw-wa .tbw-phone select, html body .tbw-wa .tbw-phone input { width: 100%; min-width: 0; }
 </style><style id="tbw-seo-css">@media (max-width: 767px){.tbw-hfix-1.tbw-hfix-1{line-height:49px !important}}@media (min-width: 768px){.tbw-hfix-1.tbw-hfix-1{line-height:70px !important}}</style><style id="tbw-space">@media (min-width: 1025px){
 html body .elementor-2471 .elementor-element.elementor-element-044565f{margin-top:12px!important;margin-bottom:0px!important;}
 html body .elementor-2471 .elementor-element.elementor-element-08ddeca{margin-bottom:0px!important;}
@@ -2642,7 +2646,7 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
 <h2 class="tbw-modal-title" id="tbw-apply-title">Tell me a bit about you</h2>
 <p class="tbw-modal-tx">Send your request and I'll get back to you within 48 hours to find a time that works.</p>
 <form action="https://formspree.io/f/xkjgawre" class="tbw-apply-form" method="POST">
-<input name="_subject" type="hidden" value="Book this session"/>
+<input name="subject" type="hidden" value="Book this session"/>
 <label><span>Session</span><select name="option">
 <option value="Calm my system">Calm my system</option>
 <option value="Fix how I breathe">Fix how I breathe</option>
@@ -2651,13 +2655,15 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
 </select></label>
 <label><span>Your name</span><input autocomplete="name" name="name" required="" type="text"/></label>
 <label><span>Email</span><input autocomplete="email" name="email" required="" type="email"/></label>
+<label class="tbw-wa"><span>WhatsApp (optional)</span><span class="tbw-phone"><select aria-label="Country code" name="whatsapp_country"><option value="+54">+54 Argentina</option><option value="+61">+61 Australia</option><option value="+43">+43 Austria</option><option value="+32">+32 Belgium</option><option value="+55">+55 Brazil</option><option value="+359">+359 Bulgaria</option><option value="+1">+1 Canada</option><option value="+56">+56 Chile</option><option value="+86">+86 China</option><option value="+57">+57 Colombia</option><option value="+385">+385 Croatia</option><option value="+357">+357 Cyprus</option><option value="+420">+420 Czech Republic</option><option value="+45">+45 Denmark</option><option value="+20">+20 Egypt</option><option value="+372">+372 Estonia</option><option value="+358">+358 Finland</option><option value="+33">+33 France</option><option value="+995">+995 Georgia</option><option value="+49">+49 Germany</option><option value="+30">+30 Greece</option><option value="+852">+852 Hong Kong</option><option value="+36">+36 Hungary</option><option value="+354">+354 Iceland</option><option value="+91">+91 India</option><option value="+62">+62 Indonesia</option><option value="+353">+353 Ireland</option><option value="+972">+972 Israel</option><option value="+39">+39 Italy</option><option value="+81">+81 Japan</option><option value="+371">+371 Latvia</option><option value="+370">+370 Lithuania</option><option value="+352">+352 Luxembourg</option><option value="+356">+356 Malta</option><option value="+52">+52 Mexico</option><option value="+373">+373 Moldova</option><option value="+377">+377 Monaco</option><option value="+212">+212 Morocco</option><option value="+31">+31 Netherlands</option><option value="+64">+64 New Zealand</option><option value="+47">+47 Norway</option><option value="+51">+51 Peru</option><option value="+63">+63 Philippines</option><option value="+48">+48 Poland</option><option selected="" value="+351">+351 Portugal</option><option value="+974">+974 Qatar</option><option value="+40">+40 Romania</option><option value="+966">+966 Saudi Arabia</option><option value="+381">+381 Serbia</option><option value="+65">+65 Singapore</option><option value="+421">+421 Slovakia</option><option value="+386">+386 Slovenia</option><option value="+27">+27 South Africa</option><option value="+82">+82 South Korea</option><option value="+34">+34 Spain</option><option value="+46">+46 Sweden</option><option value="+41">+41 Switzerland</option><option value="+66">+66 Thailand</option><option value="+90">+90 Turkey</option><option value="+380">+380 Ukraine</option><option value="+971">+971 United Arab Emirates</option><option value="+44">+44 United Kingdom</option><option value="+1">+1 United States</option><option value="+598">+598 Uruguay</option><option value="+58">+58 Venezuela</option><option value="other">Other</option></select><input autocomplete="tel-national" name="whatsapp_number" placeholder="Phone number" type="tel"/></span></label>
 <label><span>In person or online?</span><select name="where">
 <option value="In person">In person</option>
 <option value="Online">Online</option>
 <option value="Not sure yet">Not sure yet</option>
 </select></label>
 <div class="tbw-cal" hidden=""><p class="tbw-cal-tx">Prefer to talk first? Pick a time for a free 20-minute online call.</p><div class="tbw-cal-frame"></div></div>
-<label><span>Anything you'd like me to know</span><textarea name="message" rows="4"></textarea></label>
+<label><span>Preferred days or times</span><input name="preferred_time" placeholder="For example: weekday mornings, from mid January" type="text"/></label>
+<label><span>What’s bringing you here?</span><textarea name="message" placeholder="A few lines are enough: how you feel right now and what you’d like to change." required="" rows="4"></textarea></label>
 <button class="tbw-modal-send" type="submit">Send request</button>
 <p class="tbw-form-note">Your details are only used to reply to your request. <a href="../privacy-policy/">Privacy Policy</a></p>
 <p class="tbw-apply-ok" hidden="">Thank you, your request has been sent. I'll get back to you soon.</p>
@@ -2816,7 +2822,7 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
       e.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
       var sel = form.querySelector('select[name="option"]');
-      form.querySelector('input[name="_subject"]').value = 'Book this session: ' + sel.options[sel.selectedIndex].text;
+      form.querySelector('input[name="subject"]').value = 'Book this session: ' + sel.options[sel.selectedIndex].text;
       btn.disabled = true;
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
@@ -2850,7 +2856,7 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
       if (bad.length) { bad.forEach(function (x) { x.classList.add('tbw-bad'); }); bad[0].focus(); return; }
       var btn = cf.querySelector('button[type="submit"]');
       var sub = cf.querySelector('.tbw-sub.on select');
-      cf.querySelector('input[name="_subject"]').value = 'Contact: ' + pick.options[pick.selectedIndex].text +
+      cf.querySelector('input[name="subject"]').value = 'Contact: ' + pick.options[pick.selectedIndex].text +
         (sub ? ' · ' + sub.options[sub.selectedIndex].value : '');
       btn.disabled = true;
       fetch(cf.action, { method: 'POST', body: new FormData(cf), headers: { Accept: 'application/json' } })
@@ -2888,6 +2894,9 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
       } catch (e) { clearInterval(t); }
     }, 250);
   });
+
+  /* prefisso WhatsApp: sulle pagine italiane parte da +39 */
+  if (IT) [].forEach.call(document.querySelectorAll('select[name="whatsapp_country"]'), function (s) { if (s.value === '+351') s.value = '+39'; });
 
   /* ---------- chiamata gratuita di 20 minuti ----------
      CALL_URL: link Calendly della chiamata. Vuoto = i bottoni portano al modulo Contatti con "chiamata" già scelta. */

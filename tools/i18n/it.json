@@ -570,7 +570,7 @@
 "Thank you<span></span>": "Grazie<span></span>",
 "Your request is on its way. I'll read it personally and come back to you within 48 hours with first ideas for your retreat.": "La tua richiesta è partita. La leggerò personalmente ed entro 48 ore ti manderò le prime idee per il tuo ritiro.",
 "Upcoming retreats and events": "Prossimi ritiri ed eventi",
-"Country code": "Prefisso internazionale",
+"Country code": "Prefisso",
 "Breathwork Retreat in Portugal & Events | TheBreathworkWay": "Ritiri di breathwork in Portogallo & eventi | TheBreathworkWay",
 "Breathwork retreat in Portugal with Fabio. Immersive multi-day experiences, weekly ceremonies in Lisbon and nervous system reset in nature.": "Ritiri ed eventi di breathwork con Fabio. Esperienze immersive di più giorni e un reset del sistema nervoso a contatto con la natura.",
 "Breathwork Retreat": "Ritiro di breathwork",
@@ -1935,5 +1935,13 @@
 "60 min": "60 min",
 "60 to 90 min": "Da 60 a 90 min",
 "2 to 3 hours": "Da 2 a 3 ore",
-"Six weeks, one to one": "Sei settimane, individuale"
+"Six weeks, one to one": "Sei settimane, individuale",
+"WhatsApp (optional)": "WhatsApp (facoltativo)",
+"Preferred days or times": "Giorni o orari preferiti",
+"For example: weekday mornings, from mid January": "Es. mattine in settimana, da metà gennaio",
+"What’s bringing you here?": "Cosa ti porta qui?",
+"A few lines are enough: how you feel right now and what you’d like to change.": "Bastano poche righe: come ti senti in questo periodo e cosa vorresti cambiare.",
+"A few lines are enough to give me some context.": "Bastano poche righe per darmi un po’ di contesto.",
+"Message *": "Messaggio *",
+"A few lines about your team and what you have in mind.": "Qualche riga sul tuo team e su cosa hai in mente."
 }
