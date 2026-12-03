@@ -2402,6 +2402,12 @@ html body .bwo-panel .bwo-chips + .bwo-lbl { margin-top: 28px !important; }
 /* moduli: prefisso e numero WhatsApp sulla stessa riga */
 html body .tbw-wa .tbw-phone { display: grid !important; grid-template-columns: 130px 1fr; gap: 8px; }
 html body .tbw-wa .tbw-phone select, html body .tbw-wa .tbw-phone input { width: 100%; min-width: 0; }
+
+/* moduli: casella per ricevere breathe on sunday */
+html body label.tbw-optin { display: flex !important; align-items: flex-start; gap: 12px; margin: 6px 0 18px !important; cursor: pointer; text-transform: none !important; letter-spacing: -.3px !important; }
+html body label.tbw-optin input { flex: none; width: 20px !important; height: 20px !important; margin: 3px 0 0 !important; accent-color: #729A94; }
+html body .tbw-optin-tx { font-family: Archivo, sans-serif !important; font-size: 15px !important; line-height: 1.5 !important; color: #3d4744 !important; text-transform: none !important; letter-spacing: -.2px !important; font-weight: 400 !important; }
+html body .tbw-optin-tx b { color: #1C2724; font-weight: 500; }
 </style><style id="tbw-seo-css">@media (max-width: 767px){.tbw-hfix-1.tbw-hfix-1{line-height:49px !important}}@media (min-width: 768px){.tbw-hfix-1.tbw-hfix-1{line-height:70px !important}}@media (max-width: 767px){.tbw-hfix-2.tbw-hfix-2{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-2.tbw-hfix-2{line-height:22.4px !important}}@media (max-width: 767px){.tbw-hfix-3.tbw-hfix-3{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-3.tbw-hfix-3{line-height:22.4px !important}}@media (max-width: 767px){.tbw-hfix-4.tbw-hfix-4{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-4.tbw-hfix-4{line-height:22.4px !important}}@media (max-width: 767px){.tbw-hfix-5.tbw-hfix-5{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-5.tbw-hfix-5{line-height:22.4px !important}}@media (max-width: 767px){.tbw-hfix-6.tbw-hfix-6{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-6.tbw-hfix-6{line-height:22.4px !important}}@media (max-width: 767px){.tbw-hfix-7.tbw-hfix-7{line-height:25.2px !important}}@media (min-width: 768px){.tbw-hfix-7.tbw-hfix-7{line-height:22.4px !important}}</style><style id="tbw-space">@media (min-width: 1025px){
 html body .elementor-3524 .elementor-element.elementor-element-000f0e4{margin-top:12px!important;}
 html body .elementor-3524 .elementor-element.elementor-element-0055cd5 > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3){margin-bottom:0px!important;}
@@ -2754,7 +2760,7 @@ Book a Free Call
 <label>Message *</label><textarea name="message" placeholder="A few lines about your team and what you have in mind." required="" rows="3"></textarea></div><div class="tbw-field tbw-checkbox-field">
 <label class="tbw-checkbox-label">
 <input name="newsletter" type="checkbox" value="yes"/>
-<span>Send me breathe on sunday too, my weekly email (optional).</span>
+<span>Yes, send me <b>breathe on sunday</b>: one short practice each week to start your week calmer. Free, and you can leave anytime.</span>
 </label><p class="tbw-form-note">I use your details only to reply to your request, as described in my <a href="../privacy-policy/" rel="noopener" target="_blank">Privacy Policy</a>.</p></div><button class="tbw-submit-btn" type="submit">Send Request</button></form></div><div class="tbw-thankyou" id="tbw-thankyou-view" style="display: none;"><h2 class="tbw-modal-title">Thank you</h2><p class="tbw-modal-sub">Thank you, your request has been sent. I'll get back to you within 48 hours to set up the call.</p>
 <button class="tbw-submit-btn" onclick="document.getElementById('tbw-form-modal').classList.remove('tbw-modal-open')" type="button">Close</button></div></div></div> <script>document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.getElementById('tbw-form-modal');if(m)m.classList.remove('tbw-modal-open')}});async function tbwHandleSubmit(event){event.preventDefault();const form=event.target;const data=new FormData(form);const submitBtn=form.querySelector('.tbw-submit-btn');submitBtn.disabled=!0;submitBtn.textContent='Sending...';try{const response=await fetch('https://formspree.io/f/mqpkwprq',{method:'POST',body:data,headers:{'Accept':'application/json'}});if(response.ok){document.getElementById('tbw-form-view').style.display='none';document.getElementById('tbw-thankyou-view').style.display='block';form.reset()}else{alert('Something went wrong, please try again or email us directly.');submitBtn.disabled=!1;submitBtn.textContent='Send Request'}}catch(error){alert('Something went wrong, please try again or email us directly.');submitBtn.disabled=!1;submitBtn.textContent='Send Request'}}</script> </div></div></div></div><div class="elementor-element elementor-element-550f72b9 e-flex e-con-boxed e-con e-parent e-lazyloaded" data-e-type="container" data-element_type="container" data-id="550f72b9" data-settings='{"background_background":"classic"}'><div class="e-con-inner"><div class="elementor-element elementor-element-44e95776 e-con-full e-flex e-con e-child" data-e-type="container" data-element_type="container" data-id="44e95776"><div class="elementor-element elementor-element-3d09d521 elementor-widget elementor-widget-heading" data-e-type="widget" data-element_type="widget" data-id="3d09d521" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">The <b>Breathwork </b>Way</h2></div></div><div class="elementor-element elementor-element-2548646f elementor-widget elementor-widget-text-editor" data-e-type="widget" data-element_type="widget" data-id="2548646f" data-widget_type="text-editor.default"><div class="elementor-widget-container"><p>Breathwork and nervous system regulation in Lisbon, Portugal. Grounded, trauma-informed practice, in person and online.</p></div></div><div class="elementor-element elementor-element-134820fd elementor-shape-circle e-grid-align-left e-grid-align-mobile-center elementor-grid-0 elementor-widget elementor-widget-social-icons" data-e-type="widget" data-element_type="widget" data-id="134820fd" data-widget_type="social-icons.default"><div class="elementor-widget-container"><div class="elementor-social-icons-wrapper elementor-grid" role="list">
 <span class="elementor-grid-item" role="listitem">
@@ -3081,6 +3087,53 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
     }
     sel.addEventListener('change', upd);
     upd();
+  });
+
+  /* campo messaggio: domanda e suggerimento cambiano in base a cosa si sceglie */
+  var MSG = {
+    'Calm my system': ['What keeps you on alert?', 'For example: poor sleep, racing thoughts, stress at work.',
+                       'Cosa ti tiene in allerta?', 'Per esempio: dormi male, pensieri che girano, stress al lavoro.'],
+    'Fix how I breathe': ['What do you notice in your breathing?', 'For example: mouth breathing, short of breath, tight chest, breathing in sport.',
+                          'Cosa noti nel tuo respiro?', 'Per esempio: respiri con la bocca, fiato corto, petto contratto, il respiro nello sport.'],
+    'Go deeper': ['What would you like to work through?', 'A few lines on what feels stuck, and any inner work you have already done.',
+                  'Su cosa vorresti lavorare?', 'Qualche riga su cosa senti bloccato e sul lavoro interiore che hai già fatto.'],
+    '6-week program': ['What would you like to change in these six weeks?', 'Where you are today and where you would like to be at the end.',
+                       'Cosa vorresti cambiare in queste sei settimane?', 'Da dove parti oggi e dove vorresti arrivare alla fine.'],
+    'Make it last': null,
+    'Not sure yet': ['How are you feeling these days?', 'A few lines are enough. We will choose the right session together.',
+                     'Come ti senti in questo periodo?', 'Bastano poche righe. La sessione giusta la scegliamo insieme.'],
+    call: ['What would you like to talk about?', 'Two lines are enough, so I can prepare the call.',
+           'Di cosa vorresti parlare?', 'Bastano due righe, così preparo la chiamata.'],
+    group: ['Anything I should know?', 'For example: if it is your first time, or if you are coming with friends.',
+            'C’è qualcosa che dovrei sapere?', 'Per esempio: se è la prima volta o se vieni con amici.'],
+    retreat: ['What draws you to this retreat?', 'A few lines about you and what you are hoping for.',
+              'Cosa ti attira di questo ritiro?', 'Qualche riga su di te e su cosa ti aspetti.'],
+    corporate: ['Tell me about your team', 'How many people, what is going on, and what you would like to achieve.',
+                'Raccontami del tuo team', 'Quante persone, cosa sta succedendo e cosa vorreste ottenere.'],
+    collab: ['Tell me about your project', 'Who you are, the event or space, and the dates you have in mind.',
+             'Raccontami del tuo progetto', 'Chi sei, l’evento o lo spazio e le date che hai in mente.'],
+    other: ['How can I help?', 'A few lines are enough to give me some context.',
+            'Come posso aiutarti?', 'Bastano poche righe per darmi un po’ di contesto.']
+  };
+  MSG['Make it last'] = MSG['6-week program'];
+  function setMsg(form, key) {
+    var m = MSG[key]; var ta = form.querySelector('textarea[name="message"]');
+    if (!m || !ta) return;
+    var lab = ta.closest('label'); var sp = lab && lab.querySelector('span');
+    if (sp) sp.textContent = IT ? m[2] : m[0];
+    ta.placeholder = IT ? m[3] : m[1];
+  }
+  [].forEach.call(document.querySelectorAll('.tbw-apply-form'), function (f) {
+    var s = f.querySelector('select[name="option"]'); if (!s) return;
+    var u = function () { setMsg(f, s.value); }; s.addEventListener('change', u); u();
+    // la finestra può aprirsi già con una sessione scelta
+    new MutationObserver(u).observe(s, { attributes: true, childList: true });
+    document.addEventListener('click', function () { setTimeout(u, 0); });
+  });
+  [].forEach.call(document.querySelectorAll('.tbw-contact-form'), function (f) {
+    var it = f.querySelector('select[name="interest"]'), se = f.querySelector('select[name="session"]'); if (!it) return;
+    var u = function () { setMsg(f, it.value === '1-1' && se ? se.value : (it.value || 'other')); };
+    it.addEventListener('change', u); if (se) se.addEventListener('change', u); u();
   });
 })();
 </script><script id="tbw-menu-js">(function(){var b=document.querySelector('#ast-mobile-header .menu-toggle');if(!b)return;b.addEventListener('click',function(){var o=!document.body.classList.contains('ast-main-header-nav-open');document.body.classList.toggle('ast-main-header-nav-open',o);document.body.classList.toggle('ast-header-break-point',o);b.classList.toggle('toggled',o);b.setAttribute('aria-expanded',o?'true':'false');});})();</script></body></html>

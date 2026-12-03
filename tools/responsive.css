@@ -501,3 +501,9 @@ html body .bwo-panel .bwo-chips + .bwo-lbl { margin-top: 28px !important; }
 /* moduli: prefisso e numero WhatsApp sulla stessa riga */
 html body .tbw-wa .tbw-phone { display: grid !important; grid-template-columns: 130px 1fr; gap: 8px; }
 html body .tbw-wa .tbw-phone select, html body .tbw-wa .tbw-phone input { width: 100%; min-width: 0; }
+
+/* moduli: casella per ricevere breathe on sunday */
+html body label.tbw-optin { display: flex !important; align-items: flex-start; gap: 12px; margin: 6px 0 18px !important; cursor: pointer; text-transform: none !important; letter-spacing: -.3px !important; }
+html body label.tbw-optin input { flex: none; width: 20px !important; height: 20px !important; margin: 3px 0 0 !important; accent-color: #729A94; }
+html body .tbw-optin-tx { font-family: Archivo, sans-serif !important; font-size: 15px !important; line-height: 1.5 !important; color: #3d4744 !important; text-transform: none !important; letter-spacing: -.2px !important; font-weight: 400 !important; }
+html body .tbw-optin-tx b { color: #1C2724; font-weight: 500; }

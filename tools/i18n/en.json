@@ -2732,6 +2732,12 @@
 "What’s bringing you here?": [
 "breathwork-lisbon"
 ],
+"Yes, send me <b>breathe on sunday</b>: one short practice each week to start your week calmer. Free, and you can leave anytime.": [
+"breathwork-lisbon",
+"contact",
+"corporate-breathwork",
+"retreats-events"
+],
 "Send request": [
 "breathwork-lisbon"
 ],
@@ -3882,9 +3888,6 @@
 "corporate-breathwork"
 ],
 "Message *": [
-"corporate-breathwork"
-],
-"Send me breathe on sunday too, my weekly email (optional).": [
 "corporate-breathwork"
 ],
 "I use your details only to reply to your request, as described in my <a>Privacy Policy</a>.": [

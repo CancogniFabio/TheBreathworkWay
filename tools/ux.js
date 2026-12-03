@@ -281,4 +281,51 @@
     sel.addEventListener('change', upd);
     upd();
   });
+
+  /* campo messaggio: domanda e suggerimento cambiano in base a cosa si sceglie */
+  var MSG = {
+    'Calm my system': ['What keeps you on alert?', 'For example: poor sleep, racing thoughts, stress at work.',
+                       'Cosa ti tiene in allerta?', 'Per esempio: dormi male, pensieri che girano, stress al lavoro.'],
+    'Fix how I breathe': ['What do you notice in your breathing?', 'For example: mouth breathing, short of breath, tight chest, breathing in sport.',
+                          'Cosa noti nel tuo respiro?', 'Per esempio: respiri con la bocca, fiato corto, petto contratto, il respiro nello sport.'],
+    'Go deeper': ['What would you like to work through?', 'A few lines on what feels stuck, and any inner work you have already done.',
+                  'Su cosa vorresti lavorare?', 'Qualche riga su cosa senti bloccato e sul lavoro interiore che hai già fatto.'],
+    '6-week program': ['What would you like to change in these six weeks?', 'Where you are today and where you would like to be at the end.',
+                       'Cosa vorresti cambiare in queste sei settimane?', 'Da dove parti oggi e dove vorresti arrivare alla fine.'],
+    'Make it last': null,
+    'Not sure yet': ['How are you feeling these days?', 'A few lines are enough. We will choose the right session together.',
+                     'Come ti senti in questo periodo?', 'Bastano poche righe. La sessione giusta la scegliamo insieme.'],
+    call: ['What would you like to talk about?', 'Two lines are enough, so I can prepare the call.',
+           'Di cosa vorresti parlare?', 'Bastano due righe, così preparo la chiamata.'],
+    group: ['Anything I should know?', 'For example: if it is your first time, or if you are coming with friends.',
+            'C’è qualcosa che dovrei sapere?', 'Per esempio: se è la prima volta o se vieni con amici.'],
+    retreat: ['What draws you to this retreat?', 'A few lines about you and what you are hoping for.',
+              'Cosa ti attira di questo ritiro?', 'Qualche riga su di te e su cosa ti aspetti.'],
+    corporate: ['Tell me about your team', 'How many people, what is going on, and what you would like to achieve.',
+                'Raccontami del tuo team', 'Quante persone, cosa sta succedendo e cosa vorreste ottenere.'],
+    collab: ['Tell me about your project', 'Who you are, the event or space, and the dates you have in mind.',
+             'Raccontami del tuo progetto', 'Chi sei, l’evento o lo spazio e le date che hai in mente.'],
+    other: ['How can I help?', 'A few lines are enough to give me some context.',
+            'Come posso aiutarti?', 'Bastano poche righe per darmi un po’ di contesto.']
+  };
+  MSG['Make it last'] = MSG['6-week program'];
+  function setMsg(form, key) {
+    var m = MSG[key]; var ta = form.querySelector('textarea[name="message"]');
+    if (!m || !ta) return;
+    var lab = ta.closest('label'); var sp = lab && lab.querySelector('span');
+    if (sp) sp.textContent = IT ? m[2] : m[0];
+    ta.placeholder = IT ? m[3] : m[1];
+  }
+  [].forEach.call(document.querySelectorAll('.tbw-apply-form'), function (f) {
+    var s = f.querySelector('select[name="option"]'); if (!s) return;
+    var u = function () { setMsg(f, s.value); }; s.addEventListener('change', u); u();
+    // la finestra può aprirsi già con una sessione scelta
+    new MutationObserver(u).observe(s, { attributes: true, childList: true });
+    document.addEventListener('click', function () { setTimeout(u, 0); });
+  });
+  [].forEach.call(document.querySelectorAll('.tbw-contact-form'), function (f) {
+    var it = f.querySelector('select[name="interest"]'), se = f.querySelector('select[name="session"]'); if (!it) return;
+    var u = function () { setMsg(f, it.value === '1-1' && se ? se.value : (it.value || 'other')); };
+    it.addEventListener('change', u); if (se) se.addEventListener('change', u); u();
+  });
 })();

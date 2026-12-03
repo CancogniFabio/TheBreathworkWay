@@ -41,6 +41,7 @@ APPLY = '''<div id="apply" class="tbw-modal" role="dialog" aria-modal="true" ari
 <div class="tbw-cal" hidden><p class="tbw-cal-tx">Prefer to talk first? Pick a time for a free 20-minute online call.</p><div class="tbw-cal-frame"></div></div>
 <label><span>Preferred days or times</span><input type="text" name="preferred_time" placeholder="For example: weekday mornings, from mid January"></label>
 <label><span>What’s bringing you here?</span><textarea name="message" rows="4" required placeholder="A few lines are enough: how you feel right now and what you’d like to change."></textarea></label>
+<label class="tbw-optin"><input type="checkbox" name="newsletter" value="yes"><span class="tbw-optin-tx">Yes, send me <b>breathe on sunday</b>: one short practice each week to start your week calmer. Free, and you can leave anytime.</span></label>
 <button type="submit" class="tbw-modal-send">Send request</button>
 <p class="tbw-form-note">Your details are only used to reply to your request. <a href="../privacy-policy/">Privacy Policy</a></p>
 <p class="tbw-apply-ok" hidden>Thank you, your request has been sent. I'll get back to you soon.</p>
@@ -199,6 +200,7 @@ CONTACT_FORM = """<form class="tbw-contact-form" action="%s" method="POST" noval
 <option value="Other">Something else</option>
 </select></label></div>
 <label><span>Your message</span><textarea name="message" rows="5" required placeholder="A few lines are enough to give me some context."></textarea></label>
+<label class="tbw-optin"><input type="checkbox" name="newsletter" value="yes"><span class="tbw-optin-tx">Yes, send me <b>breathe on sunday</b>: one short practice each week to start your week calmer. Free, and you can leave anytime.</span></label>
 <button type="submit" class="tbw-modal-send">Send message</button>
 <p class="tbw-form-note">Your details are only used to reply to your message. <a href="../privacy-policy/">Privacy Policy</a></p>
 <p class="tbw-apply-ok" hidden>Thank you, your message has been sent. I'll get back to you within 48 hours.</p>
