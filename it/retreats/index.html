@@ -2776,6 +2776,16 @@ html body .elementor-2313 .elementor-element.elementor-element-bb994fa.e-con { b
 
 /* Home, "Who is this for": le etichette delle card partono allineate al titolo */
 html body .elementor-2313 .elementor-element-1da3968 > .elementor-element.e-con { padding-left: 0 !important; padding-right: 0 !important; }
+
+/* Offerings, scheda che si apre: niente titolo ripetuto (c'è già nella linguetta sopra)
+   e "For you if" come elenco semplice al posto dei bottoncini tondi */
+html body .bwo-panel .bwo-body > h3.ty-t1 { display: none !important; }
+html body .bwo-panel .bwo-tech { display: block; margin: 0 0 4px !important; }
+html body .bwo-chips { display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; gap: 10px !important; margin: 0 0 8px !important; }
+html body .bwo-chips > span { position: relative; display: block !important; padding: 0 0 0 22px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; line-height: 1.5 !important; }
+html body .bwo-chips > span::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: #729A94; }
+html body .bwo-panel .bwo-tech + .bwo-lbl { margin-top: 18px !important; }
+html body .bwo-panel .bwo-chips + .bwo-lbl { margin-top: 28px !important; }
 </style><style id="tbw-space">@media (min-width: 1025px){
 html body .elementor-2233 .elementor-element.elementor-element-134820fd{margin-top:-14px!important;}
 html body .elementor-2233 .elementor-element.elementor-element-14501a6{margin-top:12px!important;}
