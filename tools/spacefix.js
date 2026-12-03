@@ -111,11 +111,40 @@ async (opts) => {
       const ra = rules.get(as) || {}; if (ra.mb === undefined) { ra.mb = 0; rules.set(as, ra); }
       const rb = rules.get(bs) || {};
       const cur = rb.mt !== undefined ? rb.mt : parseFloat(getComputedStyle(bb).marginTop) || 0;
-      rb.mt = Math.round(cur + (t - gap)); rules.set(bs, rb);
+      const nm = Math.round(cur + (t - gap));
+      // niente margini molto negativi: rischiano di sovrapporre i blocchi
+      if (nm < -12) continue;
+      rb.mt = nm; rules.set(bs, rb);
       changed++;
     }
     render(); await sleep(150);
     if (!changed) break;
+  }
+  function overlaps() {
+    const it = collect().map(el => ({el, r: el.getBoundingClientRect()}));
+    const out = new Set();
+    for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) {
+      const a = it[i].r, b = it[j].r;
+      const h = Math.min(a.right, b.right) - Math.max(a.left, b.left), v = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (h > 4 && v > 3) { out.add(it[i].el); out.add(it[j].el); }
+    }
+    return out;
+  }
+  if (!opts.check && rules.size) {
+    const saved = style.textContent; style.textContent = '';
+    await sleep(80);
+    const before = overlaps();
+    style.textContent = saved; await sleep(80);
+    const after = overlaps();
+    const bad = [...after].filter(e => !before.has(e));
+    if (bad.length) {
+      for (const [s] of [...rules]) {
+        let hit = false;
+        try { hit = bad.some(e => { const n = document.querySelector(s); return n && (n.contains(e) || e.contains(n)); }); } catch (x) {}
+        if (hit) rules.delete(s);
+      }
+      render(); await sleep(80);
+    }
   }
   const roles = {};
   if (!ROLES) { style.textContent = ''; collect().forEach(el => { roles[path(el)] = role(el); }); render(); }
