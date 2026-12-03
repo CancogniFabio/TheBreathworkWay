@@ -1867,6 +1867,24 @@ html body .bwo-chips > span { position: relative; display: block !important; pad
 html body .bwo-chips > span::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: #729A94; }
 html body .bwo-panel .bwo-tech + .bwo-lbl { margin-top: 18px !important; }
 html body .bwo-panel .bwo-chips + .bwo-lbl { margin-top: 28px !important; }
+
+/* Offerings su schermi larghi: scheda più compatta.
+   In alto la durata, sotto due colonne ("For you if" a sinistra, "What happens" a destra),
+   il bottone in una riga sottile in fondo invece che in una colonna vuota. */
+@media (min-width: 900px) {
+  html body .bwo-panel.is-on { grid-template-columns: 1fr !important; }
+  html body .bwo-panel .bwo-body { display: grid !important; grid-template-columns: 1fr 1.25fr; column-gap: 64px; align-items: start; padding: 36px 48px 28px !important; }
+  html body .bwo-panel .bwo-body > * { grid-column: 2; }
+  html body .bwo-panel .bwo-body > .bwo-tech { grid-column: 1 / -1; grid-row: 1; margin: 0 0 18px !important; }
+  html body .bwo-panel .bwo-body > p.bwo-lbl:nth-of-type(1) { grid-column: 1; grid-row: 2; margin-top: 0 !important; }
+  html body .bwo-panel .bwo-body > .bwo-chips { grid-column: 1; grid-row: 3 / span 3; margin: 0 !important; }
+  html body .bwo-panel .bwo-body > p:nth-of-type(2) { grid-row: 2; margin-top: 0 !important; }
+  html body .bwo-panel .bwo-body > p:nth-of-type(3) { grid-row: 3; }
+  html body .bwo-panel .bwo-body > p:nth-of-type(4) { grid-row: 4; }
+  html body .bwo-panel .bwo-side { border-left: 0 !important; border-top: 1px solid var(--soft); }
+  html body .bwo-panel .bwo-side .bwo-in { height: auto !important; padding: 20px 48px !important; flex-direction: row !important; justify-content: flex-end !important; align-items: center; }
+  html body .bwo-panel .bwo-side .bwo-btn { width: auto !important; }
+}
 </style><style id="tbw-seo-css">@media (max-width: 767px){.tbw-hfix-1.tbw-hfix-1{line-height:45.5px !important}}@media (min-width: 768px){.tbw-hfix-1.tbw-hfix-1{line-height:65px !important}}</style></head><body class="wp-singular page-template-default page page-id-2980 wp-theme-astra theme-astra woocommerce-js ehf-template-astra ehf-stylesheet-astra ast-desktop ast-page-builder-template ast-no-sidebar astra-4.11.2 ast-single-post ast-inherit-site-logo-transparent ast-hfb-header ast-normal-title-enabled elementor-default elementor-template-full-width elementor-kit-47 elementor-page elementor-page-2980 cmplz-functional cmplz-eu cmplz-optin e--ua-blink e--ua-chrome e--ua-webkit" data-elementor-device-mode="desktop" data-rsssl="1" itemscope="itemscope" itemtype="https://schema.org/WebPage" style=""><a class="skip-link screen-reader-text" href="#content" title="Skip to content">
 Skip to content</a><div class="hfeed site" id="page"><header class="site-header header-main-layout-1 ast-primary-menu-enabled ast-hide-custom-menu-mobile ast-builder-menu-toggle-icon ast-mobile-header-inline" id="masthead" itemid="#masthead" itemscope="itemscope" itemtype="https://schema.org/WPHeader"><div data-toggle-type="dropdown" id="ast-desktop-header"><div class="ast-main-header-wrap main-header-bar-wrap"><div class="ast-primary-header-bar ast-primary-header main-header-bar site-header-focus-item" data-section="section-primary-header-builder"><div class="site-primary-header-wrap ast-builder-grid-row-container site-header-focus-item ast-container" data-section="section-primary-header-builder"><div class="ast-builder-grid-row ast-builder-grid-row-has-sides ast-builder-grid-row-no-center"><div class="site-header-primary-section-left site-header-section ast-flex site-header-section-left"><div class="ast-builder-layout-element ast-flex site-header-focus-item" data-section="title_tagline"><div class="site-branding ast-site-identity" itemscope="itemscope" itemtype="https://schema.org/Organization"><div class="ast-site-title-wrap">
 <span class="site-title" itemprop="name">

@@ -2122,6 +2122,24 @@ html body .bwo-chips > span { position: relative; display: block !important; pad
 html body .bwo-chips > span::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: #729A94; }
 html body .bwo-panel .bwo-tech + .bwo-lbl { margin-top: 18px !important; }
 html body .bwo-panel .bwo-chips + .bwo-lbl { margin-top: 28px !important; }
+
+/* Offerings su schermi larghi: scheda più compatta.
+   In alto la durata, sotto due colonne ("For you if" a sinistra, "What happens" a destra),
+   il bottone in una riga sottile in fondo invece che in una colonna vuota. */
+@media (min-width: 900px) {
+  html body .bwo-panel.is-on { grid-template-columns: 1fr !important; }
+  html body .bwo-panel .bwo-body { display: grid !important; grid-template-columns: 1fr 1.25fr; column-gap: 64px; align-items: start; padding: 36px 48px 28px !important; }
+  html body .bwo-panel .bwo-body > * { grid-column: 2; }
+  html body .bwo-panel .bwo-body > .bwo-tech { grid-column: 1 / -1; grid-row: 1; margin: 0 0 18px !important; }
+  html body .bwo-panel .bwo-body > p.bwo-lbl:nth-of-type(1) { grid-column: 1; grid-row: 2; margin-top: 0 !important; }
+  html body .bwo-panel .bwo-body > .bwo-chips { grid-column: 1; grid-row: 3 / span 3; margin: 0 !important; }
+  html body .bwo-panel .bwo-body > p:nth-of-type(2) { grid-row: 2; margin-top: 0 !important; }
+  html body .bwo-panel .bwo-body > p:nth-of-type(3) { grid-row: 3; }
+  html body .bwo-panel .bwo-body > p:nth-of-type(4) { grid-row: 4; }
+  html body .bwo-panel .bwo-side { border-left: 0 !important; border-top: 1px solid var(--soft); }
+  html body .bwo-panel .bwo-side .bwo-in { height: auto !important; padding: 20px 48px !important; flex-direction: row !important; justify-content: flex-end !important; align-items: center; }
+  html body .bwo-panel .bwo-side .bwo-btn { width: auto !important; }
+}
 </style></head><body class="wp-singular page-template page-template-elementor_canvas page page-id-3577 wp-theme-astra theme-astra woocommerce-js ehf-template-astra ehf-stylesheet-astra ast-desktop ast-page-builder-template ast-no-sidebar astra-4.11.2 ast-single-post ast-inherit-site-logo-transparent ast-hfb-header ast-normal-title-enabled elementor-default elementor-template-canvas elementor-kit-47 elementor-page elementor-page-3577 cmplz-functional cmplz-eu cmplz-optin e--ua-blink e--ua-chrome e--ua-webkit" data-elementor-device-mode="desktop" data-rsssl="1" style=""><div class="elementor elementor-3577" data-elementor-id="3577" data-elementor-type="wp-page"><div class="elementor-element elementor-element-70318ca e-flex e-con-boxed e-con e-parent e-lazyloaded" data-e-type="container" data-element_type="container" data-id="70318ca"><div class="e-con-inner"><div class="elementor-element elementor-element-c35ab70 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="c35ab70" data-widget_type="html.default"><div class="elementor-widget-container">
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Sandy's Morocco Birthday Retreat · September 2026</title><section class="hero"><div class="hero-bg"></div><div class="hero-content"><p class="hero-eyebrow">The Breathwork Way · Birthday Retreat</p><h1>Morocco<br/><em>for Sandy's 60th</em></h1><div class="hero-rule"></div><div class="hero-meta">
 <span><strong>24 – 29 Sep</strong> · 2026</span>

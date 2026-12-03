@@ -2052,6 +2052,24 @@ html body .bwo-chips > span { position: relative; display: block !important; pad
 html body .bwo-chips > span::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: #729A94; }
 html body .bwo-panel .bwo-tech + .bwo-lbl { margin-top: 18px !important; }
 html body .bwo-panel .bwo-chips + .bwo-lbl { margin-top: 28px !important; }
+
+/* Offerings su schermi larghi: scheda più compatta.
+   In alto la durata, sotto due colonne ("For you if" a sinistra, "What happens" a destra),
+   il bottone in una riga sottile in fondo invece che in una colonna vuota. */
+@media (min-width: 900px) {
+  html body .bwo-panel.is-on { grid-template-columns: 1fr !important; }
+  html body .bwo-panel .bwo-body { display: grid !important; grid-template-columns: 1fr 1.25fr; column-gap: 64px; align-items: start; padding: 36px 48px 28px !important; }
+  html body .bwo-panel .bwo-body > * { grid-column: 2; }
+  html body .bwo-panel .bwo-body > .bwo-tech { grid-column: 1 / -1; grid-row: 1; margin: 0 0 18px !important; }
+  html body .bwo-panel .bwo-body > p.bwo-lbl:nth-of-type(1) { grid-column: 1; grid-row: 2; margin-top: 0 !important; }
+  html body .bwo-panel .bwo-body > .bwo-chips { grid-column: 1; grid-row: 3 / span 3; margin: 0 !important; }
+  html body .bwo-panel .bwo-body > p:nth-of-type(2) { grid-row: 2; margin-top: 0 !important; }
+  html body .bwo-panel .bwo-body > p:nth-of-type(3) { grid-row: 3; }
+  html body .bwo-panel .bwo-body > p:nth-of-type(4) { grid-row: 4; }
+  html body .bwo-panel .bwo-side { border-left: 0 !important; border-top: 1px solid var(--soft); }
+  html body .bwo-panel .bwo-side .bwo-in { height: auto !important; padding: 20px 48px !important; flex-direction: row !important; justify-content: flex-end !important; align-items: center; }
+  html body .bwo-panel .bwo-side .bwo-btn { width: auto !important; }
+}
 </style><style id="tbw-seo-css">@media (max-width: 767px){.tbw-hfix-1.tbw-hfix-1{line-height:45.5px !important}}@media (min-width: 768px){.tbw-hfix-1.tbw-hfix-1{line-height:65px !important}}</style><style id="tbw-space">@media (min-width: 1025px){
 html body .elementor-3030 .elementor-element.elementor-element-091f6f6 > :nth-child(1) > :nth-child(1){margin-bottom:0px!important;}
 html body .elementor-3030 .elementor-element.elementor-element-091f6f6 > :nth-child(1) > :nth-child(2){margin-top:-9px!important;margin-bottom:0px!important;}
