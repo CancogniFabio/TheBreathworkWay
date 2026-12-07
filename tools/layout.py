@@ -256,6 +256,10 @@ def clean_all():
             el.decompose(); ch = True; n += 1
         for el in soup.select('#storeengine-mini-cart-drawer-root, .storeengine-mini-cart, .ast-site-header-cart, .ast-header-woo-cart'):
             el.decompose(); ch = True; n += 1
+        # logo in alto come nel footer: "Breathwork" in grassetto
+        for a in soup.select('.site-title a'):
+            if not a.find('b'):
+                a.clear(); a.append('The '); bb = soup.new_tag('b'); bb.string = 'Breathwork'; a.append(bb); a.append(' Way'); ch = True
         if ch:
             open(p, 'w', encoding='utf-8').write(str(soup))
     print('pulizia:', n, 'blocchi nascosti tolti')

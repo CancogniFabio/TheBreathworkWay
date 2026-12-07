@@ -541,3 +541,6 @@ html body .elementor-2313 .elementor-element-5dfeb78 > .elementor-element:last-c
 html body .elementor-2471 .elementor-element-dfa2cfd > .elementor-element:last-child,
 html body .elementor-2471 .elementor-element-af8bd23 > .elementor-element:last-child,
 html body .elementor-2471 .elementor-element-d408067 > .elementor-element:last-child { margin-top: auto !important; margin-bottom: 0 !important; }
+
+/* logo in alto: "Breathwork" in grassetto come nel footer */
+html body .site-title a b { font-weight: 700 !important; }
