@@ -158,7 +158,7 @@ def corporate_photos(soup):
                       'html body .elementor-3524 .elementor-element.elementor-element-7f9352e3.e-flex.e-con{background-position:50% 55%!important}'
                       'html body .cbs::before{background:linear-gradient(180deg,rgb(28 39 36 / .8),rgb(28 39 36 / .7) 50%,rgb(28 39 36 / .84)),url("../assets/media/2026/12/corp-stats.webp") center 60%/cover no-repeat,#1C2724!important}'
                       'html body .elementor-3524 .elementor-element.elementor-element-34ed9077.e-flex.e-con,html body .elementor-3524 .elementor-element.elementor-element-34ed9077 > .elementor-motion-effects-container > .elementor-motion-effects-layer'
-                      '{background-image:url("../assets/media/2026/12/corp-cta.webp")!important;background-position:50% 50%!important;background-size:cover!important}'
+                      '{background-image:url("../assets/media/2026/12/corp-cta.webp")!important;background-position:50% 45%!important;background-size:cover!important}'
                       'html body .elementor-3524 .elementor-element.elementor-element-34ed9077::before{background-color:#1C2724!important;opacity:0.62!important}')
     for m in soup.find_all('meta'):
         c = m.get('content') or ''
