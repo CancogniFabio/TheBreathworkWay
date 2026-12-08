@@ -140,36 +140,6 @@ def corporate(soup):
 CORP_IMG = {'DSC06651': ('corp-format', 1000, 1500, 'Fabio smiling as he walks through the room during a corporate breathwork session'),
             'DSC06655-e1788954490569': ('corp-session', 1000, 1500, 'Fabio playing a gong during a corporate breathwork session')}
 
-CORP_GAL = """<section class="tbw-corp-gal" id="tbw-corp-gal">
-<div class="tbw-cg-in">
-<p class="tbw-cg-lab">In practice</p>
-<h2 class="tbw-cg-h">Inside a <b>corporate session</b></h2>
-<p class="tbw-cg-p">From the room set up before anyone arrives to the last breath together.</p>
-<div class="tbw-cg-grid">
-<figure class="tbw-cg-a"><img src="../assets/media/2026/12/corp-g1.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Team members sitting on mats during a breathwork session"></figure>
-<figure><img src="../assets/media/2026/12/corp-g2.webp" width="900" height="1124" loading="lazy" decoding="async" alt="Fabio lighting a candle while preparing the space"></figure>
-<figure><img src="../assets/media/2026/12/corp-g3.webp" width="900" height="1124" loading="lazy" decoding="async" alt="The room set up with mats and rolled towels before the session"></figure>
-<figure class="tbw-cg-w"><img src="../assets/media/2026/12/corp-g4.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Welcome kit with a striped towel, palo santo and a Deep Breath card"></figure>
-</div>
-</div>
-<style>
-.tbw-corp-gal{background:#F8F7F5;padding:96px 0 24px}
-.tbw-cg-in{width:min(1152px,90vw);margin:0 auto}
-html body .tbw-corp-gal .tbw-cg-lab{font-family:Archivo,sans-serif!important;font-size:16px!important;font-weight:300!important;letter-spacing:1.5px!important;text-transform:uppercase!important;color:#436F67!important;margin:0 0 12px!important}
-html body .tbw-corp-gal .tbw-cg-h{font-family:Antonio,sans-serif!important;font-size:50px!important;font-weight:300!important;line-height:1.3!important;letter-spacing:normal!important;text-transform:none!important;color:#2C2823!important;margin:0 0 16px!important}
-html body .tbw-corp-gal .tbw-cg-h b{font-weight:700!important;color:inherit!important}
-.tbw-cg-p{font-family:Archivo,sans-serif;font-size:17px;line-height:1.6;letter-spacing:-.3px;color:#696969;margin:0;max-width:60ch}
-.tbw-cg-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;margin-top:40px}
-.tbw-cg-grid figure{margin:0;overflow:hidden;background:#E9ECE9;aspect-ratio:4/5}
-.tbw-cg-grid .tbw-cg-a{grid-row:span 2;aspect-ratio:auto}
-.tbw-cg-grid .tbw-cg-w{grid-column:span 2;aspect-ratio:16/9}
-.tbw-cg-grid img{display:block;width:100%;height:100%;object-fit:cover}
-@media (max-width:1024px){html body .tbw-corp-gal .tbw-cg-h{font-size:40px!important}}
-@media (max-width:767px){.tbw-corp-gal{padding:64px 0 8px}html body .tbw-corp-gal .tbw-cg-h{font-size:34px!important}.tbw-cg-grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}.tbw-cg-grid .tbw-cg-a,.tbw-cg-grid .tbw-cg-w{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}}
-</style>
-</section>"""
-
-
 def corporate_photos(soup):
     # foto dell'evento a Faro: testata, formati, sessione + piccola galleria
     for st in soup.find_all('style'):
@@ -185,7 +155,8 @@ def corporate_photos(soup):
         css.string = ('html body .elementor-element-7f9352e3,html body .elementor-element-7f9352e3 > .elementor-motion-effects-container > .elementor-motion-effects-layer'
                       '{background-image:url("../assets/media/2026/12/corp-hero.webp")!important;background-position:50% 55%!important;background-size:cover!important}'
                       'html body .elementor-3524 .elementor-element.elementor-element-7f9352e3::before{opacity:0.38!important}'
-                      'html body .elementor-3524 .elementor-element.elementor-element-7f9352e3.e-flex.e-con{background-position:50% 55%!important}')
+                      'html body .elementor-3524 .elementor-element.elementor-element-7f9352e3.e-flex.e-con{background-position:50% 55%!important}'
+                      'html body .cbs::before{background:linear-gradient(180deg,rgb(28 39 36 / .8),rgb(28 39 36 / .7) 50%,rgb(28 39 36 / .84)),url("../assets/media/2026/12/corp-stats.webp") center 60%/cover no-repeat,#1C2724!important}')
     for m in soup.find_all('meta'):
         c = m.get('content') or ''
         if 'DSC06653' in c:
@@ -193,7 +164,7 @@ def corporate_photos(soup):
     for img in soup.find_all('img'):
         src = img.get('src') or ''
         for key, (name, w, h, alt) in CORP_IMG.items():
-            if '/' + key in src:
+            if '/' + key in src or '/%s.webp' % name in src:
                 img['src'] = '../assets/media/2026/12/%s.webp' % name
                 img['width'], img['height'], img['alt'] = str(w), str(h), alt
                 for a in ('srcset', 'sizes', 'data-src', 'data-srcset'):
@@ -208,9 +179,6 @@ def corporate_photos(soup):
     old = soup.find(id='tbw-corp-gal')
     if old:
         old.decompose()
-    sec = soup.select_one('.elementor-element-eacab30')
-    if sec:
-        sec.insert_after(BeautifulSoup(CORP_GAL, 'html.parser'))
 
 
 def retreats(soup):
