@@ -5143,6 +5143,10 @@ html body .tbw-cta-btn-dark { width: auto !important; white-space: nowrap !impor
 }
 /* BGFIX end */
 
+/* Offerings, primo riquadro: su telefono e tablet la foto si sposta a destra perche' Fabio resti nell'inquadratura */
+@media (max-width: 767px) { html body .elementor-2471 .elementor-element.elementor-element-bb994fa.e-con { background-position: 88% 50% !important; } }
+@media (min-width: 768px) and (max-width: 1024px) { html body .elementor-2471 .elementor-element.elementor-element-bb994fa.e-con { background-position: 78% 50% !important; } }
+
 /* Home, primo riquadro: testo centrato in verticale, foto spostata in modo che Fabio stia
    al centro ma quasi in fondo (circa all'82% dell'altezza), con cielo e palme dietro al testo. */
 html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 300px !important; }
@@ -5554,9 +5558,18 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
       var vh = window.innerHeight, top = headerH();
       sec.style.minHeight = (vh - top) + 'px';
       var h = sec.offsetHeight;
-      var stick = h <= vh - top ? top : vh - h;  // sezione più alta dello schermo: si ferma quando il fondo arriva in basso
+      var stick = top;
+      if (h > vh - top) {
+        // sezione più alta dello schermo: si ferma con gli step ben dentro lo schermo (centrati, o il primo
+        // appena sotto il bordo alto), così il primo step non resta tagliato fuori in alto
+        var sTop = steps[0].getBoundingClientRect().top - sec.getBoundingClientRect().top;
+        var last = steps[n - 1], sBot = last.getBoundingClientRect().bottom - sec.getBoundingClientRect().top;
+        var room = vh - top, block = sBot - sTop, gap = Math.max(24, (room - block) / 2);
+        stick = Math.round(Math.max(vh - h, Math.min(top, top + gap - sTop)));
+      }
       sec.style.top = stick + 'px';
-      var stepLen = Math.round(vh * 0.45);
+      // sul telefono basta una passata di pollice per passare allo step successivo
+      var stepLen = Math.round(vh * (window.innerWidth < 768 ? 0.2 : 0.45));
       wrap.style.height = (h + stepLen * n) + 'px';
       wrap._stick = stick; wrap._len = stepLen * n;
     }

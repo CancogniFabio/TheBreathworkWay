@@ -451,6 +451,10 @@ html body .tbw-cta-btn-dark { width: auto !important; white-space: nowrap !impor
 }
 /* BGFIX end */
 
+/* Offerings, primo riquadro: su telefono e tablet la foto si sposta a destra perche' Fabio resti nell'inquadratura */
+@media (max-width: 767px) { html body .elementor-2471 .elementor-element.elementor-element-bb994fa.e-con { background-position: 88% 50% !important; } }
+@media (min-width: 768px) and (max-width: 1024px) { html body .elementor-2471 .elementor-element.elementor-element-bb994fa.e-con { background-position: 78% 50% !important; } }
+
 /* Home, primo riquadro: testo centrato in verticale, foto spostata in modo che Fabio stia
    al centro ma quasi in fondo (circa all'82% dell'altezza), con cielo e palme dietro al testo. */
 html body .elementor-2313 .elementor-element-59fc0f8 > .elementor-widget-container { margin-top: 300px !important; }
