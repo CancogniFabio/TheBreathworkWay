@@ -302,7 +302,7 @@
       calOpen(a);
     });
   }
-  var onContact = /\/(contact|nervous-system-test)\/?$/.test(location.pathname);
+  var onContact = /\/(contact|contatti|contacto|nervous-system-test|test-sistema-nervoso|test-del-sistema-nervioso)\/?$/.test(location.pathname);
   if (callHref && !onContact && !document.querySelector('.tbw-call')) {
     var cb = document.createElement('a');
     cb.className = 'tbw-call';

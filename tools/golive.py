@@ -10,7 +10,7 @@ import os, re, shutil, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = 'https://www.thebreathworkway.com/'
 DIST = os.path.join(ROOT, 'dist')
-NOT_IN_SITEMAP = {'registration-form-bw-ceremony', 'sandys-retreat'}
+NOT_IN_SITEMAP = {'registration-form-bw-ceremony', 'sandys-retreat', 'iscrizione-cerimonia', 'inscripcion-ceremonia'}
 # pagine private (link diretti): restano fuori da Google
 KEEP_NOINDEX = {'sandys-retreat', 'registration-form-bw-ceremony'}
 
