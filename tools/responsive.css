@@ -148,6 +148,9 @@ html body #ast-hf-menu-1 > .tbw-lang > a.menu-link:hover { background: #86601F; 
   color: #86601F !important; text-decoration: none !important; background: transparent;
 }
 .tbw-lang-m:active, .tbw-lang-m:hover { background: #86601F; color: #fff !important; }
+/* due lingue in più (EN/IT/ES): riquadri più stretti per non schiacciare il logo */
+.tbw-lang-m + .tbw-lang-m { margin-left: -4px; }
+@media (max-width: 420px) { .tbw-lang-m { min-width: 34px; padding: 0 7px; margin-right: 6px; font-size: 12px; } }
 #ast-mobile-header .menu-toggle { vertical-align: middle; }
 #ast-mobile-header .ast-button-wrap:has(.tbw-lang-m) { display: flex !important; align-items: center; flex-wrap: nowrap; }
 .ast-mobile-header-content .tbw-lang { display: none !important; }

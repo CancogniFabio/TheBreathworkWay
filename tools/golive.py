@@ -16,9 +16,10 @@ KEEP_NOINDEX = {'sandys-retreat', 'registration-form-bw-ceremony'}
 
 shutil.rmtree(DIST, ignore_errors=True)
 os.makedirs(DIST)
-slugs = sorted(d for d in os.listdir(ROOT) if os.path.isfile(os.path.join(ROOT, d, 'index.html')) and d not in ('dist', 'it'))
-it_slugs = sorted(d for d in os.listdir(os.path.join(ROOT, 'it')) if os.path.isfile(os.path.join(ROOT, 'it', d, 'index.html')))
-for f in ['index.html', '404.html'] + [s + '/index.html' for s in slugs] + ['it/index.html'] + ['it/' + s + '/index.html' for s in it_slugs]:
+slugs = sorted(d for d in os.listdir(ROOT) if os.path.isfile(os.path.join(ROOT, d, 'index.html')) and d not in ('dist', 'it', 'es'))
+LANGS = ('it', 'es')
+lang_slugs = {lg: sorted(d for d in os.listdir(os.path.join(ROOT, lg)) if os.path.isfile(os.path.join(ROOT, lg, d, 'index.html'))) for lg in LANGS}
+for f in ['index.html', '404.html'] + [s + '/index.html' for s in slugs] + [lg + '/index.html' for lg in LANGS] + [lg + '/' + s + '/index.html' for lg in LANGS for s in lang_slugs[lg]]:
     t = open(os.path.join(ROOT, f), encoding='utf-8').read()
     if f != '404.html' and f.split('/')[-2:-1] != [] and f.split('/')[-2] in KEEP_NOINDEX:
         t = re.sub(r'<meta[^>]*content="(?:follow, )?index[^"]*"[^>]*>', '', t)
@@ -33,7 +34,8 @@ for f in ('robots.txt', '.htaccess'):
 shutil.copy(os.path.join(ROOT, 'favicon.ico'), os.path.join(DIST, 'favicon.ico'))
 today = datetime.date.today().isoformat()
 urls = [LIVE] + [LIVE + s + '/' for s in slugs if s not in NOT_IN_SITEMAP and s != 'assets']
-urls += [LIVE + 'it/'] + [LIVE + 'it/' + s + '/' for s in it_slugs if s not in NOT_IN_SITEMAP]
+for lg in LANGS:
+    urls += [LIVE + lg + '/'] + [LIVE + lg + '/' + s + '/' for s in lang_slugs[lg] if s not in NOT_IN_SITEMAP]
 xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 xml += ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, today) for u in urls) + '</urlset>\n'
 open(os.path.join(DIST, 'sitemap.xml'), 'w').write(xml)

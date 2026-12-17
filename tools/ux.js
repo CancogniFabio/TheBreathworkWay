@@ -1,6 +1,8 @@
 /* The Breathwork Way: comportamenti comuni (iniettato da tools/seo.py in fondo a ogni pagina) */
 (function () {
-  var IT = (document.documentElement.lang || '').slice(0, 2) === 'it';
+  var LANG = (document.documentElement.lang || '').slice(0, 2);
+  var IT = LANG === 'it', ES = LANG === 'es';
+  function T(en, it, es) { return IT ? it : ((ES && es) ? es : en); }
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- sezioni a step che si fermano allo scroll ----------
@@ -233,7 +235,7 @@
   });
 
   /* prefisso WhatsApp: sulle pagine italiane parte da +39 */
-  if (IT) [].forEach.call(document.querySelectorAll('select[name="whatsapp_country"]'), function (s) { if (s.value === '+351') s.value = '+39'; });
+  if (IT || ES) [].forEach.call(document.querySelectorAll('select[name="whatsapp_country"]'), function (s) { if (s.value === '+351') s.value = IT ? '+39' : '+34'; });
 
   /* ---------- chiamata gratuita di 20 minuti ----------
      CALL_URL: link Calendly della chiamata. Vuoto = i bottoni portano al modulo Contatti con "chiamata" già scelta. */
@@ -266,10 +268,10 @@
       var bg = document.createElement('div'); bg.className = 'tbw-calpop-bg';
       calPop = document.createElement('div'); calPop.className = 'tbw-calpop';
       calPop.setAttribute('role', 'dialog'); calPop.setAttribute('aria-modal', 'true');
-      calPop.setAttribute('aria-label', IT ? 'Prenota una chiamata gratuita di 20 minuti' : 'Book a free 20-minute call');
-      calPop.innerHTML = '<div class="tbw-calpop-hd"><b>' + (IT ? 'Chiamata gratuita · 20 min' : 'Free call · 20 min') + '</b>'
-        + '<button type="button" class="tbw-calpop-x" aria-label="' + (IT ? 'Chiudi' : 'Close') + '">&times;</button></div>'
-        + '<div class="tbw-calpop-bd"><div class="tbw-calpop-ld">' + (IT ? 'Carico il calendario…' : 'Loading the calendar…') + '</div></div>';
+      calPop.setAttribute('aria-label', T('Book a free 20-minute call', 'Prenota una chiamata gratuita di 20 minuti', 'Reserva una llamada gratuita de 20 minutos'));
+      calPop.innerHTML = '<div class="tbw-calpop-hd"><b>' + (T('Free call · 20 min', 'Chiamata gratuita · 20 min', 'Llamada gratuita · 20 min')) + '</b>'
+        + '<button type="button" class="tbw-calpop-x" aria-label="' + (T('Close', 'Chiudi', 'Cerrar')) + '">&times;</button></div>'
+        + '<div class="tbw-calpop-bd"><div class="tbw-calpop-ld">' + (T('Loading the calendar…', 'Carico il calendario…', 'Cargando el calendario…')) + '</div></div>';
       document.body.appendChild(bg); document.body.appendChild(calPop);
       bg.addEventListener('click', calClose);
       calPop.querySelector('.tbw-calpop-x').addEventListener('click', calClose);
@@ -279,7 +281,7 @@
     if (!bd.querySelector('iframe')) {
       var f = document.createElement('iframe');
       f.src = CALL_URL + (CALL_URL.indexOf('?') < 0 ? '?' : '&') + 'embed_type=Inline&hide_gdpr_banner=1&embed_domain=' + encodeURIComponent(location.hostname);
-      f.title = IT ? 'Calendario per prenotare la chiamata' : 'Calendar to book the call';
+      f.title = T('Calendar to book the call', 'Calendario per prenotare la chiamata', 'Calendario para reservar la llamada');
       bd.appendChild(f);
     }
     calLast = from || null;
@@ -306,8 +308,8 @@
     cb.className = 'tbw-call';
     cb.href = callHref;
     if (CALL_URL) { cb.target = '_blank'; cb.rel = 'noopener'; }
-    cb.textContent = IT ? 'Prenota una chiamata gratuita' : 'Book a free call';
-    cb.setAttribute('aria-label', IT ? 'Prenota una chiamata gratuita di 20 minuti' : 'Book a free 20-minute call');
+    cb.textContent = T('Book a free call', 'Prenota una chiamata gratuita', 'Reserva una llamada gratuita');
+    cb.setAttribute('aria-label', T('Book a free 20-minute call', 'Prenota una chiamata gratuita di 20 minuti', 'Reserva una llamada gratuita de 20 minutos'));
     document.body.appendChild(cb);
     var foot = document.querySelector('footer, .site-footer, [data-elementor-type="footer"]');
     function callShow() {
@@ -337,7 +339,7 @@
       if (on && !box.querySelector('iframe')) {
         var f = document.createElement('iframe');
         f.src = CALL_URL + (CALL_URL.indexOf('?') < 0 ? '?' : '&') + 'embed_type=Inline&hide_gdpr_banner=1&embed_domain=' + encodeURIComponent(location.hostname);
-        f.title = IT ? 'Calendario per prenotare la chiamata' : 'Calendar to book the call';
+        f.title = T('Calendar to book the call', 'Calendario per prenotare la chiamata', 'Calendario para reservar la llamada');
         f.loading = 'lazy';
         box.querySelector('.tbw-cal-frame').appendChild(f);
       }
@@ -349,36 +351,47 @@
   /* campo messaggio: domanda e suggerimento cambiano in base a cosa si sceglie */
   var MSG = {
     'Calm my system': ['What makes you want to find calm right now?', 'For example: you sleep badly, your mind won’t switch off, work feels like a lot.',
-                       'Perché senti il bisogno di ritrovare la calma?', 'Per esempio: dormi male, la testa non si spegne, il lavoro ti pesa.'],
+                       'Perché senti il bisogno di ritrovare la calma?', 'Per esempio: dormi male, la testa non si spegne, il lavoro ti pesa.',
+        '¿Qué hace que quieras recuperar la calma ahora mismo?', 'Por ejemplo: duermes mal, tu cabeza no se apaga, el trabajo te pesa.'],
     'Fix how I breathe': ['Why would you like to work on your breathing?', 'For example: you breathe through your mouth, run out of breath, or want to breathe better in sport.',
-                          'Perché vorresti lavorare sul tuo respiro?', 'Per esempio: respiri con la bocca, ti manca il fiato o vuoi respirare meglio nello sport.'],
+                          'Perché vorresti lavorare sul tuo respiro?', 'Per esempio: respiri con la bocca, ti manca il fiato o vuoi respirare meglio nello sport.',
+        '¿Por qué te gustaría trabajar tu respiración?', 'Por ejemplo: respiras por la boca, te quedas sin aire o quieres respirar mejor haciendo deporte.'],
     'Go deeper': ['What would you like to explore in this session?', 'For example: something that feels stuck, an emotion you keep pushing down, a change you are going through.',
-                  'Cosa vorresti esplorare in questa sessione?', 'Per esempio: qualcosa che senti bloccato, un’emozione che continui a reprimere, un cambiamento che stai vivendo.'],
+                  'Cosa vorresti esplorare in questa sessione?', 'Per esempio: qualcosa che senti bloccato, un’emozione che continui a reprimere, un cambiamento che stai vivendo.',
+        '¿Qué te gustaría explorar en esta sesión?', 'Por ejemplo: algo que sientes atascado, una emoción que sigues guardándote, un cambio que estás viviendo.'],
     '6-week program': ['What would you like to be different after six weeks?', 'For example: sleeping better, feeling less anxious, having a practice that sticks.',
-                       'Cosa vorresti che fosse diverso tra sei settimane?', 'Per esempio: dormire meglio, sentirti meno in ansia, avere una pratica che resta.'],
+                       'Cosa vorresti che fosse diverso tra sei settimane?', 'Per esempio: dormire meglio, sentirti meno in ansia, avere una pratica che resta.',
+        '¿Qué te gustaría que fuera distinto dentro de seis semanas?', 'Por ejemplo: dormir mejor, sentir menos ansiedad, tener una práctica que se quede.'],
     'Make it last': null,
     'Not sure yet': ['What is going on for you at the moment?', 'A few lines are enough. We will choose the right session together.',
-                     'Cosa sta succedendo in questo periodo?', 'Bastano poche righe. La sessione giusta la scegliamo insieme.'],
+                     'Cosa sta succedendo in questo periodo?', 'Bastano poche righe. La sessione giusta la scegliamo insieme.',
+        '¿Qué está pasando en tu vida ahora mismo?', 'Con unas líneas basta. La sesión adecuada la elegimos juntos.'],
     call: ['What would you like to talk about on the call?', 'Two lines are enough, so I can prepare.',
-           'Di cosa vorresti parlare nella chiamata?', 'Bastano due righe, così mi preparo.'],
+           'Di cosa vorresti parlare nella chiamata?', 'Bastano due righe, così mi preparo.',
+        '¿De qué te gustaría hablar en la llamada?', 'Con dos líneas basta, así me preparo.'],
     group: ['Anything I should know?', 'For example: if it is your first time, or if you are coming with friends.',
-            'C’è qualcosa che dovrei sapere?', 'Per esempio: se è la prima volta o se vieni con amici.'],
+            'C’è qualcosa che dovrei sapere?', 'Per esempio: se è la prima volta o se vieni con amici.',
+        '¿Hay algo que deba saber?', 'Por ejemplo: si es tu primera vez o si vienes con amigos.'],
     retreat: ['What draws you to this retreat?', 'A few lines about you and what you are hoping for.',
-              'Cosa ti attira di questo ritiro?', 'Qualche riga su di te e su cosa ti aspetti.'],
+              'Cosa ti attira di questo ritiro?', 'Qualche riga su di te e su cosa ti aspetti.',
+        '¿Qué te atrae de este retiro?', 'Unas líneas sobre ti y sobre lo que esperas.'],
     corporate: ['Tell me about your team', 'How many people, what is going on, and what you would like to achieve.',
-                'Raccontami del tuo team', 'Quante persone, cosa sta succedendo e cosa vorreste ottenere.'],
+                'Raccontami del tuo team', 'Quante persone, cosa sta succedendo e cosa vorreste ottenere.',
+        'Cuéntame cómo es tu equipo', 'Cuántas personas, qué está pasando y qué os gustaría conseguir.'],
     collab: ['Tell me about your project', 'Who you are, the event or space, and the dates you have in mind.',
-             'Raccontami del tuo progetto', 'Chi sei, l’evento o lo spazio e le date che hai in mente.'],
+             'Raccontami del tuo progetto', 'Chi sei, l’evento o lo spazio e le date che hai in mente.',
+        'Cuéntame tu proyecto', 'Quién eres, el evento o el espacio y las fechas que tienes en mente.'],
     other: ['How can I help?', 'A few lines are enough to give me some context.',
-            'Come posso aiutarti?', 'Bastano poche righe per darmi un po’ di contesto.']
+            'Come posso aiutarti?', 'Bastano poche righe per darmi un po’ di contesto.',
+        '¿Cómo puedo ayudarte?', 'Con unas líneas basta para darme algo de contexto.']
   };
   MSG['Make it last'] = MSG['6-week program'];
   function setMsg(form, key) {
     var m = MSG[key]; var ta = form.querySelector('textarea[name="message"]');
     if (!m || !ta) return;
     var lab = ta.closest('label'); var sp = lab && lab.querySelector('span');
-    if (sp) sp.textContent = IT ? m[2] : m[0];
-    ta.placeholder = IT ? m[3] : m[1];
+    if (sp) sp.textContent = T(m[0], m[2], m[4]);
+    ta.placeholder = T(m[1], m[3], m[5]);
   }
   [].forEach.call(document.querySelectorAll('.tbw-apply-form'), function (f) {
     var s = f.querySelector('select[name="option"]'); if (!s) return;

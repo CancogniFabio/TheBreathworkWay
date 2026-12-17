@@ -83,7 +83,7 @@ def main():
     done = []
     for d in sorted(os.listdir(ROOT)):
         f = os.path.join(ROOT, d, 'index.html')
-        if d in ('it', 'dist', 'assets', 'tools') or not os.path.isfile(f):
+        if d in ('it', 'es', 'dist', 'assets', 'tools') or not os.path.isfile(f):
             continue
         t = open(f, encoding='utf-8').read()
         soup = BeautifulSoup(t, 'html.parser')

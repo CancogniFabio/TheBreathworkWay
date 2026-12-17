@@ -39,7 +39,7 @@ def fix_css(t):
     return t[:a] + css + t[b:]
 
 # pagine già copiate = cartelle con index.html
-copied = [d for d in os.listdir(ROOT) if os.path.isfile(os.path.join(ROOT, d, 'index.html')) and d not in ('it', 'dist')]
+copied = [d for d in os.listdir(ROOT) if os.path.isfile(os.path.join(ROOT, d, 'index.html')) and d not in ('it', 'es', 'dist')]
 pages = [os.path.join(ROOT, 'index.html')] + [os.path.join(ROOT, d, 'index.html') for d in copied]
 for p in pages:
     depth = 0 if os.path.dirname(p) == ROOT else 1

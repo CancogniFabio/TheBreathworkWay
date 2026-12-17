@@ -23,20 +23,41 @@ JS_BAD = re.compile(r'[{}<>]|\.(querySelector|style)|^[.#\[]|https?:|\$\{|^[a-z]
 NOT_TEXT = re.compile(r'^[\s\d.,:;·•|/\\\-–—+*#@%&()\[\]→←↓↑✓✔×€$"\'’“”…!?]*$')
 
 
-# pagine a sé, senza versione italiana
+# pagine a sé, senza versioni tradotte
 NO_IT = {'sandys-retreat'}
-# indirizzo diverso nella versione italiana (dic 2026: niente Lisbona nell'italiano)
-IT_SLUG = {'breathwork-lisbon': 'percorsi'}
+# lingue tradotte (dic 2026: niente Lisbona in italiano e spagnolo)
+LANGS = {
+    'it': {'slug': {'breathwork-lisbon': 'percorsi'}, 'html': 'it-IT', 'locale': 'it_IT', 'aria': 'Versione italiana',
+           'ld_desc': ('Breathwork e regolazione del sistema nervoso per chi si fa carico di tanto '
+                       'e vuole rallentare, online e in presenza. Teoria polivagale, psicologia somatica '
+                       'e breathwork consapevole connesso.')},
+    'es': {'slug': {'breathwork-lisbon': 'programas'}, 'html': 'es-ES', 'locale': 'es_ES', 'aria': 'Versión en español',
+           'ld_desc': ('Breathwork y regulación del sistema nervioso para quien carga con mucho y quiere bajar el ritmo, '
+                       'online y en persona en España. Teoría polivagal, psicología somática y respiración consciente conectada.')},
+}
+ORDER = ['en', 'it', 'es']
+ARIA_EN = 'English version'
+IT_SLUG = LANGS['it']['slug']
+
+
+def lang_path(lang, slug):
+    if slug == 'home':
+        return ''
+    return (slug if lang == 'en' else LANGS[lang]['slug'].get(slug, slug)) + '/'
+
+
+def lang_url(lang, slug):
+    return LIVE + ('' if lang == 'en' else lang + '/') + lang_path(lang, slug)
 
 
 def it_path(slug):
-    return '' if slug == 'home' else IT_SLUG.get(slug, slug) + '/'
+    return lang_path('it', slug)
 
 
 def page_files():
     out = [('home', 'index.html')]
     for d in sorted(os.listdir(ROOT)):
-        if d in ('it', 'dist', 'assets', 'tools', 'golive'):
+        if d in ('it', 'es', 'dist', 'assets', 'tools', 'golive'):
             continue
         if os.path.isfile(os.path.join(ROOT, d, 'index.html')):
             out.append((d, d + '/index.html'))
@@ -152,9 +173,10 @@ def extract():
     os.makedirs(DIR, exist_ok=True)
     data = {k: sorted(set(v)) for k, v in keys.items()}
     json.dump(data, open(os.path.join(DIR, 'en.json'), 'w'), ensure_ascii=False, indent=0)
-    itf = os.path.join(DIR, 'it.json')
-    it = json.load(open(itf)) if os.path.exists(itf) else {}
-    print(len(data), 'testi;', sum(1 for k in data if k not in it), 'da tradurre')
+    for lg in LANGS:
+        f_ = os.path.join(DIR, lg + '.json')
+        tr = json.load(open(f_)) if os.path.exists(f_) else {}
+        print(lg, len(data), 'testi;', sum(1 for k in data if k not in tr), 'da tradurre')
 
 
 # ---------- build ----------
@@ -189,34 +211,33 @@ MENU_JS = ("(function(){var b=document.querySelector('#ast-mobile-header .menu-t
 
 
 def add_common(soup, slug, lang):
-    """pulsante EN/IT nei due menu, hreflang, menu mobile funzionante"""
+    """pulsanti lingua nei due menu, hreflang, menu mobile funzionante"""
     for old in soup.select('.tbw-lang, .tbw-lang-m, link[hreflang], #tbw-lang-css, #tbw-menu-js'):
         old.decompose()
-    path = '' if slug == 'home' else slug + '/'
-    if lang == 'en':
-        target = ('it/' if slug == 'home' else '../it/' + it_path(slug))
-    else:
-        target = ('../' if slug == 'home' else '../../' + path)
-    label_on, label_off = ('EN', 'IT') if lang == 'en' else ('IT', 'EN')
+    up = ('' if slug == 'home' else '../') + ('' if lang == 'en' else '../')
+    others = [l for l in ORDER if l != lang]
+    def target(l):
+        return up + ('' if l == 'en' else l + '/') + lang_path(l, slug)
+    def aria(l):
+        return ARIA_EN if l == 'en' else LANGS[l]['aria']
     for ul in soup.select('#ast-hf-menu-1, #ast-hf-mobile-menu'):
-        li = soup.new_tag('li', attrs={'class': 'menu-item tbw-lang'})
-        a = soup.new_tag('a', attrs={'class': 'menu-link', 'href': target, 'hreflang': 'it' if lang == 'en' else 'en',
-                                     'lang': 'it' if lang == 'en' else 'en',
-                                     'aria-label': 'Versione italiana' if lang == 'en' else 'English version'})
-        a.string = label_off
-        li.append(a)
-        ul.append(li)
-    # telefono e tablet: pulsante lingua sempre visibile accanto al menu
+        for l in others:
+            li = soup.new_tag('li', attrs={'class': 'menu-item tbw-lang'})
+            a = soup.new_tag('a', attrs={'class': 'menu-link', 'href': target(l), 'hreflang': l, 'lang': l, 'aria-label': aria(l)})
+            a.string = l.upper()
+            li.append(a)
+            ul.append(li)
+    # telefono e tablet: pulsanti lingua sempre visibili accanto al menu
     tog = soup.select_one('#ast-mobile-header .menu-toggle')
     if tog:
-        a = soup.new_tag('a', attrs={'class': 'tbw-lang-m', 'href': target, 'hreflang': 'it' if lang == 'en' else 'en',
-                                     'lang': 'it' if lang == 'en' else 'en',
-                                     'aria-label': 'Versione italiana' if lang == 'en' else 'English version'})
-        a.string = label_off
-        tog.insert_before(a)
+        for l in others:
+            a = soup.new_tag('a', attrs={'class': 'tbw-lang-m', 'href': target(l), 'hreflang': l, 'lang': l, 'aria-label': aria(l)})
+            a.string = l.upper()
+            tog.insert_before(a)
     head = soup.head
-    for hl, url in (('en', LIVE + path), ('it', LIVE + 'it/' + it_path(slug)), ('x-default', LIVE + path)):
-        head.append(soup.new_tag('link', attrs={'rel': 'alternate', 'hreflang': hl, 'href': url}))
+    for l in ORDER:
+        head.append(soup.new_tag('link', attrs={'rel': 'alternate', 'hreflang': l, 'href': lang_url(l, slug)}))
+    head.append(soup.new_tag('link', attrs={'rel': 'alternate', 'hreflang': 'x-default', 'href': lang_url('en', slug)}))
     st = soup.new_tag('style', attrs={'id': 'tbw-lang-css'})
     st.string = TOGGLE_CSS
     head.append(st)
@@ -226,18 +247,26 @@ def add_common(soup, slug, lang):
 
 
 def build():
-    it = json.load(open(os.path.join(DIR, 'it.json')))
-    missing = {}
+    trs = {lg: json.load(open(os.path.join(DIR, lg + '.json'))) for lg in LANGS}
+    missing = {lg: {} for lg in LANGS}
     for slug, f in page_files():
         if slug in NO_IT:
             continue
         src = os.path.join(ROOT, f)
         raw = open(src, encoding='utf-8').read()
-        # pagina inglese: solo pulsante + hreflang + menu mobile
+        # pagina inglese: solo pulsanti + hreflang + menu mobile
         soup = BeautifulSoup(raw, 'html.parser')
         add_common(soup, slug, 'en')
         open(src, 'w', encoding='utf-8').write(str(soup))
-        # pagina italiana
+        for lg, cfg in LANGS.items():
+            build_page(slug, f, raw, lg, cfg, trs[lg], missing[lg])
+    for lg in LANGS:
+        print(lg, 'ok;', len(missing[lg]), 'testi senza traduzione')
+        for k, s_ in list(missing[lg].items())[:30]:
+            print('  manca', s_, k[:80])
+
+
+def build_page(slug, f, raw, lg, cfg, it, missing):
         soup = BeautifulSoup(raw, 'html.parser')
         for old in soup.select('.tbw-lang, .tbw-lang-m'):
             old.decompose()
@@ -266,9 +295,9 @@ def build():
             if key in META and m.get('content') and norm(m['content']) in it:
                 m['content'] = BeautifulSoup(it[norm(m['content'])], 'html.parser').get_text()
             if key == 'og:locale':
-                m['content'] = 'it_IT'
+                m['content'] = cfg['locale']
             if key == 'og:url' and m.get('content', '').startswith(LIVE):
-                m['content'] = LIVE + 'it/' + m['content'][len(LIVE):]
+                m['content'] = lang_url(lg, slug)
         for s in soup.find_all('script'):
             if s.get('src') or not s.string:
                 continue
@@ -276,13 +305,12 @@ def build():
             for k, v in it.items():
                 if k.startswith('js:') and k[3:] in js:
                     o = k[3:]
-                    vv = v.replace("'", "\\'") if True else v
-                    js = js.replace("'%s'" % o, "'%s'" % vv).replace('"%s"' % o, '"%s"' % v.replace('"', '\\"'))
+                    js = js.replace("'%s'" % o, "'%s'" % v.replace("'", "\\'")).replace('"%s"' % o, '"%s"' % v.replace('"', '\\"'))
             s.string = js
         ld = soup.find('script', id='tbw-ld')
         if ld and ld.string:
             path_ = '' if slug == 'home' else slug + '/'
-            enu, itu = LIVE + path_, LIVE + 'it/' + path_
+            enu, itu = LIVE + path_, lang_url(lg, slug)
             j = json.loads(ld.string.replace('<\\/', '</'))
             def walk(o):
                 if isinstance(o, dict):
@@ -291,7 +319,7 @@ def build():
                             if k2 in ('@id', 'url') and (v2 == enu or v2.startswith(enu + '#')) and not v2.endswith(('#organization', '#website', '#logo', '#place', '#person')) and not ({o.get('@type')} if isinstance(o.get('@type'), str) else set(o.get('@type') or [])) & {'WebSite', 'Organization', 'ProfessionalService', 'Person', 'ImageObject'}:
                                 o[k2] = itu + v2[len(enu):]
                             elif k2 == 'inLanguage':
-                                o[k2] = 'it-IT'
+                                o[k2] = cfg['html']
                             elif k2 in ('name', 'headline', 'description', 'caption', 'alternateName') and norm(v2) in it:
                                 o[k2] = BeautifulSoup(it[norm(v2)], 'html.parser').get_text()
                         else:
@@ -304,41 +332,39 @@ def build():
                 for k3 in ('address', 'location', 'geo', 'hasMap'):
                     n.pop(k3, None)
                 if isinstance(n.get('description'), str) and 'Based in Lisbon' in n['description']:
-                    n['description'] = ('Breathwork e regolazione del sistema nervoso per chi si fa carico di tanto '
-                                        'e vuole rallentare, online e in presenza. Teoria polivagale, psicologia somatica '
-                                        'e breathwork consapevole connesso.')
+                    n['description'] = cfg['ld_desc']
             for n in j.get('@graph', []):
                 walk(n)
             ld.string = json.dumps(j, ensure_ascii=False).replace('</', '<\\/')
         if soup.html:
-            soup.html['lang'] = 'it-IT'
+            soup.html['lang'] = cfg['html']
         can = soup.find('link', rel='canonical')
-        path = '' if slug == 'home' else slug + '/'
         if can:
-            can['href'] = LIVE + 'it/' + path
-        add_common(soup, slug, 'it')
+            can['href'] = lang_url(lg, slug)
+        add_common(soup, slug, lg)
         out = str(soup)
         # un livello più in profondità: assets e font
         if slug == 'home':
             out = re.sub(r'(?<![\w./-])assets/', '../assets/', out)
         else:
             out = re.sub(r'(?<![\w./-])\.\./assets/', '../../assets/', out)
-        if IT_SLUG:
-            # indirizzi italiani rinominati; restano quelli che puntano alla versione inglese
-            keep = [LIVE + k + '/' for k in IT_SLUG] + ['../../' + k + '/' for k in IT_SLUG]
+        sm = cfg['slug']
+        if sm:
+            # indirizzi tradotti rinominati; restano quelli che puntano alle altre lingue
+            keep = [LIVE + k + '/' for k in sm] + ['../../' + k + '/' for k in sm]
+            for l2 in LANGS:
+                keep += [LIVE + l2 + '/' + v + '/' for v in LANGS[l2]['slug'].values()]
+            keep = sorted(set(k for k in keep if any(x + '/' in k for x in sm)), key=len, reverse=True)
             for i, kk in enumerate(keep):
                 out = out.replace(kk, '@@KEEP%d@@' % i)
-            for a_, b_ in IT_SLUG.items():
+            for a_, b_ in sm.items():
                 out = re.sub(r'(?<![\w-])' + re.escape(a_) + r'/', b_ + '/', out)
             for i, kk in enumerate(keep):
                 out = out.replace('@@KEEP%d@@' % i, kk)
-        f = f if slug == 'home' else IT_SLUG.get(slug, slug) + '/index.html'
-        dest = os.path.join(ROOT, 'it', f)
+        f = f if slug == 'home' else sm.get(slug, slug) + '/index.html'
+        dest = os.path.join(ROOT, lg, f)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, 'w', encoding='utf-8').write(out)
-    print('it ok;', len(missing), 'testi senza traduzione')
-    for k, s in list(missing.items())[:30]:
-        print('  manca', s, k[:80])
 
 
 if __name__ == '__main__':
