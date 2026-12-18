@@ -273,8 +273,6 @@ def add_common(soup, slug, lang):
                                      'target': '_blank', 'rel': 'noopener', 'aria-label': WA_LABEL[lang], 'title': WA_LABEL[lang]})
         a.append(BeautifulSoup(WA_ICON, 'html.parser'))
         return a
-    # WhatsApp: pulsante rotondo fisso in basso a destra, su tutte le pagine
-    soup.body.append(wa('tbw-wa-fab'))
     # computer: la tendina delle lingue dopo Contatti
     ul = soup.select_one('#ast-hf-menu-1')
     if ul:
