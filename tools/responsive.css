@@ -586,15 +586,19 @@ html body #ast-hf-menu-1 > li.tbw-about > ul.tbw-sub > li > a.menu-link:hover { 
 html body #ast-hf-mobile-menu > li.tbw-about > a.tbw-about-top { pointer-events: none; opacity: .6; font-size: .8em !important; letter-spacing: .14em; text-transform: uppercase; }
 html body #ast-hf-mobile-menu > li.tbw-about > a.tbw-about-top .tbw-caret { display: none; }
 html body #ast-hf-mobile-menu > li.tbw-about > ul.tbw-sub { display: block !important; position: static; margin: 0; padding: 0 0 0 18px; list-style: none; background: transparent; border: 0; box-shadow: none; opacity: 1; visibility: visible; }
-/* ---------- WhatsApp accanto a Contatti ---------- */
-#ast-hf-menu-1 > li.tbw-wa-li { display: flex; align-items: center; margin-left: 4px; }
-a.tbw-wa { display: inline-flex !important; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0 !important;
-  border-radius: 50%; background: #25D366; color: #fff !important; text-decoration: none !important; transition: transform .15s ease, background .15s ease; }
-a.tbw-wa:hover { background: #1ebe5b; transform: scale(1.06); }
-a.tbw-wa .tbw-wa-ico { width: 18px; height: 18px; }
-a.tbw-wa-m { width: 30px; height: 30px; margin-right: 8px; flex: none; }
-.ast-mobile-header-content .tbw-wa { display: none !important; }
-@media (max-width: 380px) { a.tbw-wa-m { width: 28px; height: 28px; margin-right: 6px; } }
+/* ---------- WhatsApp: fisso in basso a destra ---------- */
+a.tbw-wa-fab { position: fixed; right: 24px; bottom: 24px; z-index: 9991; display: flex !important; align-items: center; justify-content: center;
+  width: 58px; height: 58px; padding: 0 !important; border-radius: 50%; background: #25D366; color: #fff !important; text-decoration: none !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22); transition: bottom .3s ease, transform .15s ease, background .15s ease; }
+a.tbw-wa-fab:hover { background: #1ebe5b; transform: scale(1.06); }
+a.tbw-wa-fab .tbw-wa-ico { width: 32px; height: 32px; }
+body.tbw-call-on a.tbw-wa-fab { bottom: 92px; }
+html.tbw-modal-open a.tbw-wa-fab, html.tbw-calpop-open a.tbw-wa-fab { opacity: 0; pointer-events: none; }
+@media (max-width: 767px) {
+  a.tbw-wa-fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 54px; height: 54px; }
+  body.tbw-call-on a.tbw-wa-fab { bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+@media print { a.tbw-wa-fab { display: none !important; } }
 /* telefono: logo, WhatsApp, bandierina e menu stanno tutti nella riga */
 @media (max-width: 767px) {
   #ast-mobile-header .menu-toggle { padding-left: 6px !important; padding-right: 2px !important; }
@@ -606,3 +610,19 @@ html body #ast-hf-mobile-menu > li.tbw-about > ul.tbw-sub > li > a.menu-link { p
 html body #ast-hf-menu-1 > li.tbw-about > ul.tbw-sub > li { border: 0 !important; }
 html body #ast-hf-menu-1 > li.tbw-about > ul.tbw-sub > li + li { border-top: 1px solid rgba(134,96,31,.12) !important; }
 html body #ast-hf-menu-1 > li.tbw-about > ul.tbw-sub > li > a.menu-link { border: 0 !important; }
+/* tablet e portatili piccoli: il menu resta su una riga */
+@media (min-width: 922px) and (max-width: 1280px) {
+  html body #ast-hf-menu-1 > li > a.menu-link { padding-left: 11px !important; padding-right: 11px !important; font-size: 15px !important; }
+  html body #ast-hf-menu-1 > li.tbw-lang { margin-left: 6px; }
+  html body #ast-hf-menu-1 .tbw-ld-desk .tbw-ld-btn > span { display: none; }
+  html body #ast-hf-menu-1 .tbw-ld-desk .tbw-ld-btn { gap: 4px; padding: 0 7px !important; }
+}
+@media (min-width: 922px) and (max-width: 1199px) {
+  html body #ast-hf-menu-1 > li > a.menu-link { padding-left: 8px !important; padding-right: 8px !important; font-size: 14px !important; }
+  #ast-desktop-header .site-title a { font-size: 26px !important; }
+}
+@media (min-width: 922px) and (max-width: 1099px) {
+  html body #ast-hf-menu-1 > li > a.menu-link { padding-left: 6px !important; padding-right: 6px !important; font-size: 13.5px !important; }
+  #ast-desktop-header .site-title a { font-size: 22px !important; }
+  #ast-desktop-header .ast-builder-grid-row { column-gap: 12px !important; }
+}

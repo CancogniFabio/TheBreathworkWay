@@ -241,7 +241,7 @@ MENU_JS = ("(function(){var b=document.querySelector('#ast-mobile-header .menu-t
 
 def add_common(soup, slug, lang):
     """pulsanti lingua nei due menu, hreflang, menu mobile funzionante"""
-    for old in soup.select('.tbw-lang, .tbw-lang-m, .tbw-ld, .tbw-wa, link[hreflang], #tbw-lang-css, #tbw-menu-js'):
+    for old in soup.select('.tbw-lang, .tbw-lang-m, .tbw-ld, .tbw-wafab, .tbw-wa-li, .tbw-wa-desk, .tbw-wa-m, link[hreflang], #tbw-lang-css, #tbw-menu-js'):
         old.decompose()
     up = ('' if slug == 'home' else '../') + ('' if lang == 'en' else '../')
     others = [l for l in ORDER if l != lang]
@@ -269,23 +269,21 @@ def add_common(soup, slug, lang):
         return box
     from urllib.parse import quote
     def wa(cls):
-        a = soup.new_tag('a', attrs={'class': 'tbw-wa ' + cls, 'href': 'https://wa.me/%s?text=%s' % (WA_NUM, quote(WA_TEXT[lang])),
+        a = soup.new_tag('a', attrs={'class': 'tbw-wafab ' + cls, 'href': 'https://wa.me/%s?text=%s' % (WA_NUM, quote(WA_TEXT[lang])),
                                      'target': '_blank', 'rel': 'noopener', 'aria-label': WA_LABEL[lang], 'title': WA_LABEL[lang]})
         a.append(BeautifulSoup(WA_ICON, 'html.parser'))
         return a
-    # computer: WhatsApp accanto a Contatti, poi la tendina delle lingue
+    # WhatsApp: pulsante rotondo fisso in basso a destra, su tutte le pagine
+    soup.body.append(wa('tbw-wa-fab'))
+    # computer: la tendina delle lingue dopo Contatti
     ul = soup.select_one('#ast-hf-menu-1')
     if ul:
-        li = soup.new_tag('li', attrs={'class': 'menu-item tbw-wa-li tbw-wa'})
-        li.append(wa('tbw-wa-desk'))
-        ul.append(li)
         li = soup.new_tag('li', attrs={'class': 'menu-item tbw-lang'})
         li.append(dropdown('tbw-ld-desk'))
         ul.append(li)
     # telefono e tablet: la stessa tendina accanto al menu
     tog = soup.select_one('#ast-mobile-header .menu-toggle')
     if tog:
-        tog.insert_before(wa('tbw-wa-m'))
         tog.insert_before(dropdown('tbw-lang-m'))
     head = soup.head
     for l in ORDER:
