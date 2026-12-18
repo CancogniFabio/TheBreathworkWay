@@ -1249,6 +1249,29 @@
 "retreats-events",
 "terms-conditions"
 ],
+"js:Escape": [
+"about-me",
+"behind-the-guilt-of-slowing-down",
+"box-breathing",
+"breathwork-ceremony",
+"breathwork-for-stress-and-anxiety-science",
+"breathwork-lisbon",
+"breathwork-vs-meditation-for-executives",
+"centering-process",
+"coherent-breathing",
+"contact",
+"cookies-policy",
+"corporate-breathwork",
+"framework",
+"home",
+"insights",
+"nervous-system-test",
+"privacy-policy",
+"registration-form-bw-ceremony",
+"retreats",
+"retreats-events",
+"terms-conditions"
+],
 "ABOUT ME | BREATHWORK FACILITATOR": [
 "about-me"
 ],
@@ -3959,9 +3982,6 @@
 "corporate-breathwork"
 ],
 "js:b[data-n]": [
-"corporate-breathwork"
-],
-"js:Escape": [
 "corporate-breathwork"
 ],
 "js:Sending...": [

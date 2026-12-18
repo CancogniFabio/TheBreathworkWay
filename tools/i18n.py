@@ -204,15 +204,33 @@ def lead_trail(s):
 TOGGLE_CSS = ('.tbw-lang>a.menu-link{font-size:.8em;letter-spacing:.08em;opacity:.75}'
               '.tbw-lang>a.menu-link:hover{opacity:1}'
               '.tbw-lang .tbw-lang-on{font-weight:700}')
+LANG_NAME = {'en': 'English', 'it': 'Italiano', 'es': 'Español'}
+LANG_LABEL = {'en': 'Language: English', 'it': 'Lingua: italiano', 'es': 'Idioma: español'}
+_F = '<svg class="tbw-flag" viewBox="0 0 30 20" width="20" height="14" aria-hidden="true">%s</svg>'
+FLAG = {
+    'en': _F % ('<rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/>'
+               '<path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6"/>'
+               '<path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.4"/>'),
+    'it': _F % '<rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/>',
+    'es': _F % '<rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/>',
+}
+CARET = '<svg class="tbw-caret" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 MENU_JS = ("(function(){var b=document.querySelector('#ast-mobile-header .menu-toggle');if(!b)return;"
            "b.addEventListener('click',function(){var o=!document.body.classList.contains('ast-main-header-nav-open');"
            "document.body.classList.toggle('ast-main-header-nav-open',o);document.body.classList.toggle('ast-header-break-point',o);"
-           "b.classList.toggle('toggled',o);b.setAttribute('aria-expanded',o?'true':'false');});})();")
+           "b.classList.toggle('toggled',o);b.setAttribute('aria-expanded',o?'true':'false');});})();"
+           "(function(){function shut(x){document.querySelectorAll('.tbw-ld.open').forEach(function(d){if(d!==x){d.classList.remove('open');"
+           "d.querySelector('.tbw-ld-btn').setAttribute('aria-expanded','false');}});}"
+           "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tbw-ld-btn');"
+           "if(b){e.preventDefault();e.stopPropagation();var d=b.parentNode,o=!d.classList.contains('open');shut(d);"
+           "d.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');return;}"
+           "if(!(e.target.closest&&e.target.closest('.tbw-ld-menu')))shut();});"
+           "document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});})();")
 
 
 def add_common(soup, slug, lang):
     """pulsanti lingua nei due menu, hreflang, menu mobile funzionante"""
-    for old in soup.select('.tbw-lang, .tbw-lang-m, link[hreflang], #tbw-lang-css, #tbw-menu-js'):
+    for old in soup.select('.tbw-lang, .tbw-lang-m, .tbw-ld, link[hreflang], #tbw-lang-css, #tbw-menu-js'):
         old.decompose()
     up = ('' if slug == 'home' else '../') + ('' if lang == 'en' else '../')
     others = [l for l in ORDER if l != lang]
@@ -220,20 +238,34 @@ def add_common(soup, slug, lang):
         return up + ('' if l == 'en' else l + '/') + lang_path(l, slug)
     def aria(l):
         return ARIA_EN if l == 'en' else LANGS[l]['aria']
-    for ul in soup.select('#ast-hf-menu-1, #ast-hf-mobile-menu'):
-        for l in others:
-            li = soup.new_tag('li', attrs={'class': 'menu-item tbw-lang'})
-            a = soup.new_tag('a', attrs={'class': 'menu-link', 'href': target(l), 'hreflang': l, 'lang': l, 'aria-label': aria(l)})
-            a.string = l.upper()
+    def dropdown(cls):
+        box = soup.new_tag('div', attrs={'class': 'tbw-ld ' + cls})
+        btn = soup.new_tag('button', attrs={'type': 'button', 'class': 'tbw-ld-btn', 'aria-haspopup': 'true',
+                                            'aria-expanded': 'false', 'aria-label': LANG_LABEL[lang]})
+        btn.append(BeautifulSoup(FLAG[lang] + '<span>' + lang.upper() + '</span>' + CARET, 'html.parser'))
+        box.append(btn)
+        ul_ = soup.new_tag('ul', attrs={'class': 'tbw-ld-menu', 'role': 'menu'})
+        for l in ORDER:
+            li = soup.new_tag('li', attrs={'role': 'none'})
+            if l == lang:
+                a = soup.new_tag('span', attrs={'class': 'tbw-ld-on', 'aria-current': 'true'})
+            else:
+                a = soup.new_tag('a', attrs={'href': target(l), 'hreflang': l, 'lang': l, 'role': 'menuitem', 'aria-label': aria(l)})
+            a.append(BeautifulSoup(FLAG[l] + '<span>' + LANG_NAME[l] + '</span>', 'html.parser'))
             li.append(a)
-            ul.append(li)
-    # telefono e tablet: pulsanti lingua sempre visibili accanto al menu
+            ul_.append(li)
+        box.append(ul_)
+        return box
+    # computer: una voce del menu con la tendina delle lingue
+    ul = soup.select_one('#ast-hf-menu-1')
+    if ul:
+        li = soup.new_tag('li', attrs={'class': 'menu-item tbw-lang'})
+        li.append(dropdown('tbw-ld-desk'))
+        ul.append(li)
+    # telefono e tablet: la stessa tendina accanto al menu
     tog = soup.select_one('#ast-mobile-header .menu-toggle')
     if tog:
-        for l in others:
-            a = soup.new_tag('a', attrs={'class': 'tbw-lang-m', 'href': target(l), 'hreflang': l, 'lang': l, 'aria-label': aria(l)})
-            a.string = l.upper()
-            tog.insert_before(a)
+        tog.insert_before(dropdown('tbw-lang-m'))
     head = soup.head
     for l in ORDER:
         head.append(soup.new_tag('link', attrs={'rel': 'alternate', 'hreflang': l, 'href': lang_url(l, slug)}))

@@ -132,25 +132,36 @@ body.single-post .elementor-widget-text-editor h3 strong, body.single-post .elem
 html body :is(.elementor-button, button, input[type="submit"], input[type="button"], .bwo-btn, .bwm-btn, .tbw-fw-btn, .tbw-dw-more, .hfe-read-more, input[type="text"], input[type="email"], input[type="tel"], select, textarea) { border-radius: 0 !important; }
 html body .ml-form-embedContainer :is(button, input) { border-radius: 0 !important; }
 
-/* ---------- pulsante lingua ---------- */
-/* computer: un riquadro che si nota, senza esagerare */
-html body #ast-hf-menu-1 > .tbw-lang > a.menu-link {
-  border: 1px solid currentColor; border-radius: 0; padding: 4px 13px !important; margin-left: 10px;
-  line-height: 1.3 !important; opacity: 1 !important; font-weight: 600; font-size: 13px !important; letter-spacing: .12em;
+/* ---------- lingua: bandierina con tendina ---------- */
+.tbw-ld { position: relative; display: inline-flex; align-items: center; }
+.tbw-ld-btn {
+  display: inline-flex !important; align-items: center; gap: 6px; height: 30px; padding: 0 9px !important; margin: 0;
+  background: transparent !important; border: 1px solid rgba(134,96,31,.45) !important; border-radius: 0;
+  font-family: Archivo, sans-serif; font-size: 12px !important; font-weight: 600; letter-spacing: .12em; line-height: 1;
+  color: #86601F !important; cursor: pointer; box-shadow: none !important;
 }
-html body #ast-hf-menu-1 > .tbw-lang > a.menu-link:hover { background: #86601F; color: #fff !important; border-color: #86601F; }
-#ast-hf-menu-1 > .tbw-lang { display: flex; align-items: center; }
-/* telefono e tablet: sempre visibile accanto al menu */
-.tbw-lang-m {
-  display: inline-flex; align-items: center; justify-content: center; margin-right: 10px;
-  min-width: 40px; height: 30px; padding: 0 11px; border: 1px solid #86601F; border-radius: 0;
-  font-family: Archivo, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .12em; line-height: 1;
-  color: #86601F !important; text-decoration: none !important; background: transparent;
+.tbw-ld-btn:hover, .tbw-ld.open .tbw-ld-btn { border-color: #86601F !important; }
+.tbw-ld-btn span { white-space: nowrap; flex: none; }
+.tbw-ld-btn { white-space: nowrap; flex: none; }
+.tbw-flag { display: block; flex: none; width: 20px; height: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.tbw-caret { transition: transform .2s ease; }
+.tbw-ld.open .tbw-caret { transform: rotate(180deg); }
+.tbw-ld-menu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 9999; min-width: 150px; margin: 0; padding: 6px 0; list-style: none;
+  background: #fff; border: 1px solid rgba(134,96,31,.25); box-shadow: 0 10px 28px rgba(0,0,0,.12);
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .18s ease, transform .18s ease, visibility .18s;
 }
-.tbw-lang-m:active, .tbw-lang-m:hover { background: #86601F; color: #fff !important; }
-/* due lingue in più (EN/IT/ES): riquadri più stretti per non schiacciare il logo */
-.tbw-lang-m + .tbw-lang-m { margin-left: -4px; }
-@media (max-width: 420px) { .tbw-lang-m { min-width: 34px; padding: 0 7px; margin-right: 6px; font-size: 12px; } }
+.tbw-ld.open .tbw-ld-menu { opacity: 1; visibility: visible; transform: none; }
+.tbw-ld-menu li { margin: 0; padding: 0; list-style: none; }
+.tbw-ld-menu a, .tbw-ld-menu .tbw-ld-on {
+  display: flex !important; align-items: center; gap: 10px; padding: 9px 16px !important; white-space: nowrap;
+  font-family: Archivo, sans-serif; font-size: 14px !important; letter-spacing: .02em; line-height: 1.2;
+  color: #2b2b2b !important; text-decoration: none !important; background: transparent;
+}
+.tbw-ld-menu a:hover { background: #f6f1ea; color: #86601F !important; }
+.tbw-ld-menu .tbw-ld-on { font-weight: 700; color: #86601F !important; cursor: default; }
+#ast-hf-menu-1 > .tbw-lang { display: flex; align-items: center; margin-left: 12px; }
+.tbw-lang-m { margin-right: 10px; }
 #ast-mobile-header .menu-toggle { vertical-align: middle; }
 #ast-mobile-header .ast-button-wrap:has(.tbw-lang-m) { display: flex !important; align-items: center; flex-wrap: nowrap; }
 .ast-mobile-header-content .tbw-lang { display: none !important; }
@@ -551,3 +562,5 @@ html body .elementor-2471 .elementor-element-d408067 > .elementor-element:last-c
 
 /* logo in alto: "Breathwork" in grassetto come nel footer */
 html body .site-title a b { font-weight: 700 !important; }
+/* telefoni stretti: solo bandierina e freccia, così il menu resta visibile */
+@media (max-width: 380px) { .tbw-lang-m .tbw-ld-btn > span { display: none; } .tbw-lang-m .tbw-ld-btn { gap: 4px; padding: 0 7px !important; } .tbw-lang-m { margin-right: 6px; } }
