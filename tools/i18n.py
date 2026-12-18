@@ -215,6 +215,12 @@ FLAG = {
     'es': _F % '<rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/>',
 }
 CARET = '<svg class="tbw-caret" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+WA_NUM = '393493091570'
+WA_TEXT = {'en': "Hi Fabio, I found your website and I'd like to know more about breathwork.",
+           'it': 'Ciao Fabio, ho visto il tuo sito e vorrei sapere di più sul breathwork.',
+           'es': 'Hola Fabio, he visto tu web y me gustaría saber más sobre el breathwork.'}
+WA_LABEL = {'en': 'Chat on WhatsApp', 'it': 'Scrivimi su WhatsApp', 'es': 'Escríbeme por WhatsApp'}
+WA_ICON = ('<svg class="tbw-wa-ico" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.9 10.2 5.2 16 5.2s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1 2.1 3.2 5.1 4.5c1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5s.3-1.4.2-1.5-.2-.2-.5-.3z"/></svg>')
 MENU_JS = ("(function(){var b=document.querySelector('#ast-mobile-header .menu-toggle');if(!b)return;"
            "b.addEventListener('click',function(){var o=!document.body.classList.contains('ast-main-header-nav-open');"
            "document.body.classList.toggle('ast-main-header-nav-open',o);document.body.classList.toggle('ast-header-break-point',o);"
@@ -225,12 +231,17 @@ MENU_JS = ("(function(){var b=document.querySelector('#ast-mobile-header .menu-t
            "if(b){e.preventDefault();e.stopPropagation();var d=b.parentNode,o=!d.classList.contains('open');shut(d);"
            "d.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');return;}"
            "if(!(e.target.closest&&e.target.closest('.tbw-ld-menu')))shut();});"
-           "document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});})();")
+           "document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});})();"
+           "(function(){var li=document.querySelector('#ast-hf-menu-1 > li.tbw-about');if(!li)return;var a=li.querySelector('a.tbw-about-top');"
+           "function set(o){li.classList.toggle('open',o);a.setAttribute('aria-expanded',o?'true':'false');}"
+           "a.addEventListener('click',function(e){if(!li.classList.contains('open')&&!matchMedia('(hover:hover)').matches){e.preventDefault();set(true);}});"
+           "document.addEventListener('click',function(e){if(!li.contains(e.target))set(false);});"
+           "document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();")
 
 
 def add_common(soup, slug, lang):
     """pulsanti lingua nei due menu, hreflang, menu mobile funzionante"""
-    for old in soup.select('.tbw-lang, .tbw-lang-m, .tbw-ld, link[hreflang], #tbw-lang-css, #tbw-menu-js'):
+    for old in soup.select('.tbw-lang, .tbw-lang-m, .tbw-ld, .tbw-wa, link[hreflang], #tbw-lang-css, #tbw-menu-js'):
         old.decompose()
     up = ('' if slug == 'home' else '../') + ('' if lang == 'en' else '../')
     others = [l for l in ORDER if l != lang]
@@ -256,15 +267,25 @@ def add_common(soup, slug, lang):
             ul_.append(li)
         box.append(ul_)
         return box
-    # computer: una voce del menu con la tendina delle lingue
+    from urllib.parse import quote
+    def wa(cls):
+        a = soup.new_tag('a', attrs={'class': 'tbw-wa ' + cls, 'href': 'https://wa.me/%s?text=%s' % (WA_NUM, quote(WA_TEXT[lang])),
+                                     'target': '_blank', 'rel': 'noopener', 'aria-label': WA_LABEL[lang], 'title': WA_LABEL[lang]})
+        a.append(BeautifulSoup(WA_ICON, 'html.parser'))
+        return a
+    # computer: WhatsApp accanto a Contatti, poi la tendina delle lingue
     ul = soup.select_one('#ast-hf-menu-1')
     if ul:
+        li = soup.new_tag('li', attrs={'class': 'menu-item tbw-wa-li tbw-wa'})
+        li.append(wa('tbw-wa-desk'))
+        ul.append(li)
         li = soup.new_tag('li', attrs={'class': 'menu-item tbw-lang'})
         li.append(dropdown('tbw-ld-desk'))
         ul.append(li)
     # telefono e tablet: la stessa tendina accanto al menu
     tog = soup.select_one('#ast-mobile-header .menu-toggle')
     if tog:
+        tog.insert_before(wa('tbw-wa-m'))
         tog.insert_before(dropdown('tbw-lang-m'))
     head = soup.head
     for l in ORDER:

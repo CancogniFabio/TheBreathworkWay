@@ -308,6 +308,29 @@ def clean_all():
         for a in soup.select('.site-title a'):
             if not a.find('b'):
                 a.clear(); a.append('The '); bb = soup.new_tag('b'); bb.string = 'Breathwork'; a.append(bb); a.append(' Way'); ch = True
+        # menu: "About" raggruppa About me e Framework in una tendina
+        for ul in soup.select('#ast-hf-menu-1, #ast-hf-mobile-menu'):
+            if ul.select_one(':scope > li.tbw-about'):
+                continue
+            lis = ul.find_all('li', recursive=False)
+            fw = next((li for li in lis if li.a and li.a.get('href', '').rstrip('/').endswith('framework')), None)
+            ab = next((li for li in lis if li.a and li.a.get('href', '').rstrip('/').endswith('about-me')), None)
+            if not (fw and ab):
+                continue
+            par = soup.new_tag('li', attrs={'class': 'menu-item menu-item-has-children tbw-about'})
+            top = soup.new_tag('a', attrs={'class': 'menu-link tbw-about-top', 'href': ab.a['href'], 'aria-haspopup': 'true', 'aria-expanded': 'false'})
+            lab = soup.new_tag('span', attrs={'class': 'tbw-about-label'}); lab.string = 'About'; top.append(lab)
+            caret = BeautifulSoup('<svg class="tbw-caret" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>', 'html.parser')
+            top.append(caret)
+            par.append(top)
+            sub = soup.new_tag('ul', attrs={'class': 'sub-menu tbw-sub'})
+            ab.replace_with(par)
+            fw.extract()
+            for li in (ab, fw):
+                li['class'] = [c for c in li.get('class', []) if c] 
+                sub.append(li)
+            par.append(sub)
+            ch = True
         if ch:
             open(p, 'w', encoding='utf-8').write(str(soup))
     print('pulizia:', n, 'blocchi nascosti tolti')
