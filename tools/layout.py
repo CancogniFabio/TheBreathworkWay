@@ -311,6 +311,9 @@ def clean_all():
         # menu: "About" raggruppa About me e Framework in una tendina
         for ul in soup.select('#ast-hf-menu-1, #ast-hf-mobile-menu'):
             if ul.select_one(':scope > li.tbw-about'):
+                for a_ in ul.select('li.tbw-about ul.tbw-sub a'):
+                    if a_.get('href', '').rstrip('/').endswith('framework') and a_.get_text(strip=True) != 'How I work':
+                        a_.string = 'How I work'; ch = True
                 continue
             lis = ul.find_all('li', recursive=False)
             fw = next((li for li in lis if li.a and li.a.get('href', '').rstrip('/').endswith('framework')), None)
@@ -326,6 +329,7 @@ def clean_all():
             sub = soup.new_tag('ul', attrs={'class': 'sub-menu tbw-sub'})
             ab.replace_with(par)
             fw.extract()
+            fw.a.string = 'How I work'  # nel menu: più chiaro di "Framework"
             for li in (ab, fw):
                 li['class'] = [c for c in li.get('class', []) if c] 
                 sub.append(li)
