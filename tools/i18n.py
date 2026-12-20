@@ -27,11 +27,11 @@ NOT_TEXT = re.compile(r'^[\s\d.,:;·•|/\\\-–—+*#@%&()\[\]→←↓↑✓�
 NO_IT = {'sandys-retreat'}
 # lingue tradotte (dic 2026: niente Lisbona in italiano e spagnolo)
 LANGS = {
-    'it': {'slug': {'breathwork-lisbon': 'percorsi', 'about-me': 'chi-sono', 'behind-the-guilt-of-slowing-down': 'il-senso-di-colpa-quando-rallenti', 'box-breathing': 'respirazione-quadrata', 'breathwork-ceremony': 'cerimonia-di-breathwork', 'breathwork-for-stress-and-anxiety-science': 'breathwork-per-stress-e-ansia', 'breathwork-vs-meditation-for-executives': 'breathwork-o-meditazione-per-manager', 'centering-process': 'processo-di-centratura', 'coherent-breathing': 'respirazione-coerente', 'contact': 'contatti', 'cookies-policy': 'cookie-policy', 'corporate-breathwork': 'breathwork-aziendale', 'framework': 'metodo', 'insights': 'blog', 'nervous-system-test': 'test-sistema-nervoso', 'privacy-policy': 'informativa-privacy', 'registration-form-bw-ceremony': 'iscrizione-cerimonia', 'retreats': 'ritiri', 'retreats-events': 'ritiri-ed-eventi', 'terms-conditions': 'termini-e-condizioni'}, 'html': 'it-IT', 'locale': 'it_IT', 'aria': 'Versione italiana',
+    'it': {'slug': {'breathwork-lisbon': 'percorsi', 'about-me': 'chi-sono', 'behind-the-guilt-of-slowing-down': 'il-senso-di-colpa-quando-rallenti', 'box-breathing': 'respirazione-quadrata', 'breathwork-ceremony': 'cerimonia-di-breathwork', 'breathwork-for-stress-and-anxiety-science': 'breathwork-per-stress-e-ansia', 'breathwork-vs-meditation-for-executives': 'breathwork-o-meditazione-per-manager', 'centering-process': 'processo-di-centratura', 'coherent-breathing': 'respirazione-coerente', 'contact': 'contatti', 'cookies-policy': 'cookie-policy', 'corporate-breathwork': 'breathwork-aziendale', 'breathwork-for-athletes': 'breathwork-per-atleti', 'framework': 'metodo', 'insights': 'blog', 'nervous-system-test': 'test-sistema-nervoso', 'privacy-policy': 'informativa-privacy', 'registration-form-bw-ceremony': 'iscrizione-cerimonia', 'retreats': 'ritiri', 'retreats-events': 'ritiri-ed-eventi', 'terms-conditions': 'termini-e-condizioni'}, 'html': 'it-IT', 'locale': 'it_IT', 'aria': 'Versione italiana',
            'ld_desc': ('Breathwork e regolazione del sistema nervoso per chi si fa carico di tanto '
                        'e vuole rallentare, online e in presenza. Teoria polivagale, psicologia somatica '
                        'e breathwork consapevole connesso.')},
-    'es': {'slug': {'breathwork-lisbon': 'programas', 'about-me': 'sobre-mi', 'behind-the-guilt-of-slowing-down': 'la-culpa-de-bajar-el-ritmo', 'box-breathing': 'respiracion-cuadrada', 'breathwork-ceremony': 'ceremonia-de-breathwork', 'breathwork-for-stress-and-anxiety-science': 'breathwork-para-el-estres-y-la-ansiedad', 'breathwork-vs-meditation-for-executives': 'breathwork-o-meditacion-para-directivos', 'centering-process': 'proceso-de-centrado', 'coherent-breathing': 'respiracion-coherente', 'contact': 'contacto', 'cookies-policy': 'politica-de-cookies', 'corporate-breathwork': 'breathwork-para-empresas', 'framework': 'metodo', 'insights': 'blog', 'nervous-system-test': 'test-del-sistema-nervioso', 'privacy-policy': 'politica-de-privacidad', 'registration-form-bw-ceremony': 'inscripcion-ceremonia', 'retreats': 'retiros', 'retreats-events': 'retiros-y-eventos', 'terms-conditions': 'terminos-y-condiciones'}, 'html': 'es-ES', 'locale': 'es_ES', 'aria': 'Versión en español',
+    'es': {'slug': {'breathwork-lisbon': 'programas', 'about-me': 'sobre-mi', 'behind-the-guilt-of-slowing-down': 'la-culpa-de-bajar-el-ritmo', 'box-breathing': 'respiracion-cuadrada', 'breathwork-ceremony': 'ceremonia-de-breathwork', 'breathwork-for-stress-and-anxiety-science': 'breathwork-para-el-estres-y-la-ansiedad', 'breathwork-vs-meditation-for-executives': 'breathwork-o-meditacion-para-directivos', 'centering-process': 'proceso-de-centrado', 'coherent-breathing': 'respiracion-coherente', 'contact': 'contacto', 'cookies-policy': 'politica-de-cookies', 'corporate-breathwork': 'breathwork-para-empresas', 'breathwork-for-athletes': 'breathwork-para-deportistas', 'framework': 'metodo', 'insights': 'blog', 'nervous-system-test': 'test-del-sistema-nervioso', 'privacy-policy': 'politica-de-privacidad', 'registration-form-bw-ceremony': 'inscripcion-ceremonia', 'retreats': 'retiros', 'retreats-events': 'retiros-y-eventos', 'terms-conditions': 'terminos-y-condiciones'}, 'html': 'es-ES', 'locale': 'es_ES', 'aria': 'Versión en español',
            'ld_desc': ('Breathwork y regulación del sistema nervioso para quien carga con mucho y quiere bajar el ritmo, '
                        'online y en persona en España. Teoría polivagal, psicología somática y respiración consciente conectada.')},
 }
@@ -57,7 +57,7 @@ def it_path(slug):
 def page_files():
     out = [('home', 'index.html')]
     for d in sorted(os.listdir(ROOT)):
-        if d in ('it', 'es', 'dist', 'assets', 'tools', 'golive'):
+        if d in ('it', 'es', 'dist', 'assets', 'tools', 'golive', 'standalone', 'breathwork-for-athletes'):
             continue
         if os.path.isfile(os.path.join(ROOT, d, 'index.html')):
             out.append((d, d + '/index.html'))
@@ -312,6 +312,11 @@ def build():
         open(src, 'w', encoding='utf-8').write(str(soup))
         for lg, cfg in LANGS.items():
             build_page(slug, f, raw, lg, cfg, trs[lg], missing[lg])
+    # pagine fatte a mano (non generate da qui), es. Athletes: standalone/<lingua>/<slug>/
+    for lg in LANGS:
+        sd = os.path.join(ROOT, 'standalone', lg)
+        if os.path.isdir(sd):
+            shutil.copytree(sd, os.path.join(ROOT, lg), dirs_exist_ok=True)
     for lg in LANGS:
         print(lg, 'ok;', len(missing[lg]), 'testi senza traduzione')
         for k, s_ in list(missing[lg].items())[:30]:

@@ -55,7 +55,7 @@ def pages():
     yield 'home', os.path.join(ROOT, 'index.html')
     for d in sorted(os.listdir(ROOT)):
         f = os.path.join(ROOT, d, 'index.html')
-        if os.path.isfile(f) and d not in ('assets', 'tools', 'it', 'es', 'dist'):
+        if os.path.isfile(f) and d not in ('assets', 'tools', 'it', 'es', 'dist', 'standalone', 'breathwork-for-athletes'):
             yield d, f
 
 

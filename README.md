@@ -67,3 +67,9 @@ Le regole sono per pagina in tools/spacefix.json (seo.py le mette solo nella pag
 - /offerings/ sul live dà 404: nella copia i link vanno a /breathwork-lisbon/
 - Font: solo Antonio e Archivo in assets/fonts; tutti gli altri diventano Archivo (tools/seo.py)
 - Immagini ancora collegate al sito WordPress: sostituire con la cartella foto
+
+## Pagina Athletes (20 dic 2026)
+- Pagina fatta a mano, fuori dalla pipeline: /breathwork-for-athletes/ (EN), /it/breathwork-per-atleti/, /es/breathwork-para-deportistas/. Immagini in assets/media/athletes/
+- seo.py, footer.py e i18n.py la saltano. Le versioni IT ed ES sono in standalone/<lingua>/ e i18n.py build le ricopia in /it e /es dopo aver rigenerato
+- Se cambi la pagina inglese: `python3 tools/athletes_i18n.py .` rigenera IT ed ES (testi tradotti dentro lo script, in fondo la lista T)
+- Voce "Athletes / Atleti / Deportistas" nel menu di tutte le pagine e card nella Home (Ways to work with me)
