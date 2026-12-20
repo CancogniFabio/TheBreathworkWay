@@ -4,9 +4,9 @@ R = sys.argv[1]
 SRC = os.path.join(R, 'breathwork-for-athletes/index.html')
 LIVE = 'https://www.thebreathworkway.com'
 PAGES = {
- 'en': ('breathwork-for-athletes', '../', [('Framework','/framework/'),('Offerings','/breathwork-lisbon/'),('Corporate Breathwork','/corporate-breathwork/'),('Athletes',None),('Retreats &amp; Events','/retreats-events/'),('About Me','/about-me/'),('Contact','/contact/')], '/'),
- 'it': ('breathwork-per-atleti', '../../', [('Come lavoro','/it/metodo/'),('Percorsi','/it/percorsi/'),('Breathwork aziendale','/it/breathwork-aziendale/'),('Atleti',None),('Ritiri &amp; Eventi','/it/ritiri-ed-eventi/'),('Chi sono','/it/chi-sono/'),('Contatti','/it/contatti/')], '/it/'),
- 'es': ('breathwork-para-deportistas', '../../', [('Cómo trabajo','/es/metodo/'),('Sesiones','/es/programas/'),('Breathwork para empresas','/es/breathwork-para-empresas/'),('Deportistas',None),('Retiros y eventos','/es/retiros-y-eventos/'),('Sobre mí','/es/sobre-mi/'),('Contacto','/es/contacto/')], '/es/'),
+ 'en': ('breathwork-for-athletes', '../', [('Framework','/framework/'),('Offerings','/breathwork-lisbon/'),('Corporate Breathwork','/corporate-breathwork/'),('Athletes',None),('Retreats &amp; Events','/retreats-events/'),('About Me','/about-me/')], '/'),
+ 'it': ('breathwork-per-atleti', '../../', [('Come lavoro','/it/metodo/'),('Percorsi','/it/percorsi/'),('Breathwork aziendale','/it/breathwork-aziendale/'),('Atleti',None),('Ritiri &amp; Eventi','/it/ritiri-ed-eventi/'),('Chi sono','/it/chi-sono/')], '/it/'),
+ 'es': ('breathwork-para-deportistas', '../../', [('Cómo trabajo','/es/metodo/'),('Sesiones','/es/programas/'),('Breathwork para empresas','/es/breathwork-para-empresas/'),('Deportistas',None),('Retiros y eventos','/es/retiros-y-eventos/'),('Sobre mí','/es/sobre-mi/')], '/es/'),
 }
 URL = {lg: LIVE + ('' if lg == 'en' else '/' + lg) + '/' + p[0] + '/' for lg, p in PAGES.items()}
 
