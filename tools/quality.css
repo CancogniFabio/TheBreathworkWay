@@ -435,3 +435,6 @@ button[type="submit"],
 /* menu con Athletes: piu' stretto tra 1025 e 1279 px, cosi' non va a capo */
 @media (min-width:1025px) and (max-width:1279px){#ast-hf-menu-1 .menu-link{padding-left:6px;padding-right:6px;font-size:15px}}
 @media (min-width:1025px) and (max-width:1149px){#ast-hf-menu-1 .menu-link{padding-left:4px;padding-right:4px;font-size:14px}}
+
+/* Home, card Athletes: stesso colore del 'Learn more' delle altre card */
+.tbw-card-athletes .elementor-button-text{color:#8C5C3E !important}
