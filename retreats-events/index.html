@@ -2323,9 +2323,8 @@ html body #ast-hf-menu-1 > li.tbw-lang { width: auto !important; }
 html body .tbw-ld .tbw-ld-btn > span { display: none !important; }
 html body .tbw-ld .tbw-ld-btn, html body .tbw-ld .tbw-ld-btn:hover, html body .tbw-ld.open .tbw-ld-btn { border: 0 !important; background: transparent !important; padding: 0 4px !important; gap: 5px; }
 
-/* menu con Athletes: piu' stretto tra 1025 e 1279 px, cosi' non va a capo */
-@media (min-width:1025px) and (max-width:1279px){#ast-hf-menu-1 .menu-link{padding-left:6px;padding-right:6px;font-size:15px}}
-@media (min-width:1025px) and (max-width:1149px){#ast-hf-menu-1 .menu-link{padding-left:4px;padding-right:4px;font-size:14px}}
+/* menu: un po' piu' di spazio tra le voci, sempre su una riga (verificato da 1025 px in EN, IT, ES) */
+@media (min-width:1025px){html[lang] body #ast-hf-menu-1.main-header-menu > li > a.menu-link{padding-left:14px !important;padding-right:14px !important}}
 
 /* Retreats & Events, Save a date: piu' aria tra il titolo e la linea dell'elenco */
 #save-a-date .tbw-sad-list{margin-top:40px !important}
