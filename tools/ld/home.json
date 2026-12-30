@@ -50,13 +50,81 @@
    "openingHours": [
     "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday 09:00-17:00"
    ],
-   "description": "Breathwork and nervous system regulation for people who carry a lot and want to slow down. Based in Lisbon, working across Europe. Combining Polyvagal Theory, somatic psychology and conscious connected breathwork.",
+   "description": "Breathwork and somatic work in Lisbon and online with Fabio Cancogni, for people who feel stressed, tense or can't switch off. One-to-one work, retreats and sessions for companies. Good for beginners.",
    "vatID": "Italian P.IVA: 12824440015",
    "location": {
     "@id": "https://www.thebreathworkway.com/#place"
    },
    "image": {
     "@id": "https://www.thebreathworkway.com/#logo"
+   },
+   "sameAs": [
+    "https://www.instagram.com/thebreathworkway/",
+    "https://www.youtube.com/@thebreathworkway",
+    "https://www.linkedin.com/in/cancognifabio/",
+    "https://maps.app.goo.gl/mPKt8BQFFbY2qtbc8"
+   ],
+   "founder": {
+    "@type": "Person",
+    "@id": "https://www.thebreathworkway.com/#fabio",
+    "name": "Fabio Cancogni",
+    "jobTitle": "Breathwork facilitator",
+    "url": "https://www.thebreathworkway.com/about-me/",
+    "knowsLanguage": [
+     "en",
+     "it",
+     "es",
+     "pt"
+    ]
+   },
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Lisbon"
+    },
+    "Online"
+   ],
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Ways to work with me",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "One-to-one breathwork",
+       "url": "https://www.thebreathworkway.com/breathwork-lisbon/",
+       "description": "Private breathwork sessions in Lisbon or online, good for beginners."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Breathwork retreats",
+       "url": "https://www.thebreathworkway.com/retreats-events/",
+       "description": "A few days away with a small group, in a place that helps you slow down."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Corporate breathwork",
+       "url": "https://www.thebreathworkway.com/corporate-breathwork/",
+       "description": "Breathwork for teams at the office or an offsite."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Breathwork for athletes",
+       "url": "https://www.thebreathworkway.com/breathwork-for-athletes/",
+       "description": "Breath and nervous system training for runners, HYROX athletes and teams."
+      }
+     }
+    ]
    }
   },
   {
@@ -88,7 +156,7 @@
    "url": "https://www.thebreathworkway.com/",
    "name": "Breathwork in Lisbon for Stress, Anxiety & Sleep",
    "datePublished": "2026-02-23T13:59:11+00:00",
-   "dateModified": "2026-11-11T17:25:26+00:00",
+   "dateModified": "2026-12-30T12:00:00+00:00",
    "about": {
     "@id": "https://www.thebreathworkway.com/#organization"
    },
