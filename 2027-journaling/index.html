@@ -111,7 +111,13 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 .q textarea{padding:10px 12px;resize:none;overflow:hidden;font-size:16px}
 .q blockquote{margin:0;padding:0;font-size:17px;overflow-wrap:anywhere}
 .mine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-block:18px 40px}.mine p{white-space:pre-wrap;overflow-wrap:anywhere}
+.guide{background:var(--panel);padding:16px 20px}.guide ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}.guide li{color:var(--soft)}.guide b{color:#f3c878;font-weight:500}
+#lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#lead label{display:grid;gap:6px;font-size:16px}#lead .wide{grid-column:1/-1}
+#lead input:not([type=checkbox]){width:100%;min-height:52px;padding:10px 14px;font:18px Archivo,Arial,sans-serif;color:var(--ink);background:#0b1716;border:1px solid var(--green);border-radius:0}
+#lead .ck{grid-template-columns:26px minmax(0,1fr);align-items:start;gap:12px;color:var(--soft);cursor:pointer}.ck input{width:24px;height:24px;margin:0;accent-color:var(--gold)}#lead .hp{position:absolute;left:-9999px;width:1px!important}#lead button{justify-self:start;min-width:130px}
+#leadmsg{color:#f3c878;font-weight:500}#leadmsg:empty{display:none}.end .small a{color:inherit}
 .end{background:var(--panel);padding:clamp(20px,3vw,34px);display:grid;gap:16px}
+@media(max-width:480px){#lead{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.qs,.mine{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="plan"></div>
@@ -119,6 +125,11 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 <script>
 {
 /* ============ CONTENT: edit the words here ============ */
+/* Where the PDF form sends name, surname and email.
+   BREVO: paste here the address of the Brevo form (it starts with https://....sibforms.com/serve/...).
+   While BREVO is empty, the details arrive by email through FORMSPREE. */
+const BREVO='';
+const FORMSPREE='https://formspree.io/f/xkjgawre';
 const CALL='https://calendly.com/hello-thebreathworkway/intro-call';
 const AREAS=[
 {id:'spirit',n:'Spirituality',q:'How connected do you feel to something deeper than your to do list?',
@@ -136,17 +147,35 @@ const AREAS=[
 {id:'work',n:'Career and purpose',q:'How much does your daily work match what you are here to do?',
  go:'The project or client that you would refuse if it arrived today.',first:'Write one sentence that says who you help and what changes for them. Read it to someone.',week:'Two blocks of 90 minutes on your most important work, before anything else.'}];
 const OPEN=[
-{id:'who',t:'Who must I become?',h:'Think of the person who has already reached these goals. How do they live each day? What do they say no to?'},
-{id:'support',t:'What support do I need?',h:'Name real people. A friend, a coach, a partner, a professional. Who will you ask first?'},
-{id:'tired',t:'What am I tired of?',h:'Habits, behaviours, choices. What can you no longer afford to do?'},
-{id:'pro',t:'What does the pro version of me look like?',h:'Think of your best day, when you showed up fully. How did you wake up, speak, work and rest?'},
-{id:'amateur',t:'Where am I being an amateur?',h:'Where do you accept mediocre from yourself? Be specific. Only you read this.'},
-{id:'one',t:'What one thing would make 2027 a success?',h:'If only this happened, you would call the year made. One sentence is enough.'}];
+{id:'who',t:'Who must I become to reach these goals?',h:'Think of the person who has already reached these goals. How do they live each day? What do they say no to?'},
+{id:'support',t:'What support do I need to reach these goals?',h:'Name real people. A friend, a coach, a partner, a professional. Who will you ask first?'},
+{id:'tired',t:'What am I tired of in these areas?',h:'Habits, behaviours, choices. What can you no longer afford to do?'},
+{id:'pro',t:'What does the pro version of me look like in these areas?',h:'Think of your best day, when you showed up fully. How did you wake up, speak, work and rest?'},
+{id:'amateur',t:'Where am I being an amateur in these areas?',h:'Where do you accept mediocre from yourself? Be specific. Only you read this.'},
+{id:'one',t:'What single action would make 2027 a success?',h:'If you did only this, the year would already be worth it. One sentence is enough.'}];
+const START={who:'I need to become someone who…',support:'I need this support…',tired:'I am tired of…',pro:'at my best, I…',amateur:'I settle for less when…'};
 const QTR=['January to March','April to June','July to September','October to December'];
 /* ====================================================== */
 
 /* Translations: English text on the left, Italian and Spanish on the right */
 const TR={it:{
+"Write or speak your answer for each of your 4 areas:":"Rispondi o parla per ognuna delle tue 4 aree:",
+"I need to become someone who…":"devo diventare una persona che…",
+"I need this support…":"ho bisogno di questo sostegno…",
+"I am tired of…":"non ne posso più di…",
+"at my best, I…":"quando do il meglio di me…",
+"I settle for less when…":"mi accontento quando…",
+"Get your full PDF":"Ricevi il PDF completo",
+"Enter your details and press OK. Then you can save your PDF.":"Inserisci i tuoi dati e premi OK. Poi potrai salvare il PDF.",
+"First name":"Nome",
+"Last name":"Cognome",
+"I would also like to receive emails from The Breathwork Way. I can unsubscribe at any time.":"Voglio ricevere anche le email di The Breathwork Way. Posso cancellarmi quando voglio.",
+"Only your name, email and chosen language are sent. Your answers and scores stay with you.":"Vengono inviati solo nome, cognome, email e lingua scelta. Le tue risposte e i tuoi voti restano a te.",
+"Privacy policy":"Informativa sulla privacy",
+"Please fill in first name, last name and a valid email.":"Inserisci nome, cognome e un'email valida.",
+"One moment":"Un momento",
+"Something went wrong. Check your connection and press OK again.":"Qualcosa non ha funzionato. Controlla la connessione e premi di nuovo OK.",
+"Thank you, your PDF is ready to save.":"Grazie, il tuo PDF è pronto da salvare.",
 "Spirituality":"Spiritualità",
 "Relationships":"Relazioni",
 "Health":"Salute",
@@ -182,18 +211,18 @@ const TR={it:{
 "The project or client that you would refuse if it arrived today.":"Il progetto o il cliente che rifiuteresti se arrivasse oggi.",
 "Write one sentence that says who you help and what changes for them. Read it to someone.":"Scrivi una frase che dica chi aiuti e che cosa cambia per loro. Leggila a qualcuno.",
 "Two blocks of 90 minutes on your most important work, before anything else.":"Due blocchi da 90 minuti sul tuo lavoro più importante, prima di tutto il resto.",
-"Who must I become?":"Chi devo diventare?",
+"Who must I become to reach these goals?":"Chi devo diventare per raggiungere questi obiettivi?",
 "Think of the person who has already reached these goals. How do they live each day? What do they say no to?":"Pensa alla persona che ha già raggiunto questi obiettivi. Come vive ogni giorno? A cosa dice di no?",
-"What support do I need?":"Di quale sostegno ho bisogno?",
+"What support do I need to reach these goals?":"Di quale sostegno ho bisogno per raggiungere questi obiettivi?",
 "Name real people. A friend, a coach, a partner, a professional. Who will you ask first?":"Fai nomi reali. Un amico, un coach, il partner, un professionista. A chi chiederai per primo?",
-"What am I tired of?":"Di cosa non ne posso più?",
+"What am I tired of in these areas?":"Di cosa non ne posso più in queste aree?",
 "Habits, behaviours, choices. What can you no longer afford to do?":"Abitudini, comportamenti, scelte. Che cosa non puoi più permetterti di fare?",
-"What does the pro version of me look like?":"Com'è la versione migliore di me?",
+"What does the pro version of me look like in these areas?":"Com'è la versione migliore di me in queste aree?",
 "Think of your best day, when you showed up fully. How did you wake up, speak, work and rest?":"Pensa al tuo giorno migliore, quando hai dato tutto. Come ti sei svegliato o svegliata? Come hai parlato, lavorato, riposato?",
-"Where am I being an amateur?":"Dove mi comporto da dilettante?",
+"Where am I being an amateur in these areas?":"Dove mi comporto da dilettante in queste aree?",
 "Where do you accept mediocre from yourself? Be specific. Only you read this.":"Dove accetti di dare meno di quello che puoi? Entra nei dettagli. Lo leggi solo tu.",
-"What one thing would make 2027 a success?":"Quale singola cosa renderebbe il 2027 un successo?",
-"If only this happened, you would call the year made. One sentence is enough.":"Se succedesse solo questa, l'anno sarebbe già riuscito. Basta una frase.",
+"What single action would make 2027 a success?":"Quale singola azione renderebbe il 2027 un successo?",
+"If you did only this, the year would already be worth it. One sentence is enough.":"Se facessi solo questa, l'anno sarebbe già riuscito. Basta una frase.",
 "January to March":"Da gennaio a marzo",
 "April to June":"Da aprile a giugno",
 "July to September":"Da luglio a settembre",
@@ -212,7 +241,7 @@ const TR={it:{
 "1 means very unhappy. 10 means it could not be better.":"1 vuol dire molto male. 10 vuol dire che non potrebbe andare meglio.",
 "{0} of 7 areas rated. Tap an area to rate it or change it.":"{0} aree su 7 completate. Tocca un'area per dare o cambiare il voto.",
 "to do":"da fare",
-"Private: your answers stay in this browser. The Breathwork Way cannot read them.":"Privato: le tue risposte restano in questo browser. The Breathwork Way non può leggerle.",
+"Private: your answers stay in this browser and The Breathwork Way cannot read them. If you use the microphone, your browser may use its own online service to turn speech into text.":"Privato: le tue risposte restano in questo browser e The Breathwork Way non può leggerle. Se usi il microfono, il browser può usare un proprio servizio online per trasformare la voce in testo.",
 "Private: saved to your own account. Other people who open this page cannot see it.":"Privato: salvato nel tuo account. Chi altro apre questa pagina non può vederlo.",
 "Your answers are saved in this browser.":"Le tue risposte sono salvate in questo browser.",
 "All seven areas are rated. Now press Next at the bottom.":"Hai completato tutte e sette le aree. Ora premi Avanti in fondo alla pagina.",
@@ -228,8 +257,6 @@ const TR={it:{
 "Speak my answer":"Rispondi a voce",
 "Stop":"Ferma",
 "Go deeper with Claude":"Vai più a fondo con Claude",
-"The microphone listens in English. Your browser may use its own online service to turn speech into text.":"Il microfono ascolta in italiano. Il browser può usare un proprio servizio online per trasformare la voce in testo.",
-"There are no wrong answers. If nothing comes, press Next and return later.":"Non ci sono risposte sbagliate. Se non ti viene niente, premi Avanti e torna più tardi.",
 "Listening. Tap again to stop.":"Ti ascolto. Tocca di nuovo per fermare.",
 "Tap again when you want to speak.":"Tocca di nuovo quando vuoi parlare.",
 "Voice is not available here. You can type instead.":"La voce non è disponibile qui. Puoi scrivere.",
@@ -312,6 +339,23 @@ const TR={it:{
 "Four steps to your year":"Quattro passi per il tuo anno",
 "Language":"Lingua"},
 es:{
+"Write or speak your answer for each of your 4 areas:":"Responde o habla para cada una de tus 4 áreas:",
+"I need to become someone who…":"tengo que convertirme en alguien que…",
+"I need this support…":"necesito este apoyo…",
+"I am tired of…":"ya no aguanto más…",
+"at my best, I…":"cuando doy lo mejor de mí…",
+"I settle for less when…":"me conformo cuando…",
+"Get your full PDF":"Recibe el PDF completo",
+"Enter your details and press OK. Then you can save your PDF.":"Escribe tus datos y pulsa OK. Después podrás guardar el PDF.",
+"First name":"Nombre",
+"Last name":"Apellidos",
+"I would also like to receive emails from The Breathwork Way. I can unsubscribe at any time.":"También quiero recibir los correos de The Breathwork Way. Puedo darme de baja cuando quiera.",
+"Only your name, email and chosen language are sent. Your answers and scores stay with you.":"Solo se envían tu nombre, tus apellidos, tu correo y el idioma elegido. Tus respuestas y tus notas se quedan contigo.",
+"Privacy policy":"Política de privacidad",
+"Please fill in first name, last name and a valid email.":"Escribe tu nombre, tus apellidos y un correo válido.",
+"One moment":"Un momento",
+"Something went wrong. Check your connection and press OK again.":"Algo ha fallado. Revisa la conexión y pulsa OK otra vez.",
+"Thank you, your PDF is ready to save.":"Gracias, tu PDF está listo para guardar.",
 "Spirituality":"Espiritualidad",
 "Relationships":"Relaciones",
 "Health":"Salud",
@@ -347,18 +391,18 @@ es:{
 "The project or client that you would refuse if it arrived today.":"El proyecto o el cliente que rechazarías si llegara hoy.",
 "Write one sentence that says who you help and what changes for them. Read it to someone.":"Escribe una frase que diga a quién ayudas y qué cambia para esas personas. Léesela a alguien.",
 "Two blocks of 90 minutes on your most important work, before anything else.":"Dos bloques de 90 minutos en tu trabajo más importante, antes que nada.",
-"Who must I become?":"¿En quién me tengo que convertir?",
+"Who must I become to reach these goals?":"¿En quién me tengo que convertir para alcanzar estos objetivos?",
 "Think of the person who has already reached these goals. How do they live each day? What do they say no to?":"Piensa en la persona que ya ha alcanzado estos objetivos. ¿Cómo vive cada día? ¿A qué le dice que no?",
-"What support do I need?":"¿Qué apoyo necesito?",
+"What support do I need to reach these goals?":"¿Qué apoyo necesito para alcanzar estos objetivos?",
 "Name real people. A friend, a coach, a partner, a professional. Who will you ask first?":"Pon nombres reales. Una amistad, un coach, tu pareja, un profesional. ¿A quién se lo pedirás primero?",
-"What am I tired of?":"¿Qué es lo que ya no aguanto más?",
+"What am I tired of in these areas?":"¿Qué es lo que ya no aguanto más en estas áreas?",
 "Habits, behaviours, choices. What can you no longer afford to do?":"Hábitos, comportamientos, decisiones. ¿Qué ya no te puedes permitir?",
-"What does the pro version of me look like?":"¿Cómo es la mejor versión de mí?",
+"What does the pro version of me look like in these areas?":"¿Cómo es la mejor versión de mí en estas áreas?",
 "Think of your best day, when you showed up fully. How did you wake up, speak, work and rest?":"Piensa en tu mejor día, cuando lo diste todo. ¿Cómo te despertaste, hablaste, trabajaste y descansaste?",
-"Where am I being an amateur?":"¿Dónde me comporto como principiante?",
+"Where am I being an amateur in these areas?":"¿Dónde me comporto como principiante en estas áreas?",
 "Where do you accept mediocre from yourself? Be specific. Only you read this.":"¿Dónde aceptas dar menos de lo que puedes? Entra en detalles. Esto solo lo lees tú.",
-"What one thing would make 2027 a success?":"¿Qué única cosa haría de 2027 un éxito?",
-"If only this happened, you would call the year made. One sentence is enough.":"Si solo pasara esto, el año ya habría valido la pena. Basta una frase.",
+"What single action would make 2027 a success?":"¿Qué única acción haría de 2027 un éxito?",
+"If you did only this, the year would already be worth it. One sentence is enough.":"Si solo hicieras esto, el año ya habría valido la pena. Basta una frase.",
 "January to March":"De enero a marzo",
 "April to June":"De abril a junio",
 "July to September":"De julio a septiembre",
@@ -377,7 +421,7 @@ es:{
 "1 means very unhappy. 10 means it could not be better.":"1 significa muy mal. 10 significa que no podría ir mejor.",
 "{0} of 7 areas rated. Tap an area to rate it or change it.":"{0} de 7 áreas completadas. Toca un área para poner o cambiar la nota.",
 "to do":"pendiente",
-"Private: your answers stay in this browser. The Breathwork Way cannot read them.":"Privado: tus respuestas se quedan en este navegador. The Breathwork Way no puede leerlas.",
+"Private: your answers stay in this browser and The Breathwork Way cannot read them. If you use the microphone, your browser may use its own online service to turn speech into text.":"Privado: tus respuestas se quedan en este navegador y The Breathwork Way no puede leerlas. Si usas el micrófono, el navegador puede usar su propio servicio en línea para convertir la voz en texto.",
 "Private: saved to your own account. Other people who open this page cannot see it.":"Privado: guardado en tu cuenta. Las demás personas que abran esta página no pueden verlo.",
 "Your answers are saved in this browser.":"Tus respuestas se guardan en este navegador.",
 "All seven areas are rated. Now press Next at the bottom.":"Has completado las siete áreas. Ahora pulsa Siguiente al final de la página.",
@@ -393,8 +437,6 @@ es:{
 "Speak my answer":"Responder con la voz",
 "Stop":"Parar",
 "Go deeper with Claude":"Profundiza con Claude",
-"The microphone listens in English. Your browser may use its own online service to turn speech into text.":"El micrófono escucha en español. El navegador puede usar su propio servicio en línea para convertir la voz en texto.",
-"There are no wrong answers. If nothing comes, press Next and return later.":"No hay respuestas equivocadas. Si no te sale nada, pulsa Siguiente y vuelve más tarde.",
 "Listening. Tap again to stop.":"Te escucho. Toca otra vez para parar.",
 "Tap again when you want to speak.":"Toca otra vez cuando quieras hablar.",
 "Voice is not available here. You can type instead.":"La voz no está disponible aquí. Puedes escribir.",
@@ -486,11 +528,11 @@ const SRC=[AREAS,OPEN].map(l=>l.map(o=>({...o})));
 function setLang(l){LG=l;document.documentElement.lang=l;[AREAS,OPEN].forEach((x,k)=>x.forEach((o,i)=>{for(const f in o)if(f!=='id')o[f]=_(SRC[k][i][f])}))}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KEY='core4-2027',site=!window.claude;
-const blank=()=>({v:1,lang:guess(),pg:0,t:0,step:0,cur:'spirit',qi:0,scores:{},core:[],target:{},ans:{},coach:{},plan:{},read:''});
+const blank=()=>({v:1,lang:guess(),pg:0,lead:false,t:0,step:0,cur:'spirit',qi:0,scores:{},core:[],target:{},ans:{},coach:{},plan:{},read:''});
 let S=blank(),touched=false,sample=null,dict=null,down=null,docRef=null,remoteOK=false,saveT,stopMic=null,wiped=false;
 const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 function clean(o){o=obj(o);const r=blank(),num=x=>{x=Math.round(+x);return x>=1&&x<=10?x:0};
- r.t=+o.t||0;if(LANGS[o.lang])r.lang=o.lang;r.pg=[0,1,2].includes(o.pg)?o.pg:(o.seen??Object.keys(obj(o.scores)).length>0)?2:0;r.step=Math.min(3,Math.max(0,o.step|0));r.qi=Math.min(5,Math.max(0,o.qi|0));if(A[o.cur])r.cur=o.cur;
+ r.t=+o.t||0;if(LANGS[o.lang])r.lang=o.lang;r.lead=o.lead===true;r.pg=[0,1,2].includes(o.pg)?o.pg:(o.seen??Object.keys(obj(o.scores)).length>0)?2:0;r.step=Math.min(3,Math.max(0,o.step|0));r.qi=Math.min(5,Math.max(0,o.qi|0));if(A[o.cur])r.cur=o.cur;
  for(const a of AREAS){const s=num(obj(o.scores)[a.id]),t=num(obj(o.target)[a.id]);if(s)r.scores[a.id]=s;if(t)r.target[a.id]=t;const p=obj(obj(o.plan)[a.id]);if(p.go!=null)r.plan[a.id]={go:String(p.go),first:String(p.first??''),week:String(p.week??'')}}
  r.core=[...new Set(Array.isArray(o.core)?o.core:[])].filter(i=>A[i]&&r.scores[i]).slice(0,4);
  for(const k of['ans','coach'])for(const[i,v]of Object.entries(obj(o[k])))if(typeof v==='string')r[k][i]=v;
@@ -535,7 +577,7 @@ function fixCore(){S.core.forEach(i=>{if(S.target[i]<S.scores[i])S.target[i]=S.s
 function rate(){const a=A[S.cur],s=S.scores[a.id],n=Object.keys(S.scores).length;
  $('panel').innerHTML=`<div class="now"><h2>${a.n}</h2><p>${a.q}</p><p class="small">${_("1 means very unhappy. 10 means it could not be better.")}</p><div class="nums" role="group" aria-label="${a.n}">${[...Array(10)].map((_,k)=>`<button data-n="${k+1}" id="n${k+1}" aria-pressed="${s===k+1}">${k+1}</button>`).join('')}</div><p id="barmsg" role="status">${esc(MSG)}</p></div>
  <div><p class="small">${_('{0} of 7 areas rated. Tap an area to rate it or change it.',n)}</p><div class="done">${AREAS.map(x=>`<button data-area="${x.id}" ${x.id===a.id?'aria-current="true"':''}>${x.n}${S.scores[x.id]?`<span class="y">${S.scores[x.id]}</span>`:`<span>${_('to do')}</span>`}</button>`).join('')}</div></div><p class="small">${priv()}</p>${steps(1)}`;ready()}
-const priv=()=>site?_("Private: your answers stay in this browser. The Breathwork Way cannot read them."):docRef?_("Private: saved to your own account. Other people who open this page cannot see it."):_("Your answers are saved in this browser.");
+const priv=()=>site?_("Private: your answers stay in this browser and The Breathwork Way cannot read them. If you use the microphone, your browser may use its own online service to turn speech into text."):docRef?_("Private: saved to your own account. Other people who open this page cannot see it."):_("Your answers are saved in this browser.");
 let adv;
 function setNum(n){tell('');S.scores[S.cur]=n;fixCore();save();wheel();rate();$('n'+n)?.focus({preventScroll:true});clearTimeout(adv);const was=S.cur;
  adv=setTimeout(()=>{const k=AREAS.findIndex(a=>a.id===was),nx=[...AREAS.slice(k+1),...AREAS.slice(0,k)].find(a=>!S.scores[a.id]);if(nx&&S.step===0&&S.cur===was){S.cur=nx.id;wheel();rate()}else if(!nx&&S.step===0)tell(_("All seven areas are rated. Now press Next at the bottom."))},900)}
@@ -558,9 +600,9 @@ function ask(){const q=curQ();
  <h1 class="question" id="title" tabindex="-1">${q.t}</h1>
  <div class="box"><textarea id="ans" data-ans="${q.id}" aria-labelledby="title" placeholder="${dict||Rec?_('Write here, or tap the microphone and speak.'):_('Type here, or use the microphone on your keyboard.')}">${esc(S.ans[q.id])}</textarea>${dict||Rec?`<button id="mic" data-mic aria-label="${_('Speak my answer')}" title="${_('Speak my answer')}">${MIC}</button>`:''}</div>
  <p class="small" id="msg" role="status"></p>
- <p class="soft">${q.h}</p>
+ ${START[q.id]?`<div class="guide"><p>${_('Write or speak your answer for each of your 4 areas:')}</p><ul>${S.core.map(i=>`<li><b>${A[i].n}:</b> ${_(START[q.id])}</li>`).join('')}</ul></div>`:''}<p class="soft">${q.h}</p>
  ${sample?`<div class="row"><button id="deep" data-coach>${_('Go deeper with Claude')}</button></div>`:''}<div class="coach" id="coach" ${S.coach[q.id]?'':'hidden'}>${esc(S.coach[q.id])}</div>
- <p class="small">${_('There are no wrong answers. If nothing comes, press Next and return later.')}${Rec?' '+_('The microphone listens in English. Your browser may use its own online service to turn speech into text.'):''}</p>${steps()}`;ready()}
+ ${steps()}`;ready()}
 const MIC='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>',STOP='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.500"/></svg>';
 const say=t=>{if($('msg'))$('msg').textContent=t};
 function addText(id,t){t=t.trim();if(!t)return;const o=(S.ans[id]||'').trimEnd();S.ans[id]=o?o+' '+t:t;save();const e=$('ans');if(e?.dataset.ans===id)e.value=S.ans[id]}
@@ -596,17 +638,34 @@ function analysis(){const v=AREAS.map(a=>S.scores[a.id]),hi=Math.max(...v),lo=Ma
  if(lo<=2)o.push(_("A {0} deserves real care. If this area has been heavy for a while, speak to someone you trust or a qualified professional alongside this plan.",lo));
  return o.join('\n\n')}
 const getPlan=i=>S.plan[i]||{go:A[i].go,first:A[i].first,week:A[i].week};
+const gated=()=>site&&!S.lead;
+const PRIV={en:'../privacy-policy/',it:'../it/informativa-privacy/',es:'../es/politica-de-privacidad/'};
+const gate=()=>`<section class="end" id="gate"><h2>${_('Get your full PDF')}</h2><p class="soft">${_('Enter your details and press OK. Then you can save your PDF.')}</p>
+ <form id="lead" novalidate><label>${_('First name')}<input id="l_fn" name="FIRSTNAME" autocomplete="given-name" required maxlength="100"></label><label>${_('Last name')}<input id="l_ln" name="LASTNAME" autocomplete="family-name" required maxlength="100"></label><label class="wide">Email<input id="l_em" name="EMAIL" type="email" inputmode="email" autocomplete="email" required maxlength="200"></label>
+ <label class="wide ck"><input type="checkbox" id="l_ok" name="OPT_IN" value="1"><span>${_('I would also like to receive emails from The Breathwork Way. I can unsubscribe at any time.')}</span></label>
+ <input name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><button class="main" id="l_go">OK</button></form><p id="leadmsg" role="status"></p>
+ <p class="small">${_('Only your name, email and chosen language are sent. Your answers and scores stay with you.')} <a href="${PRIV[LG]}" target="_blank" rel="noopener">${_('Privacy policy')}</a></p></section>`;
+let tries=0;
+async function sendLead(f){const m=$('leadmsg'),v=n=>f.elements[n].value.trim();if(v('_gotcha'))return;
+ if(!v('FIRSTNAME')||!v('LASTNAME')||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('EMAIL'))){m.textContent=_('Please fill in first name, last name and a valid email.');[...f.elements].find(e=>e.required&&!e.checkValidity()||e.required&&!e.value.trim())?.focus();return}
+ $('l_go').disabled=true;m.textContent=_('One moment');const d=new FormData(),ok=f.elements.OPT_IN.checked;
+ for(const n of['FIRSTNAME','LASTNAME','EMAIL'])d.append(n,v(n));
+ try{if(BREVO){if(ok)d.append('OPT_IN','1');d.append('email_address_check','');d.append('locale',LG);await fetch(BREVO,{method:'POST',body:d,mode:'no-cors'})}
+  else{d.append('email',v('EMAIL'));d.append('newsletter',ok?'yes':'no');d.append('language',LANGS[LG][0]);d.append('_subject','Journaling 2027: new PDF request');const x=await fetch(FORMSPREE,{method:'POST',body:d,headers:{Accept:'application/json'}});if(!x.ok)throw 0}}
+ catch{if(++tries<2){$('l_go').disabled=false;m.textContent=_('Something went wrong. Check your connection and press OK again.');return}}
+ S.lead=true;save();plan();note(_('Thank you, your PDF is ready to save.'));$('end').scrollIntoView({block:'center'});$('end').querySelector('[data-pdf]').focus({preventScroll:true})}
+document.addEventListener('submit',e=>{if(e.target.id==='lead'){e.preventDefault();sendLead(e.target)}});
 function plan(){const one=(S.ans.one||'').trim(),mine=OPEN.filter(q=>q.id!=='one'&&(S.ans[q.id]||'').trim());
- $('panel').innerHTML=`<div class="row"><button data-back>${_('Back')}</button>${sample?`<button class="main" id="aib" data-ai>${S.read?_("Write it again with Claude"):_('Get Claude’s analysis')}</button>`:''}<button data-pdf class="${sample?'':'main'}">${_('Save as PDF')}</button></div><p class="small" id="msg" role="status">${sample&&!S.read?_("The reading below comes from your scores. Claude can write a deeper one from your answers."):''}</p>`;
+ $('panel').innerHTML=`<div class="row"><button data-back>${_('Back')}</button>${sample?`<button class="main" id="aib" data-ai>${S.read?_("Write it again with Claude"):_('Get Claude’s analysis')}</button>`:''}${gated()?`<button class="main" data-gate>${_('Get your full PDF')}</button>`:`<button data-pdf class="${sample?'':'main'}">${_('Save as PDF')}</button>`}</div><p class="small" id="msg" role="status">${sample&&!S.read?_("The reading below comes from your scores. Claude can write a deeper one from your answers."):''}</p>`;
  $('plan').innerHTML=`<section class="one"><h2>${_('The one thing')}</h2><p>${one?esc(one):_("Still open. Decide it before January.")}</p></section>
  <section class="read"><h2>${_('What your wheel says')}</h2>${(S.read||analysis()).split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</section>
  <section style="margin-top:48px"><h2>${_("One area leads each quarter")}</h2><p class="soft" style="margin-top:8px">${_("Let go first, then add. Every line is yours to edit.")}</p>
  <div class="qs">${S.core.map((i,k)=>{const p=getPlan(i);return`<article class="q"><header><div><p class="small">${_(QTR[k])}</p><h3>${A[i].n}</h3></div><strong>${S.scores[i]} → ${S.target[i]}</strong></header>
  ${[['go',_('Let go of')],['first',_('First step')],['week',_('Every week')]].map(([f,l])=>`<label>${l}<textarea rows="1" id="p_${i}_${f}" data-plan="${i}" data-f="${f}">${esc(p[f])}</textarea></label>`).join('')}${k?`<div><button data-up="${k}">${_("Move earlier")}</button></div>`:''}</article>`}).join('')}</div></section>
  ${mine.length?`<section><h2>${_("In your own words")}</h2><div class="mine">${mine.map(q=>`<div><h3>${q.t}</h3><p class="soft" style="margin-top:8px">${esc(S.ans[q.id])}</p></div>`).join('')}</div></section>`:''}
- <section class="end"><h2>${_("Keep it where you will see it")}</h2><p class="soft">${_("Come back on the first day of each quarter, rate your wheel again and see what moved.")}</p>
+ ${gated()?gate():`<section class="end" id="end"><h2>${_('Keep it where you will see it')}</h2><p class="soft">${_('Come back on the first day of each quarter, rate your wheel again and see what moved.')}</p>
  <div class="row"><button class="main" data-pdf>${_('Save as PDF')}</button><button data-copy>${_('Copy as text')}</button><button data-reset>${_('Start again')}</button></div><p class="small" id="msg2" role="status"></p>
- ${site?`<p>${_("Want help with the first quarter?")} <a href="${CALL}" target="_blank" rel="noopener" style="color:var(--gold)">${_('Book a free 20 minute call')}</a>. ${_('Bring your PDF with you.')}</p>`:''}</section>`;
+ ${site?`<p>${_('Want help with the first quarter?')} <a href="${CALL}" target="_blank" rel="noopener" style="color:var(--gold)">${_('Book a free 20 minute call')}</a>. ${_('Bring your PDF with you.')}</p>`:''}</section>`}`;
  document.querySelectorAll('[data-plan]').forEach(fit);ready()}
 const fit=e=>{e.style.height='auto';e.style.height=e.scrollHeight+2+'px'};
 const answers=()=>QS().map(q=>`${q.t}\n${(S.ans[q.id]||'').trim()||_("(left empty)")}`).join('\n\n');
@@ -655,7 +714,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(d.n)setNum(+d.n);else if(d.go)go(+d.go);
  else if(d.tog){const k=S.core.indexOf(d.tog);if(k>=0)S.core.splice(k,1);else if(S.core.length<4){S.core.push(d.tog);S.target[d.tog]??=goalFor(d.tog);S.target[d.tog]=Math.max(S.target[d.tog],S.scores[d.tog])}else{tell(_("You already have four. Tap a gold one to remove it first."));return}
   S.read='';tell('');swap=true;save();draw();document.querySelector(`[data-tog=${d.tog}]`)?.focus({preventScroll:true})}
- else if('mic'in d)mic();else if('coach'in d)coach(b);else if('ai'in d)ai(b);else if('pdf'in d)pdf();
+ else if('mic'in d)mic();else if('coach'in d)coach(b);else if('ai'in d)ai(b);else if('pdf'in d)pdf();else if('gate'in d){$('gate').scrollIntoView({block:'start'});$('l_fn').focus({preventScroll:true})}
  else if(d.up){const k=+d.up;[S.core[k-1],S.core[k]]=[S.core[k],S.core[k-1]];const y=scrollY;save();draw();scrollTo(0,y)}
  else if('copy'in d)navigator.clipboard.writeText(asText()).then(()=>note(_("Copied.")),()=>note(_("Copying was blocked by your browser.")));
  else if('reset'in d){if(!d.sure){d.sure=1;b.textContent=_("Tap again to erase everything");setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent=_("Start again")}},4000)}else{{const l=S.lang;S=blank();S.lang=l;S.pg=1}save();draw();scrollTo(0,0)}}});
