@@ -4,7 +4,7 @@ import asyncio, json, glob, os, sys
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-SKIP = ('dist', 'golive', 'tools', 'assets', 'sandys-retreat', 'coherent-breathing', 'box-breathing', 'centering-process')
+SKIP = ('dist', 'golive', 'tools', 'assets', 'sandys-retreat', '2027-journaling', 'coherent-breathing', 'box-breathing', 'centering-process')
 pages = [''] + sorted(set(os.path.dirname(f) for f in glob.glob('*/index.html') if not f.startswith(SKIP)))
 JS = open(os.path.join(ROOT, 'tools', 'spacemeasure.js')).read()
 WIDTHS = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else '390,820,1440').split(',')]

@@ -57,7 +57,7 @@ def it_path(slug):
 def page_files():
     out = [('home', 'index.html')]
     for d in sorted(os.listdir(ROOT)):
-        if d in ('it', 'es', 'dist', 'assets', 'tools', 'golive', 'standalone', 'breathwork-for-athletes'):
+        if d in ('it', 'es', 'dist', 'assets', 'tools', 'golive', 'standalone', 'breathwork-for-athletes', '2027-journaling'):
             continue
         if os.path.isfile(os.path.join(ROOT, d, 'index.html')):
             out.append((d, d + '/index.html'))

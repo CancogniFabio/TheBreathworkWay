@@ -12,7 +12,7 @@ import asyncio, glob, json, os, re
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-SKIP = ('dist', 'golive', 'tools', 'assets', 'sandys-retreat', 'coherent-breathing', 'box-breathing', 'centering-process', 'it')
+SKIP = ('dist', 'golive', 'tools', 'assets', 'sandys-retreat', '2027-journaling', 'coherent-breathing', 'box-breathing', 'centering-process', 'it')
 pages = [''] + sorted(set(os.path.dirname(f) for f in glob.glob('*/index.html') if not f.startswith(SKIP)))
 JS = open(os.path.join(ROOT, 'tools', 'spacefix.js')).read()
 SKIP_BP = {('contact', 390)}  # a mano: qui le regole stringevano troppo il blocco contatti
