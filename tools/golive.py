@@ -27,6 +27,10 @@ for f in ['index.html', '404.html'] + [s + '/index.html' for s in slugs] + [lg +
         t = re.sub(r'<meta[^>]*name="robots"[^>]*content="noindex, nofollow"[^>]*/?>|<meta[^>]*content="noindex, nofollow"[^>]*name="robots"[^>]*/?>', '', t, count=1)
     os.makedirs(os.path.dirname(os.path.join(DIST, f)) or DIST, exist_ok=True)
     open(os.path.join(DIST, f), 'w', encoding='utf-8').write(t)
+for s in slugs:  # regole del server valide solo per una pagina (es. microfono in 2027-journaling)
+    h = os.path.join(ROOT, s, '.htaccess')
+    if os.path.isfile(h):
+        shutil.copy(h, os.path.join(DIST, s, '.htaccess'))
 if os.path.isdir(os.path.join(ROOT, 'assets')):
     shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(DIST, 'assets'))
 for f in ('robots.txt', '.htaccess'):

@@ -1,0 +1,4 @@
+# solo questa pagina puo chiedere il microfono (bottone "Speak my answer"); il resto del sito resta bloccato
+<IfModule mod_headers.c>
+Header always set Permissions-Policy "camera=(), microphone=(self), geolocation=(), payment=()"
+</IfModule>
