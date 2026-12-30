@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>2027 Journaling | The Breathwork Way</title>
+<title>Journaling 2027 | The Breathwork Way</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Rate seven areas of your life, choose your core 4, and leave with a clear plan for 2027.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,7 +10,6 @@
 <style>
 @font-face{font-family:Antonio;font-weight:100 700;font-display:swap;src:url(../assets/fonts/antonio-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:Archivo;font-weight:100 900;font-display:swap;src:url(../assets/fonts/archivo-latin-wght-normal.woff2) format("woff2")}
-@font-face{font-family:Caveat;font-weight:500;font-display:swap;src:url(../assets/journaling/caveat-latin-500.woff2) format("woff2")}
 </style>
 <style>
 :root{--bg:#0b1716;--panel:#122422;--line:#2f4a46;--ink:#f8f7f5;--soft:#b9cbc7;--green:#729a94;--gold:#dca54c;--p:0}
@@ -34,57 +33,39 @@ textarea::placeholder{color:#8fa8a3}
 </head>
 <body>
 <style>
-.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#081211,#102523 65%,#1b3a36)}
-.dawn{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 100%,#dca54c,#8a6a3a 35%,transparent 75%);opacity:calc(.12 + var(--p)*.5);transition:opacity 1.4s}
-.sky svg{position:absolute;left:0;width:100%}.stars{top:0;height:60%;opacity:calc(.9 - var(--p)*.6);transition:opacity 1.4s}.hills{bottom:0;height:20vh}
-header.wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:16px}
-header.wrap b{font:300 21px Antonio,sans-serif}
-nav{display:flex;gap:2px}
-nav button{border:0;border-bottom:2px solid transparent;padding:8px 10px;min-height:44px;font-size:15px;letter-spacing:0;color:var(--soft)}
-nav button[aria-current]{border-color:var(--gold);color:var(--ink)}nav button:disabled{border-color:transparent}
+.sky{position:fixed;inset:0;z-index:-1;background:#0b1716 url(../assets/journaling/milky-way.webp) 46% 60%/cover}
+.sky::after{content:"";position:absolute;inset:0;background:#0b1716;opacity:.87;transition:opacity .8s}.cover .sky::after{opacity:.22}
+.prog{display:flex;align-items:center;gap:8px;padding-block:20px 10px}.prog b{font:300 19px Antonio,sans-serif;margin-right:auto;white-space:nowrap}
+.prog i{height:5px;width:min(74px,9vw);background:#2b403d}
 main{padding-block:14px 24vh}
 .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
 #wheel{display:block;width:100%;max-width:560px;margin:auto;user-select:none;-webkit-user-select:none}
 #wheel .hit{cursor:pointer}#wheel .f{transition:opacity .3s}
-#panel{display:grid;gap:18px}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:10px}.ask #left{display:none}header.wrap{display:none}main{padding-top:18px}#wheel{max-width:300px}}
+#panel{display:grid;gap:18px}.solo{display:block;max-width:720px;margin:auto}.solo #left{display:none}#head.mid{max-width:720px;margin-inline:auto}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:10px}main{padding-top:18px}#wheel{max-width:300px}}
 </style>
-<div class="sky" aria-hidden="true"><div class="dawn"></div>
-<svg class="stars" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMin slice" id="stars" fill="#f8f7f5"></svg>
-<svg class="hills" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 110C120 60 210 70 320 105S520 40 640 62 850 130 1000 70V200H0Z" fill="#14302c"/><path d="M0 160C160 105 300 150 430 142S700 95 820 126 950 150 1000 138V200H0Z" fill="#091413"/></svg></div>
-
-<header class="wrap"><b id="brand">The Breathwork Way</b><nav id="nav" aria-label="Steps"></nav></header>
+<div class="sky" aria-hidden="true"></div>
+<header class="wrap prog" id="nav" hidden></header>
 <main class="wrap">
 <style>
-#intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(24px,5vw,72px);align-items:center;padding-top:2vh}
-#intro .txt{display:grid;gap:20px;justify-items:start}#intro h1{font-size:clamp(44px,7vw,76px)}
-#intro .main{font-size:21px;min-height:62px;padding-inline:42px}
-#intro>svg{width:100%;display:block}
-.how{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:12px 0 0;padding:0;list-style:none}
-.how li{background:var(--panel);padding:22px;display:grid;gap:8px;align-content:start}
-.how b{font:300 26px/1.15 Antonio,sans-serif}
-#head{display:grid;gap:8px;margin-bottom:18px}#head h1{outline:0}#head .st{color:var(--gold);font-weight:500}
+#intro{min-height:calc(100vh - 60px);min-height:calc(100svh - 60px);display:grid;place-content:center;justify-items:center;gap:34px;text-align:center}
+#intro h1{font-size:clamp(54px,11vw,112px);text-shadow:0 2px 30px #06100f}
+#intro .main{font-size:20px;min-height:58px;padding-inline:44px}
+.cover main{padding-block:0}
+#steps{max-width:720px;margin:auto;padding-top:3vh;display:grid;gap:26px}
+#steps ol{list-style:none;margin:0;padding:0;display:grid}
+#steps li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:20px;padding-bottom:30px}
+#steps li:not(:last-child)::before{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:linear-gradient(var(--c),var(--d))}
+#steps i{font:300 27px/54px Antonio,sans-serif;width:56px;height:56px;border:1px solid var(--c);border-radius:50%;text-align:center;color:var(--c)}
+#steps h2{font-size:28px;color:var(--c);margin-bottom:4px}
+#head{display:grid;gap:8px;margin-bottom:18px}#head h1{outline:0}h1:focus{outline:0}#head .st{color:var(--c);font-weight:500}
 .step{display:flex;gap:8px}.step button{min-height:44px;padding:8px 20px;font-size:16px}
 .step .wait{color:var(--soft);border-color:var(--line)}
 #barmsg{color:#f3c878;font-size:17px;font-weight:500}#barmsg:empty,#msg:empty,#msg2:empty{display:none}
-@media(max-width:820px){#intro{grid-template-columns:minmax(0,1fr);padding-top:0;gap:18px}#intro>svg{max-width:460px;margin:auto;order:-1}#intro .txt{gap:14px}.how{grid-template-columns:minmax(0,1fr)}#head{margin-bottom:8px}#head h1{font-size:31px}}
+@media(max-width:820px){#head{margin-bottom:8px}#head h1{font-size:32px}}
 </style>
-<section id="intro" hidden>
-<div class="txt"><h1>New Year 2027</h1><p style="font-size:21px">Before the year begins, sit down with yourself. This is a guided journal that helps you see where your life is today and decide what matters most in 2027.</p>
-<button class="main" id="start" data-start>Start now</button>
-<p class="small">Find a quiet place and give yourself about half an hour. You can stop at any time, because your answers are saved as you go.</p></div>
-<svg viewBox="0 0 600 430" role="img" aria-label="An open journal with a rising sun drawn on one page and the words Dear 2027 on the other">
-<defs><linearGradient id="pl" x1="0" x2="1"><stop offset=".6" stop-color="#f8f7f5"/><stop offset="1" stop-color="#cfd3cb"/></linearGradient><linearGradient id="pr" x1="0" x2="1"><stop stop-color="#cfd3cb"/><stop offset=".3" stop-color="#f8f7f5"/></linearGradient><clipPath id="cp"><path d="M50 70H278V268H50Z"/></clipPath></defs>
-<path d="M20 60C110 30 220 32 300 66 380 32 490 30 580 60V392C490 366 380 368 300 402 220 368 110 366 20 392Z" fill="#050c0b" opacity=".55" transform="translate(8 16)"/>
-<path d="M18 54C110 26 220 28 300 62 380 28 490 26 582 54V390C490 362 380 364 300 398 220 364 110 362 18 390Z" fill="#729a94"/>
-<path d="M30 46C120 20 225 24 300 58V386C225 352 120 350 30 374Z" fill="url(#pl)"/><path d="M570 46C480 20 375 24 300 58V386C375 352 480 350 570 374Z" fill="url(#pr)"/>
-<g clip-path="url(#cp)" id="sun"></g>
-<path d="M50 268C95 240 135 246 175 262S245 250 278 262V292H50Z" fill="#729a94"/><path d="M50 284C110 262 170 282 278 276V306C200 300 120 300 50 312Z" fill="#23433e"/>
-<g fill="none" stroke="#b9cbc7" stroke-width="1.5"><path d="M328 128Q440 100 548 112M328 170Q440 142 548 154M328 212Q440 184 548 196M328 254Q440 226 548 238M328 296Q440 268 548 280M328 338Q440 310 548 322"/></g>
-<g font-family="Caveat,'Segoe Script',cursive" fill="#17302c" transform="rotate(-6 330 120)"><text x="332" y="118" font-size="40">Dear 2027,</text><text x="332" y="161" font-size="29">this year I choose</text><text x="332" y="203" font-size="29">what matters most.</text></g>
-<g transform="rotate(38 500 300)"><path d="M494 190H510V318L502 342 494 318Z" fill="#dca54c"/><path d="M502 190H510V318L502 342Z" fill="#b8815e"/><path d="M498.500 331H505.500L502 342Z" fill="#17302c"/><path d="M494 200H510V206H494Z" fill="#f8f7f5"/></g></svg>
-<ol class="how"><li><b>1. Rate your life</b>Give a number from 1 to 10 to seven areas, such as health and relationships.</li><li><b>2. Choose four</b>See which four areas need you most, and set a goal for each.</li><li><b>3. Answer nine questions</b>One at a time. You can type or speak, and skip any you like.</li><li><b>4. Get your plan</b>Receive an analysis and simple steps for the year. Save it or print it.</li></ol>
-</section>
+<section id="intro"><h1>Journaling 2027</h1><button class="main" id="start" data-start>Start now</button></section>
+<section id="steps" hidden></section>
 <div id="head"></div>
 <div class="two" id="two">
 <div id="left"><svg id="wheel" viewBox="0 0 480 480" role="img" aria-label="Your wheel of life"></svg></div>
@@ -98,13 +79,20 @@ main{padding-block:14px 24vh}
 .now{display:grid;gap:10px}.nums button{min-height:52px;font-size:20px}
 .done{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}.done button{justify-content:space-between;gap:8px;padding:8px 12px;font-size:16px;letter-spacing:0;border-color:var(--line);text-align:left}
 .done button[aria-current]{border-color:var(--gold)}.done span{color:var(--soft);font-size:15px;white-space:nowrap}.done .y{color:#f3c878;font-size:18px}.done button:hover span{color:inherit}
-.pick{display:grid;border-top:1px solid var(--line)}
-.pick>div{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:62px}
-.pick .tog{flex:1;justify-content:flex-start;border:0;padding:8px 0;gap:12px;text-align:left;letter-spacing:0}
-.pick .tog:hover{background:none;color:var(--gold)}
-.pick i{flex:none;width:22px;height:22px;border:1px solid var(--green)}.pick .on i{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 4px var(--panel)}
-.pick em{font:300 26px Antonio,sans-serif;min-width:30px;color:var(--soft)}
-.goal{display:flex;align-items:center;gap:4px}.goal button{width:44px;min-height:44px;padding:0;font-size:22px;letter-spacing:0}.goal span{min-width:62px;text-align:center;font-size:15px;color:var(--soft)}.goal strong{display:block;font:300 25px/1 Antonio,sans-serif;color:var(--gold)}
+.goals{display:grid;gap:14px}
+.g{background:var(--panel);padding:20px 22px 16px}
+.g .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.g .t output{font:300 26px/1.1 Antonio,sans-serif;color:var(--gold);white-space:nowrap}
+.sl{position:relative;padding-bottom:26px}
+.sl input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:48px;margin:0;background:none;cursor:pointer}
+.sl input::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--green) var(--a),var(--gold) var(--a) var(--b),#35504b var(--b))}
+.sl input::-moz-range-track{height:6px;background:linear-gradient(90deg,var(--green) var(--a),var(--gold) var(--a) var(--b),#35504b var(--b))}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--gold);border:4px solid var(--ink)}
+.sl input::-moz-range-thumb{box-sizing:border-box;width:30px;height:30px;border-radius:50%;background:var(--gold);border:4px solid var(--ink)}
+.sl span{position:absolute;bottom:0;left:var(--a);transform:translateX(-50%);font-size:15px;color:#a5c9c2;white-space:nowrap}
+.sl span::before{content:"";position:absolute;left:50%;bottom:25px;width:2px;height:12px;background:var(--green)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--soft);text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}.sw button{min-height:44px;padding:8px 14px;font-size:16px;letter-spacing:0;border-color:var(--line)}.sw [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17120a}
+.about{color:var(--soft);font-size:16px}.about b{color:var(--ink);font-weight:500}.question{font-size:clamp(34px,5vw,46px);margin-top:8px}
 #ans{min-height:170px;resize:vertical;font-size:18px}
 .live{background:var(--gold);border-color:var(--gold);color:#17120a}
 .coach{background:var(--panel);padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -144,25 +132,29 @@ const AREAS=[
 {id:'work',n:'Career and purpose',q:'How much does your daily work match what you are here to do?',
  go:'The project or client that you would refuse if it arrived today.',first:'Write one sentence that says who you help and what changes for them. Read it to someone.',week:'Two blocks of 90 minutes on your most important work, before anything else.'}];
 const OPEN=[
-{id:'support',t:'What support do you need, and who will help you?',h:'Name real people. A friend, a coach, a partner, a professional. Who will you ask first?'},
-{id:'tired',t:'What are you tired of?',h:'Habits, behaviours, choices. What can you no longer afford to do because it keeps you here?'},
-{id:'pro',t:'What does the pro version of you look like?',h:'Think of your best day, when you showed up fully. How did you wake up, speak, work and rest?'},
-{id:'amateur',t:'Where are you operating like an amateur?',h:'Where do you accept mediocre from yourself? Be specific. Only you read this.'},
+{id:'who',t:'Who must I become?',h:'Think of the person who has already reached these goals. How do they live each day? What do they say no to?'},
+{id:'support',t:'What support do I need?',h:'Name real people. A friend, a coach, a partner, a professional. Who will you ask first?'},
+{id:'tired',t:'What am I tired of?',h:'Habits, behaviours, choices. What can you no longer afford to do?'},
+{id:'pro',t:'What does the pro version of me look like?',h:'Think of your best day, when you showed up fully. How did you wake up, speak, work and rest?'},
+{id:'amateur',t:'Where am I being an amateur?',h:'Where do you accept mediocre from yourself? Be specific. Only you read this.'},
 {id:'one',t:'What one thing would make 2027 a success?',h:'If only this happened, you would call the year made. One sentence is enough.'}];
 const QTR=['January to March','April to June','July to September','October to December'];
 /* ====================================================== */
 
+const HUE=['#8fbab3','#b9c08f','#dca54c','#f6d79a'];
+const STEPS=[['Rate your life today','Give a number from 1 to 10 to seven areas of your life.'],['Set your goals','Your four lowest areas become your core 4. Choose where you want them to be by the end of 2027.'],['Answer six questions','One at a time, in your own words.'],['Receive your plan','A clear analysis and simple steps for the year, to keep.']];
 const $=i=>document.getElementById(i),A=Object.fromEntries(AREAS.map(a=>[a.id,a]));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KEY='core4-2027',site=!window.claude;
-const blank=()=>({v:1,seen:false,t:0,step:0,cur:'spirit',qi:0,scores:{},core:[],target:{},ans:{},coach:{},plan:{},read:''});
+const blank=()=>({v:1,pg:0,t:0,step:0,cur:'spirit',qi:0,scores:{},core:[],target:{},ans:{},coach:{},plan:{},read:''});
 let S=blank(),touched=false,sample=null,dict=null,down=null,docRef=null,remoteOK=false,saveT,stopMic=null,wiped=false;
 const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 function clean(o){o=obj(o);const r=blank(),num=x=>{x=Math.round(+x);return x>=1&&x<=10?x:0};
- r.t=+o.t||0;r.seen=o.seen??Object.keys(obj(o.scores)).length>0;r.step=Math.min(3,Math.max(0,o.step|0));r.qi=Math.min(8,Math.max(0,o.qi|0));if(A[o.cur])r.cur=o.cur;
+ r.t=+o.t||0;r.pg=[0,1,2].includes(o.pg)?o.pg:(o.seen??Object.keys(obj(o.scores)).length>0)?2:0;r.step=Math.min(3,Math.max(0,o.step|0));r.qi=Math.min(5,Math.max(0,o.qi|0));if(A[o.cur])r.cur=o.cur;
  for(const a of AREAS){const s=num(obj(o.scores)[a.id]),t=num(obj(o.target)[a.id]);if(s)r.scores[a.id]=s;if(t)r.target[a.id]=t;const p=obj(obj(o.plan)[a.id]);if(p.go!=null)r.plan[a.id]={go:String(p.go),first:String(p.first??''),week:String(p.week??'')}}
  r.core=[...new Set(Array.isArray(o.core)?o.core:[])].filter(i=>A[i]&&r.scores[i]).slice(0,4);
  for(const k of['ans','coach'])for(const[i,v]of Object.entries(obj(o[k])))if(typeof v==='string')r[k][i]=v;
+ if(!r.ans.who){const w=Object.keys(r.ans).filter(k=>k.startsWith('who_')&&r.ans[k].trim());if(w.length)r.ans.who=w.map(k=>r.ans[k].trim()).join('\n')}
  r.read=typeof o.read==='string'?o.read:'';r.step=Math.min(r.step,reach(r));return r}
 function reach(s){return Object.keys(s.scores).length<7?0:s.core.length<4?1:3}
 function save(){touched=true;S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
@@ -175,7 +167,7 @@ const C=240,R0=40,R1=202,W=2*Math.PI/7,P=(r,a)=>(C+r*Math.cos(a)).toFixed(1)+' '
 const mid=i=>-Math.PI/2+i*W,rad=s=>R0+(R1-R0)*s/10;
 function sector(i,r,r0=R0){const a=mid(i)-W/2+.012,b=mid(i)+W/2-.012;return`M${P(r0,a)}L${P(r,a)}A${r} ${r} 0 0 1 ${P(r,b)}L${P(r0,b)}A${r0} ${r0} 0 0 0 ${P(r0,a)}Z`}
 function wheel(){let h=`<defs><radialGradient id="gg" gradientUnits="userSpaceOnUse" cx="${C}" cy="${C}" r="${R1}"><stop offset=".1" stop-color="#b8815e"/><stop offset="1" stop-color="#f3c878"/></radialGradient><radialGradient id="tg" gradientUnits="userSpaceOnUse" cx="${C}" cy="${C}" r="${R1}"><stop offset=".1" stop-color="#365c56"/><stop offset="1" stop-color="#8fbab3"/></radialGradient></defs>`;
- const hot=i=>S.step===0?S.cur===AREAS[i].id:S.step===2&&curQ().area?curQ().area===AREAS[i].id:S.core.includes(AREAS[i].id);
+ const hot=i=>S.step===0?S.cur===AREAS[i].id:S.core.includes(AREAS[i].id);
  AREAS.forEach((a,i)=>{const s=S.scores[a.id]||0,on=hot(i),t=S.step&&S.core.includes(a.id)?S.target[a.id]:0;
   h+=`<path d="${sector(i,R1)}" fill="${on?'#1c3834':'#10211f'}" fill-opacity=".85" stroke="${on?'#dca54c':'#2f4a46'}"/>`;
   if(t>s)h+=`<path d="${sector(i,rad(t),rad(s))}" fill="#dca54c" fill-opacity=".2" stroke="#dca54c" stroke-dasharray="4 4"/>`;
@@ -201,30 +193,35 @@ $('wheel').addEventListener('click',e=>{if(S.step||e.pointerType!=='touch')retur
 const sorted=()=>[...AREAS].sort((a,b)=>S.scores[a.id]-S.scores[b.id]);
 function fixCore(){S.core.forEach(i=>{if(S.target[i]<S.scores[i])S.target[i]=S.scores[i]})}
 function rate(){const a=A[S.cur],s=S.scores[a.id],n=Object.keys(S.scores).length;
- $('panel').innerHTML=`<div class="now"><h2>${a.n}</h2><p>${a.q}</p><p class="small">1 means very unhappy. 10 means it could not be better.</p><div class="nums" role="group" aria-label="${a.n} out of 10">${[...Array(10)].map((_,k)=>`<button data-n="${k+1}" id="n${k+1}" aria-pressed="${s===k+1}">${k+1}</button>`).join('')}</div>${steps()}</div>
- <div><p class="small">${n} of 7 areas rated. Tap an area to rate it or change it.</p><div class="done">${AREAS.map(x=>`<button data-area="${x.id}" ${x.id===a.id?'aria-current="true"':''}>${x.n}${S.scores[x.id]?`<span class="y">${S.scores[x.id]}</span>`:'<span>to do</span>'}</button>`).join('')}</div></div><p class="small">${priv()}</p>`;ready()}
+ $('panel').innerHTML=`<div class="now"><h2>${a.n}</h2><p>${a.q}</p><p class="small">1 means very unhappy. 10 means it could not be better.</p><div class="nums" role="group" aria-label="${a.n} out of 10">${[...Array(10)].map((_,k)=>`<button data-n="${k+1}" id="n${k+1}" aria-pressed="${s===k+1}">${k+1}</button>`).join('')}</div><p id="barmsg" role="status">${esc(MSG)}</p></div>
+ <div><p class="small">${n} of 7 areas rated. Tap an area to rate it or change it.</p><div class="done">${AREAS.map(x=>`<button data-area="${x.id}" ${x.id===a.id?'aria-current="true"':''}>${x.n}${S.scores[x.id]?`<span class="y">${S.scores[x.id]}</span>`:'<span>to do</span>'}</button>`).join('')}</div></div><p class="small">${priv()}</p>${steps(1)}`;ready()}
 const priv=()=>site?'Private: your answers stay in this browser. The Breathwork Way cannot read them.':docRef?'Private: saved to your own account. Other people who open this page cannot see it.':'Your answers are saved in this browser.';
 let adv;
 function setNum(n){tell('');S.scores[S.cur]=n;fixCore();save();wheel();rate();$('n'+n)?.focus({preventScroll:true});clearTimeout(adv);const was=S.cur;
- adv=setTimeout(()=>{const k=AREAS.findIndex(a=>a.id===was),nx=[...AREAS.slice(k+1),...AREAS.slice(0,k)].find(a=>!S.scores[a.id]);if(nx&&S.step===0&&S.cur===was){S.cur=nx.id;wheel();rate()}else if(!nx&&S.step===0)tell('All seven areas are rated. Press Forward to continue.')},900)}
+ adv=setTimeout(()=>{const k=AREAS.findIndex(a=>a.id===was),nx=[...AREAS.slice(k+1),...AREAS.slice(0,k)].find(a=>!S.scores[a.id]);if(nx&&S.step===0&&S.cur===was){S.cur=nx.id;wheel();rate()}else if(!nx&&S.step===0)tell('All seven areas are rated. Now press Next at the bottom.')},900)}
 
 /* ---------- step 2: core 4 ---------- */
 const goalFor=i=>Math.min(10,Math.max(7,S.scores[i]+1));
 function toCore(){if(S.core.length<4){S.core=sorted().slice(0,4).map(a=>a.id);S.core.forEach(i=>S.target[i]??=goalFor(i))}}
-function core(){const so=sorted(),n=S.core.length,cut=S.scores[so[3].id],tie=cut===S.scores[so[4].id];
- $('panel').innerHTML=`${tie?`<p>Some areas share a score of ${cut}, so trust your gut on which one matters more.</p>`:''}<p class="small">Tap a name to remove or add it. Use − and + to set the number you want to reach by the end of 2027.</p>
- <div class="pick">${so.map(a=>{const on=S.core.includes(a.id);return`<div class="${on?'on':''}"><button class="tog" data-tog="${a.id}" aria-pressed="${on}"><i></i><em>${S.scores[a.id]}</em>${a.n}</button>${on?`<div class="goal"><button data-dec="${a.id}" aria-label="Lower goal for ${a.n}">−</button><span><strong>${S.target[a.id]}</strong>goal</span><button data-inc="${a.id}" aria-label="Raise goal for ${a.n}">+</button></div>`:''}</div>`}).join('')}</div>${steps()}`;ready()}
+const pos=v=>`calc(15px + (100% - 30px)*${(v-1)/9})`;
+function core(){$('panel').innerHTML=`<div class="goals">${S.core.map(i=>`<div class="g"><div class="t"><h2>${A[i].n}</h2><output id="o_${i}">Goal ${S.target[i]}</output></div><div class="sl" id="s_${i}" style="--a:${pos(S.scores[i])};--b:${pos(S.target[i])}"><input type="range" min="1" max="10" step="1" value="${S.target[i]}" id="r_${i}" data-goal="${i}" aria-label="${A[i].n}: goal for the end of 2027, today ${S.scores[i]}"><span>Today ${S.scores[i]}</span></div></div>`).join('')}</div>
+ <details ${swap||S.core.length<4?'open':''}><summary>I want to choose different areas</summary><p class="small">Tap a gold one to remove it, then tap the one you want in its place.</p><div class="sw">${AREAS.map(a=>`<button data-tog="${a.id}" aria-pressed="${S.core.includes(a.id)}">${a.n} ${S.scores[a.id]}</button>`).join('')}</div></details>${steps()}`;ready();
+ document.querySelector('details').addEventListener('toggle',e=>swap=e.target.open)}
+let swap=false;
 
 /* ---------- step 3: reflect ---------- */
-const QS=()=>[...S.core.map(i=>({id:'who_'+i,area:i,t:`${A[i].n}: who must you become to go from ${S.scores[i]} to ${S.target[i]}?`,h:'Describe the person who already lives at that number. What do they do daily? What do they refuse?'})),...OPEN];
+const QS=()=>OPEN;
 const curQ=()=>QS()[S.qi]||QS()[0];
 const Rec=site&&document.featurePolicy?.allowsFeature?.('microphone')!==false&&(window.SpeechRecognition||window.webkitSpeechRecognition);
 function ask(){const q=curQ();
- $('panel').innerHTML=` <textarea id="ans" data-ans="${q.id}" aria-label="Your answer" placeholder="${dict||Rec?'Speak or type. Say it the way you would say it to a friend.':'Type here, or tap the microphone on your keyboard to speak.'}">${esc(S.ans[q.id])}</textarea>
+ $('panel').innerHTML=`<p class="about">Your core 4: ${S.core.map(i=>`<b>${A[i].n}</b> from ${S.scores[i]} to ${S.target[i]}`).join(', ')}.</p>
+ <h1 class="question" id="title" tabindex="-1">${q.t}</h1>
+ <textarea id="ans" data-ans="${q.id}" aria-labelledby="title" placeholder="${dict||Rec?'Speak or type. Say it the way you would say it to a friend.':'Type here, or tap the microphone on your keyboard to speak.'}">${esc(S.ans[q.id])}</textarea>
+ <p class="soft">${q.h}</p>
  <div class="row">${dict||Rec?'<button id="mic" data-mic>Speak my answer</button>':''}${sample?'<button id="deep" data-coach>Go deeper with Claude</button>':''}</div>
- <p class="small" id="msg" role="status"></p><div class="coach" id="coach" ${S.coach[q.id]?'':'hidden'}>${esc(S.coach[q.id])}</div>${steps()}
+ <p class="small" id="msg" role="status"></p><div class="coach" id="coach" ${S.coach[q.id]?'':'hidden'}>${esc(S.coach[q.id])}</div>
  ${Rec?`<p class="small"><label>I speak <select id="lang">${[['en-GB','English'],['it-IT','Italian'],['pt-PT','Portuguese'],['es-ES','Spanish']].map(([v,n])=>`<option value="${v}" ${v===lang?'selected':''}>${n}</option>`).join('')}</select></label> Your browser turns speech into text and may use its own online service to do it.</p>`:''}
- <p class="small">There are no wrong answers. If nothing comes, press Forward and return later.</p>`;ready()}
+ <p class="small">There are no wrong answers. If nothing comes, press Next and return later.</p>${steps()}`;ready()}
 let lang=['it','pt','es'].includes((navigator.language||'').slice(0,2))?{it:'it-IT',pt:'pt-PT',es:'es-ES'}[navigator.language.slice(0,2)]:'en-GB';
 const say=t=>{if($('msg'))$('msg').textContent=t};
 function addText(id,t){t=t.trim();if(!t)return;const o=(S.ans[id]||'').trimEnd();S.ans[id]=o?o+' '+t:t;save();const e=$('ans');if(e?.dataset.ans===id)e.value=S.ans[id]}
@@ -265,7 +262,7 @@ function plan(){const one=(S.ans.one||'').trim(),mine=OPEN.filter(q=>q.id!=='one
  $('plan').innerHTML=`<section class="one"><h2>The one thing</h2><p>${one?esc(one):'Still open. Decide it before January.'}</p></section>
  <section class="read"><h2>What your wheel says</h2>${(S.read||analysis()).split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</section>
  <section style="margin-top:48px"><h2>One area leads each quarter</h2><p class="soft" style="margin-top:8px">Let go first, then add. Every line is yours to edit.</p>
- <div class="qs">${S.core.map((i,k)=>{const p=getPlan(i),w=(S.ans['who_'+i]||'').trim();return`<article class="q"><header><div><p class="small">${QTR[k]}</p><h3>${A[i].n}</h3></div><strong>${S.scores[i]} → ${S.target[i]}</strong></header>${w?`<label>Who I am becoming<blockquote style="color:var(--ink)">${esc(w)}</blockquote></label>`:''}
+ <div class="qs">${S.core.map((i,k)=>{const p=getPlan(i);return`<article class="q"><header><div><p class="small">${QTR[k]}</p><h3>${A[i].n}</h3></div><strong>${S.scores[i]} → ${S.target[i]}</strong></header>
  ${[['go','Let go of'],['first','First step'],['week','Every week']].map(([f,l])=>`<label>${l}<textarea rows="1" id="p_${i}_${f}" data-plan="${i}" data-f="${f}">${esc(p[f])}</textarea></label>`).join('')}${k?`<div><button data-up="${k}">Move earlier</button></div>`:''}</article>`}).join('')}</div></section>
  ${mine.length?`<section><h2>In your own words</h2><div class="mine">${mine.map(q=>`<div><h3>${q.t}</h3><p class="soft" style="margin-top:8px">${esc(S.ans[q.id])}</p></div>`).join('')}</div></section>`:''}
  <section class="end"><h2>Keep it where you will see it</h2><p class="soft">Come back on the first day of each quarter, rate your wheel again and see what moved.</p>
@@ -296,50 +293,48 @@ async function pdf(){note('Preparing your PDF');try{await lib();const d=new wind
 /* ---------- navigation ---------- */
 const NAMES=['Rate','Core 4','Reflect','Plan'];
 let MSG='';const tell=t=>{MSG=t;if($('barmsg'))$('barmsg').textContent=t};
-const steps=()=>`<div class="step"><button data-back>Back</button><button id="fwd" data-fwd>Forward</button></div><p id="barmsg" role="status">${esc(MSG)}</p>`;
+const steps=no=>`${no?'':`<p id="barmsg" role="status">${esc(MSG)}</p>`}<div class="step"><button data-back>Back</button><button class="main" id="fwd" data-fwd>Next</button></div>`;
 const missing=()=>AREAS.filter(a=>!S.scores[a.id]);
 function ready(){const w=S.step===0?missing().length>0:S.step===1&&S.core.length<4;if($('fwd'))$('fwd').className=w?'wait':'main'}
 const HEAD=()=>[['Step 1 of 4','How is your life today?','Choose an honest number for each of the seven areas. The wheel fills up as you go.'],
- ['Step 2 of 4','These are your core 4','Your four lowest scores are already selected. They are where you will put your energy in 2027.'],
- [`Step 3 of 4, question ${S.qi+1} of ${QS().length}`,curQ()?.t,curQ()?.h],
+ ['Step 2 of 4','Where do you want to be by the end of 2027?','These are your core 4: the four areas where you gave yourself the lowest scores. They are where you will put your energy this year. For each one, move the gold dot to the number you want to reach.'],
+ [`Step 3 of 4. Question ${S.qi+1} of ${OPEN.length}`],
  ['Step 4 of 4','Your plan for 2027','Read it slowly. Change any line you like, then save it.']][S.step];
-function forward(){tell('');if(S.step===0){const m=missing();if(m.length){S.cur=m[0].id;wheel();rate();tell(m.length===7?"Please rate all seven areas first. Start here: choose a number from 1 to 10.":`Almost there. Please also rate: ${list(m.map(a=>a.n))}.`);$('panel').scrollIntoView({block:'center'});return}go(1)}
+function forward(){tell('');if(S.pg===1){S.pg=2;save();draw();top();return}if(S.step===0){const m=missing();if(m.length){S.cur=m[0].id;wheel();rate();tell(m.length===7?"Please rate all seven areas first. Start here: choose a number from 1 to 10.":`Almost there. Please also rate: ${list(m.map(a=>a.n))}.`);document.querySelector('.now').scrollIntoView({block:'center'});return}go(1)}
  else if(S.step===1){if(S.core.length<4){tell(`Please choose ${4-S.core.length} more, so that you have four areas.`);return}S.qi=0;go(2)}
  else if(S.step===2){stopMic?.();if(S.qi<QS().length-1){S.qi++;save();draw();top()}else go(3)}else pdf()}
-function back(){tell('');stopMic?.();clearTimeout(adv);if(S.step===0){S.seen=false;save();draw();top()}else if(S.step===2&&S.qi>0){S.qi--;save();draw();top()}else go(S.step-1)}
-const top=()=>{scrollTo(0,0);if(S.seen)$('title').focus({preventScroll:true})};
-function draw(){const m=reach(S),on=S.seen;$('intro').hidden=on;for(const i of['head','two','nav'])$(i).hidden=!on;$('start').textContent=Object.keys(S.scores).length?'Continue my journal':'Start now';if(!on){$('plan').innerHTML='';document.documentElement.style.setProperty('--p',.6);return}
- const H=HEAD();$('head').innerHTML=`<p class="st">${H[0]}</p><h1 id="title" tabindex="-1">${esc(H[1])}</h1><p class="soft">${esc(H[2])}</p>`;$('nav').innerHTML=NAMES.map((n,i)=>`<button data-go="${i}" ${i===S.step?'aria-current="step"':''} ${i>m?'disabled':''}>${n}</button>`).join('');
- $('two').className='two'+(S.step===2?' ask':'');if(S.step!==3)$('plan').innerHTML='';
- document.documentElement.style.setProperty('--p',[0,.25,.4+S.qi*.03,.7][S.step]);[rate,core,ask,plan][S.step]();wheel()}
+function back(){tell('');stopMic?.();clearTimeout(adv);if(S.pg===1){S.pg=0;save();draw();top()}else if(S.step===0){S.pg=1;save();draw();top()}else if(S.step===2&&S.qi>0){S.qi--;save();draw();top()}else go(S.step-1)}
+const top=()=>{scrollTo(0,0);$('title')?.focus({preventScroll:true})};
+function draw(){const pg=S.pg,on=pg===2;document.body.className=pg?'':'cover';$('intro').hidden=pg!==0;$('steps').hidden=pg!==1;$('head').hidden=$('two').hidden=!on;$('nav').hidden=pg===0;
+ $('start').textContent=Object.keys(S.scores).length?'Continue':'Start now';$('steps').innerHTML=$('head').innerHTML=$('plan').innerHTML='';
+ $('nav').innerHTML='<b>The Breathwork Way</b>'+HUE.map((c,i)=>`<i style="${on&&i<=S.step?'background:'+c:''}"></i>`).join('');
+ if(!on){$('panel').innerHTML='';if(pg)$('steps').innerHTML=`<h1 id="title" tabindex="-1">Four steps to your year</h1><ol>${STEPS.map((t,i)=>`<li style="--c:${HUE[i]};--d:${HUE[i+1]||HUE[i]}"><i>${i+1}</i><div><h2>${t[0]}</h2><p>${t[1]}</p></div></li>`).join('')}</ol>${steps()}`;return}
+ const H=HEAD(),mid=S.step===1||S.step===2;$('head').className=mid?'mid':'';$('head').style.setProperty('--c',HUE[S.step]);$('head').innerHTML=`<p class="st">${H[0]}</p>${H[1]?`<h1 id="title" tabindex="-1">${H[1]}</h1><p class="soft">${H[2]}</p>`:''}`;
+ $('two').className='two'+(mid?' solo':'');[rate,core,ask,plan][S.step]();wheel()}
 function go(n){stopMic?.();clearTimeout(adv);n=Math.min(n,Object.keys(S.scores).length<7?0:n);if(n>=1&&S.step===0)toCore();if(n>1&&S.core.length<4)n=1;S.step=n;save();draw();tell('');top()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
- if('start'in d){S.seen=true;save();draw();tell('');top()}else if('fwd'in d)forward();else if('back'in d)back();else if(d.area){tell('');clearTimeout(adv);S.cur=d.area;save();wheel();rate();$('panel').scrollIntoView({block:'nearest'})}
+ if('start'in d){S.pg=Object.keys(S.scores).length?2:1;save();draw();tell('');top()}else if('fwd'in d)forward();else if('back'in d)back();else if(d.area){tell('');clearTimeout(adv);S.cur=d.area;save();wheel();rate();$('panel').scrollIntoView({block:'nearest'})}
  else if(d.n)setNum(+d.n);else if(d.go)go(+d.go);
- else if(d.tog){const k=S.core.indexOf(d.tog);if(k>=0)S.core.splice(k,1);else if(S.core.length<4){S.core.push(d.tog);S.target[d.tog]??=goalFor(d.tog);S.target[d.tog]=Math.max(S.target[d.tog],S.scores[d.tog])}else{tell('You already have four. Tap one of the selected areas to remove it first.');return}
-  S.read='';save();draw();document.querySelector(`[data-tog=${d.tog}]`)?.focus({preventScroll:true})}
- else if(d.inc||d.dec){const i=d.inc||d.dec;S.target[i]=Math.min(10,Math.max(S.scores[i],S.target[i]+(d.inc?1:-1)));save();draw();document.querySelector(`[data-${d.inc?'inc':'dec'}=${i}]`)?.focus({preventScroll:true})}
+ else if(d.tog){const k=S.core.indexOf(d.tog);if(k>=0)S.core.splice(k,1);else if(S.core.length<4){S.core.push(d.tog);S.target[d.tog]??=goalFor(d.tog);S.target[d.tog]=Math.max(S.target[d.tog],S.scores[d.tog])}else{tell('You already have four. Tap a gold one to remove it first.');return}
+  S.read='';tell('');swap=true;save();draw();document.querySelector(`[data-tog=${d.tog}]`)?.focus({preventScroll:true})}
  else if('mic'in d)mic();else if('coach'in d)coach(b);else if('ai'in d)ai(b);else if('pdf'in d)pdf();
  else if(d.up){const k=+d.up;[S.core[k-1],S.core[k]]=[S.core[k],S.core[k-1]];const y=scrollY;save();draw();scrollTo(0,y)}
  else if('copy'in d)navigator.clipboard.writeText(asText()).then(()=>note('Copied.'),()=>note('Copying was blocked by your browser.'));
  else if('reset'in d){if(!d.sure){d.sure=1;b.textContent='Tap again to erase everything';setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent='Start again'}},4000)}else{S=blank();save();draw();scrollTo(0,0)}}});
-document.addEventListener('input',e=>{const d=e.target.dataset;if(d.ans){S.ans[d.ans]=e.target.value;save()}else if(d.plan){S.plan[d.plan]={...getPlan(d.plan),[d.f]:e.target.value};fit(e.target);save()}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.goal){const i=d.goal,v=Math.max(S.scores[i],+e.target.value);e.target.value=v;S.target[i]=v;$('o_'+i).textContent='Goal '+v;$('s_'+i).style.setProperty('--b',pos(v));save();return}if(d.ans){S.ans[d.ans]=e.target.value;save()}else if(d.plan){S.plan[d.plan]={...getPlan(d.plan),[d.f]:e.target.value};fit(e.target);save()}});
 document.addEventListener('change',e=>{if(e.target.id==='lang')lang=e.target.value});
 let ww=innerWidth;addEventListener('resize',()=>{if(ww!==innerWidth){ww=innerWidth;document.querySelectorAll('[data-plan]').forEach(fit)}});
-{let x=7,h='';const r=()=>(x=x*16807%2147483647)/2147483647;for(let i=0;i<70;i++)h+=`<circle cx="${(r()*1000).toFixed()}" cy="${(r()*480).toFixed()}" r="${(r()*1.1+.4).toFixed(1)}" opacity="${(r()*.6+.2).toFixed(2)}"/>`;$('stars').innerHTML=h;
- let u='';for(let i=0;i<7;i++){const g=k=>(164+k*Math.cos(Math.PI+(i+.04)*Math.PI/7)).toFixed(1)+' '+(262+k*Math.sin(Math.PI+(i+.04)*Math.PI/7)).toFixed(1),f=k=>(164+k*Math.cos(Math.PI+(i+.96)*Math.PI/7)).toFixed(1)+' '+(262+k*Math.sin(Math.PI+(i+.96)*Math.PI/7)).toFixed(1),k=[104,132,116,150,122,138,108][i];u+=`<path d="M${g(46)}L${g(k)}A${k} ${k} 0 0 1 ${f(k)}L${f(46)}Z" fill="${i%2?'#dca54c':'#e9be75'}"/>`}$('sun').innerHTML=u+'<circle cx="164" cy="262" r="40" fill="#b8815e"/>'}
-
 /* ---------- start ---------- */
 const redraw=()=>{const f=document.activeElement?.id,e=f&&$(f),c=e?.selectionStart;draw();if(f&&$(f)){$(f).focus({preventScroll:true});try{$(f).setSelectionRange(c,c)}catch{}}};
 function start(hot){let l=null;try{l=JSON.parse(localStorage.getItem(KEY))}catch{}S=clean(hot?.s||l);draw();connect()}
 async function connect(){if(site)return;const use=n=>claude.use(n).catch(()=>null);
- use('sample').then(s=>{sample=s;if(s&&S.step>1&&!stopMic)redraw()});
+ use('sample').then(s=>{sample=s;if(s&&S.pg===2&&S.step>1&&!stopMic)redraw()});
  use('downloads').then(d=>down=d);
- use('dictation').then(d=>{dict=d;if(!d)return;d.onPartial(({text})=>say(text));d.onFinal(({text})=>addText(dictId,text));d.onState(({state})=>{if(state==='idle'){stopMic=null;micUI(false)}});if(S.step===2)redraw()});
+ use('dictation').then(d=>{dict=d;if(!d)return;d.onPartial(({text})=>say(text));d.onFinal(({text})=>addText(dictId,text));d.onState(({state})=>{if(state==='idle'){stopMic=null;micUI(false)}});if(S.pg===2&&S.step===2)redraw()});
  try{const[db,user]=await Promise.all([use('db'),use('user')]);const id=db&&user&&await user.id();if(!id)return;const ref=db.doc('data/users/'+id+'/core4'),s=await ref.get();
   if(!s.exists&&s.metadata?.fromCache)return;docRef=ref;remoteOK=true;
-  if(s.exists){const r=clean(s.data());if(touched){for(const k of['scores','target','ans','coach','plan'])S[k]={...r[k],...S[k]};if(S.core.length<4)S.core=r.core;S.read||=r.read;S=clean(S);save();redraw()}else if(r.t>S.t){const on=S.seen;S=r;if(!on)S.seen=false;redraw()}else if(S.t>r.t)push()}
-  else if(S.t)push();if(S.step===0)redraw()}catch{}}
+  if(s.exists){const r=clean(s.data());if(touched){for(const k of['scores','target','ans','coach','plan'])S[k]={...r[k],...S[k]};if(S.core.length<4)S.core=r.core;S.read||=r.read;S=clean(S);save();redraw()}else if(r.t>S.t){const p=S.pg;S=r;S.pg=p;redraw()}else if(S.t>r.t)push()}
+  else if(S.t)push();if(S.step===0&&S.pg===2)redraw()}catch{}}
 window.claude?.hot?.snapshot?.(()=>({s:S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
