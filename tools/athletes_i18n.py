@@ -24,8 +24,7 @@ T = [  # (english, italiano, español) exactly as in the HTML
 ('I help athletes use their breath to train better, recover faster and stay clear during a race or a competition.',
  'Aiuto gli atleti a usare il respiro per allenarsi meglio, recuperare prima e restare lucidi in gara o in competizione.',
  'Ayudo a los deportistas a usar la respiración para entrenar mejor, recuperarse antes y mantener la cabeza clara en una carrera o una competición.'),
-('>Apply for a free call<','>Richiedi una chiamata gratuita<','>Solicita una llamada gratuita<'),
-('>See the formats<','>Vedi i formati<','>Ver los formatos<'),
+('>Apply here<','>Candidati qui<','>Solicítalo aquí<'),
 ('aria-label="What we work on"','aria-label="Su cosa lavoriamo"','aria-label="En qué trabajamos"'),
 ('<b>Performance</b><span>Train smarter, waste less energy</span>','<b>Performance</b><span>Allenati in modo più intelligente, sprechi meno energia</span>','<b>Rendimiento</b><span>Entrena con cabeza, gasta menos energía</span>'),
 ('<span>A nervous system that bounces back</span>','<span>Un sistema nervoso che si riprende in fretta</span>','<span>Un sistema nervioso que se recupera rápido</span>'),
@@ -142,7 +141,6 @@ T = [  # (english, italiano, español) exactly as in the HTML
 ("d.append('subject','Athletes call request');","d.append('subject','Richiesta chiamata atleti (IT)');","d.append('subject','Solicitud de llamada deportistas (ES)');"),
 ("f.title='Calendar to book the call';","f.title='Calendario per prenotare la chiamata';","f.title='Calendario para reservar la llamada';"),
 ("title.textContent='Free call · step 2 of 2';","title.textContent='Chiamata gratuita · passo 2 di 2';","title.textContent='Llamada gratuita · paso 2 de 2';"),
-('aria-label="Main"','aria-label="Menu principale"','aria-label="Menú principal"'),
 ]
 
 src = open(SRC, encoding='utf-8').read()
@@ -150,31 +148,66 @@ src = open(SRC, encoding='utf-8').read()
 src = re.sub(r'<!--LANGX-->.*?<!--/LANGX-->', '', src, flags=re.S)
 src = re.sub(r'<link rel="alternate" hreflang[^>]*>\n?', '', src)
 
-def header(lg):
-    slug, up, nav, home = PAGES[lg]
-    links = ''.join(f'<a class="on" href="./" aria-current="page">{n}</a>' if u is None else f'<a href="{LIVE}{u}">{n}</a>' for n, u in nav)
-    langs = ' '.join(f'<a href="{URL[l]}" hreflang="{l}" lang="{l}"' + (' class="on" aria-current="true"' if l == lg else '') + f'>{l.upper()}</a>' for l in ('en', 'it', 'es'))
-    menu = {'en': 'Menu', 'it': 'Menu', 'es': 'Menú'}[lg]
-    return (f'<a class="logo" href="{LIVE}{home}">The <b>Breathwork</b> Way</a>'
-            f'<!--LANGX--><button type="button" class="hd-burger" aria-expanded="false" aria-controls="hd-nav" aria-label="{menu}"><span></span><span></span><span></span></button><!--/LANGX-->'
-            f'<nav id="hd-nav" aria-label="Main">{links}<!--LANGX--><span class="hd-lang">{langs}</span><!--/LANGX--></nav>')
+# Same header as every other page (bar, About dropdown, flags, mobile menu)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i18n import FLAG, CARET, LANG_NAME, LANG_LABEL
+NAV = {
+ 'en': [('Offerings','breathwork-lisbon/'),('Corporate','corporate-breathwork/'),('Athletes',None),('Retreats &amp; Events','retreats-events/'),('About',[('About Me','about-me/'),('How I work','framework/')]),('Blog','insights/')],
+ 'it': [('Percorsi','it/percorsi/'),('Aziende','it/breathwork-aziendale/'),('Atleti',None),('Ritiri &amp; Eventi','it/ritiri-ed-eventi/'),('Conoscimi',[('Chi sono','it/chi-sono/'),('Come lavoro','it/metodo/')]),('Blog','it/blog/')],
+ 'es': [('Sesiones','es/programas/'),('Empresas','es/breathwork-para-empresas/'),('Deportistas',None),('Retiros y eventos','es/retiros-y-eventos/'),('Conóceme',[('Sobre mí','es/sobre-mi/'),('Cómo trabajo','es/metodo/')]),('Blog','es/blog/')],
+}
+HCSS = """<style>
+.hd{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:95px;padding:0 40px;background:rgba(247,247,245,.92);color:#0F172A;font-size:16px;line-height:1.6;letter-spacing:-.3px}
+.hd a{color:inherit;text-decoration:none}
+.hd .logo{font-family:Antonio,sans-serif;font-size:34px;font-weight:300;line-height:1.2;white-space:nowrap}.hd .logo b{font-weight:700}
+.hd-r{display:flex;align-items:center}
+.hd nav{display:flex;align-items:center}
+.hd nav a,.hd-top{display:block;padding:2px 14px;white-space:nowrap}
+.hd nav a:hover,.hd nav a:focus-visible,.hd nav a.on,.hd-sub:hover .hd-top{color:#D09A40}
+.hd-sub{position:relative}.hd-top svg{margin-left:6px;vertical-align:2px;transition:transform .2s}
+.hd-dd{position:absolute;top:100%;left:-52px;width:190px;padding:6px 0;background:#fff;border:1px solid #E9DFC8;box-shadow:0 4px 10px -2px rgba(0,0,0,.1);opacity:0;visibility:hidden;transition:opacity .2s}
+.hd-dd a{padding:10px 20px!important;color:#0F172A}.hd-dd a+a{border-top:1px solid #EFE7D6}
+.hd-sub:hover .hd-dd,.hd-sub:focus-within .hd-dd{opacity:1;visibility:visible}.hd-sub:hover .hd-top svg{transform:rotate(180deg)}
+.hd-l{position:relative;margin-left:12px}
+.hd-l button{display:flex;align-items:center;gap:4px;height:30px;padding:0 7px;border:0;background:none;color:#86601F;cursor:pointer}
+.hd-l ul{position:absolute;right:0;top:calc(100% + 6px);width:150px;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #E9DFC8;box-shadow:0 4px 10px -2px rgba(0,0,0,.1);font-size:14px;letter-spacing:.2px;display:none}
+.hd-l.open ul{display:block}.hd-l.open .tbw-caret{transform:rotate(180deg)}
+.hd-l li>*{display:flex;align-items:center;gap:10px;padding:6px 16px;color:#2C2823}.hd-l li span[aria-current]{color:#86601F;font-weight:600}.hd-l li a:hover{color:#86601F}
+.hd-b{display:none;width:40px;height:40px;padding:10px;margin-left:10px;border:0;background:none;color:#0F172A;cursor:pointer}.hd-b svg{display:block}.hd-b .x{display:none}.hd.open .hd-b .x{display:block}.hd.open .hd-b .m{display:none}
+@media (max-width:921px){
+.hd{position:relative;height:89px;padding:0 20px;background:#F7F7F5;border-bottom:1px solid rgba(15,23,42,.08)}.hd .logo{font-size:28px}.hd-b{display:block}.hd-l{margin:0}.hd-l button{padding:0 4px}
+.hd nav{display:none;position:absolute;top:100%;left:0;right:0;padding:8px 0 20px;background:#F7F7F5;font-size:18px}.hd.open nav{display:block}
+.hd nav a{padding:11px 24px;border-bottom:1px solid rgba(15,23,42,.1)}.hd nav a.on{color:#B8815E}
+.hd-top{padding:12px 24px;font-size:14px;letter-spacing:1.6px;text-transform:uppercase;color:#6B7280!important;border-bottom:1px solid rgba(15,23,42,.06)}.hd-top svg{display:none}
+.hd-dd{position:static;width:auto;padding:0;border:0;box-shadow:none;background:none;opacity:1;visibility:visible}.hd-dd a{padding:13px 24px 13px 32px!important;font-size:17px}.hd-dd a+a{border-top:0}}
+@media (max-width:544px){.hd{height:84px}.hd .logo{font-size:24px}.hd-b{width:28px;padding:10px 2px 10px 6px;margin-left:6px}}
+</style>"""
+HJS = ("<script>(function(){var h=document.querySelector('.hd'),b=h.querySelector('.hd-b'),l=h.querySelector('.hd-l'),lb=l.querySelector('button');"
+       "b.addEventListener('click',function(){b.setAttribute('aria-expanded',h.classList.toggle('open'))});"
+       "lb.addEventListener('click',function(e){e.stopPropagation();lb.setAttribute('aria-expanded',l.classList.toggle('open'))});"
+       "function shut(){l.classList.remove('open');lb.setAttribute('aria-expanded','false')}document.addEventListener('click',shut);"
+       "document.addEventListener('keydown',function(e){if(e.key==='Escape'){shut();h.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();</script>")
 
-CSS = ('<!--LANGX--><style>.hd-lang{display:flex;gap:10px;margin-left:10px;padding-left:20px;border-left:1px solid rgba(255,255,255,.35);font-size:14px;letter-spacing:1px}'
-       '.hd .hd-lang a{opacity:.7}.hd .hd-lang a.on{opacity:1;color:#E9C9A6}'
-       '.hd-burger{display:none;background:none;border:0;padding:10px;margin-right:-10px;cursor:pointer}.hd-burger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;transition:transform .2s,opacity .2s}'
-       '@media (max-width:1299px){.hd-burger{display:block}.hd nav#hd-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#1C2724;padding:8px 20px 20px}'
-       '.hd.open nav#hd-nav{display:flex}.hd nav#hd-nav>a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}.hd-lang{margin:14px 0 0;padding:0;border:0}'
-       '.hd.open .hd-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}.hd.open .hd-burger span:nth-child(2){opacity:0}.hd.open .hd-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}}</style><!--/LANGX-->')
-JS = ("<!--LANGX--><script>(function(){var h=document.querySelector('.hd'),b=h.querySelector('.hd-burger');b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o)});"
-      "h.querySelectorAll('#hd-nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false')})})})();</script><!--/LANGX-->")
+def header(lg):
+    slug, up, _, home = PAGES[lg]
+    out = ''
+    for n, u in NAV[lg]:
+        if u is None: out += f'<a class="on" href="./" aria-current="page">{n}</a>'
+        elif isinstance(u, list): out += f'<div class="hd-sub"><span class="hd-top" tabindex="0">{n}{CARET}</span><div class="hd-dd">' + ''.join(f'<a href="{up}{x}">{m}</a>' for m, x in u) + '</div></div>'
+        else: out += f'<a href="{up}{u}">{n}</a>'
+    li = ''
+    for l in ('en', 'it', 'es'):
+        path = up + ('' if l == 'en' else l + '/') + PAGES[l][0] + '/'
+        li += (f'<li><span aria-current="true">{FLAG[l]}{LANG_NAME[l]}</span></li>' if l == lg else f'<li><a href="{path}" hreflang="{l}" lang="{l}">{FLAG[l]}{LANG_NAME[l]}</a></li>')
+    menu = {'en': 'Main Menu', 'it': 'Menu principale', 'es': 'Menú principal'}[lg]
+    return (f'<!--HDR-->{HCSS}\n<header class="hd"><a class="logo" href="{up}{home[1:]}">The <b>Breathwork</b> Way</a><div class="hd-r"><nav id="hd-nav" aria-label="{menu}">{out}</nav>'
+            f'<div class="hd-l"><button type="button" aria-expanded="false" aria-label="{LANG_LABEL[lg]}">{FLAG[lg]}{CARET}</button><ul>{li}</ul></div>'
+            f'<button type="button" class="hd-b" aria-expanded="false" aria-controls="hd-nav" aria-label="{menu}"><svg class="m" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18" stroke="currentColor" stroke-width="1.6"/></svg><svg class="x" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.8"/></svg></button></div></header>\n{HJS}<!--/HDR-->')
 
 for lg in ('en', 'it', 'es'):
     slug, up, nav, home = PAGES[lg]
     t = src
-    t = re.sub(r'<a class="logo".*?</nav>', lambda m: header(lg), t, count=1, flags=re.S)
-    t = t.replace('</header>', '</header>' + JS, 1) if False else t
-    t = t.replace('<header class="hd">', CSS + '<header class="hd">', 1)
-    t = t.replace('</body>', JS + '\n</body>', 1)
+    t = re.sub(r'<!--HDR-->.*?<!--/HDR-->', lambda m: header(lg), t, count=1, flags=re.S)
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{URL[l]}">\n' for l in ('en', 'it', 'es')) + f'<link rel="alternate" hreflang="x-default" href="{URL["en"]}">\n'
     t = t.replace('<link rel="canonical"', alts + '<link rel="canonical"', 1)
     if lg != 'en':

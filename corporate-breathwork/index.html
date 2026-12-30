@@ -2838,11 +2838,11 @@ Book a Free Call
 <details><summary><span>How do we see the impact?</span><i aria-hidden="true"></i></summary><p>The questionnaire at the start gives us a clear picture of where your team is with stress, sleep and energy. If we work together over several weeks, we repeat it at the end, so you can see the shift in numbers and not only in how people feel.</p></details>
 <details><summary><span>How far ahead should we book?</span><i aria-hidden="true"></i></summary><p>Ideally a few weeks before your date, so there is time for the call, the questionnaire and the proposal. Shorter notice is often possible too, so just ask on the first call and we'll find a way.</p></details></div></section> <script>(function(){var r=document.getElementById('tbw-faq');if(!r)return;var d=r.querySelectorAll('details');[].forEach.call(d,function(x){x.addEventListener('toggle',function(){if(x.open)[].forEach.call(d,function(y){if(y!==x)y.open=!1})})});})()</script> </div></div></div></div></div><div class="elementor-element elementor-element-34ed9077 e-flex e-con-boxed e-con e-parent e-lazyloaded" data-e-type="container" data-element_type="container" data-id="34ed9077" data-settings='{"background_background":"classic"}'><div class="e-con-inner"><div class="elementor-element elementor-element-589e9a82 elementor-widget elementor-widget-heading" data-e-type="widget" data-element_type="widget" data-id="589e9a82" data-widget_type="heading.default"><div class="elementor-widget-container"><h2 class="elementor-heading-title elementor-size-default">Bring regulation into your Team!</h2></div></div><div class="elementor-element elementor-element-1ba8def6 elementor-widget elementor-widget-text-editor" data-e-type="widget" data-element_type="widget" data-id="1ba8def6" data-widget_type="text-editor.default"><div class="elementor-widget-container"><p>Tell me about your organisation and what you’re looking for. I’ll get back to you within 48 hours</p></div></div><div class="elementor-element elementor-element-74bf9d3 elementor-widget elementor-widget-html" data-e-type="widget" data-element_type="widget" data-id="74bf9d3" data-widget_type="html.default"><div class="elementor-widget-container"><div class="tbw-cta-wrap">
 <button class="tbw-cta-btn" onclick="document.getElementById('tbw-form-modal').classList.add('tbw-modal-open')" type="button">
-Book a Free Call
+Send an enquiry
 </button></div><div class="tbw-modal-overlay" id="tbw-form-modal" onclick="if(event.target === this) this.classList.remove('tbw-modal-open')"><div aria-labelledby="tbw-corp-title" aria-modal="true" class="tbw-modal-box" role="dialog">
 <button aria-label="Close" class="tbw-modal-close" onclick="document.getElementById('tbw-form-modal').classList.remove('tbw-modal-open')" type="button">
 <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-</button><div id="tbw-form-view"><h2 class="tbw-modal-title" id="tbw-corp-title">Book a free call</h2><p class="tbw-modal-sub">Tell me a bit about your organisation and what you're looking for. I'll get back to you within 48 hours to set up a free 20-minute call.</p><form class="tbw-form" id="tbw-corp-form" onsubmit="return tbwHandleSubmit(event)"><input name="subject" type="hidden" value="Corporate enquiry"/><div class="tbw-form-row"><div class="tbw-field">
+</button><div id="tbw-form-view"><h2 class="tbw-modal-title" id="tbw-corp-title">Tell me about your team</h2><p class="tbw-modal-sub">Tell me a bit about your organisation and what you're looking for. I'll get back to you within 48 hours to set up a free 20-minute call.</p><form class="tbw-form" id="tbw-corp-form" onsubmit="return tbwHandleSubmit(event)"><input name="subject" type="hidden" value="Corporate enquiry"/><div class="tbw-form-row"><div class="tbw-field">
 <label>First Name *</label>
 <input name="first_name" required="" type="text"/></div><div class="tbw-field">
 <label>Last Name *</label>
@@ -3224,8 +3224,11 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
     cb.className = 'tbw-call';
     cb.href = callHref;
     if (CALL_URL) { cb.target = '_blank'; cb.rel = 'noopener'; }
-    cb.textContent = T('Book a free call', 'Prenota una chiamata gratuita', 'Reserva una llamada gratuita');
-    cb.setAttribute('aria-label', T('Book a free 20-minute call', 'Prenota una chiamata gratuita di 20 minuti', 'Reserva una llamada gratuita de 20 minutos'));
+    var corpForm = /\/(corporate-breathwork|breathwork-aziendale|breathwork-para-empresas)\/?$/.test(location.pathname) && document.getElementById('tbw-form-modal');
+    cb.textContent = corpForm ? T('Request a proposal', 'Richiedi una proposta', 'Solicita una propuesta') : T('Book a free call', 'Prenota una chiamata gratuita', 'Reserva una llamada gratuita');
+    cb.setAttribute('aria-label', corpForm ? cb.textContent : T('Book a free 20-minute call', 'Prenota una chiamata gratuita di 20 minuti', 'Reserva una llamada gratuita de 20 minutos'));
+    /* Corporate: apre il modulo richieste, non il calendario */
+    if (corpForm) cb.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); corpForm.classList.add('tbw-modal-open'); });
     document.body.appendChild(cb);
     var foot = document.querySelector('footer, .site-footer, [data-elementor-type="footer"]');
     function callShow() {

@@ -2678,8 +2678,11 @@ lazyloadBackgroundObserver.unobserve(entry.target)}})},{rootMargin:'200px 0px 20
     cb.className = 'tbw-call';
     cb.href = callHref;
     if (CALL_URL) { cb.target = '_blank'; cb.rel = 'noopener'; }
-    cb.textContent = T('Book a free call', 'Prenota una chiamata gratuita', 'Reserva una llamada gratuita');
-    cb.setAttribute('aria-label', T('Book a free 20-minute call', 'Prenota una chiamata gratuita di 20 minuti', 'Reserva una llamada gratuita de 20 minutos'));
+    var corpForm = /\/(corporate-breathwork|breathwork-aziendale|breathwork-para-empresas)\/?$/.test(location.pathname) && document.getElementById('tbw-form-modal');
+    cb.textContent = corpForm ? T('Request a proposal', 'Richiedi una proposta', 'Solicita una propuesta') : T('Book a free call', 'Prenota una chiamata gratuita', 'Reserva una llamada gratuita');
+    cb.setAttribute('aria-label', corpForm ? cb.textContent : T('Book a free 20-minute call', 'Prenota una chiamata gratuita di 20 minuti', 'Reserva una llamada gratuita de 20 minutos'));
+    /* Corporate: apre il modulo richieste, non il calendario */
+    if (corpForm) cb.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); corpForm.classList.add('tbw-modal-open'); });
     document.body.appendChild(cb);
     var foot = document.querySelector('footer, .site-footer, [data-elementor-type="footer"]');
     function callShow() {
