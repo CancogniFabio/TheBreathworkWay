@@ -103,6 +103,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 .small{font-size:15px;color:var(--soft)}
 .small select{width:auto;padding:6px 8px;font-size:16px}
 .read{display:grid;gap:14px;background:var(--panel);padding:clamp(18px,3vw,34px)}
+.read h3{margin-top:14px;color:#f3c878;font-size:25px}.read h3:first-of-type{margin-top:0}
 .one{padding-block:clamp(28px,5vw,60px)}.one p{font:300 clamp(28px,4.4vw,46px)/1.2 Antonio,sans-serif;max-width:26ch;overflow-wrap:anywhere}
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:20px 40px}
 .q{background:var(--panel);padding:clamp(18px,2.4vw,28px);display:grid;gap:14px;align-content:start}
@@ -159,6 +160,89 @@ const QTR=['January to March','April to June','July to September','October to De
 
 /* Translations: English text on the left, Italian and Spanish on the right */
 const TR={it:{
+"time that never seems to be enough":"il tempo che non basta mai",
+"Your calendar is deciding for you. Until something leaves it, no new goal has a place to live.":"La tua agenda sta decidendo al posto tuo. Finché non togli qualcosa, nessun obiettivo nuovo avrà spazio.",
+"One weekly commitment that takes time and gives nothing back.":"Un impegno settimanale che ti prende tempo e non ti restituisce nulla.",
+"Open your calendar today, cancel one thing and give that hour to this area.":"Apri l'agenda oggi, cancella una cosa e dai quell'ora a quest'area.",
+"Block two hours for this area on Sunday, before the week fills up.":"La domenica blocca due ore per quest'area, prima che la settimana si riempia.",
+"the phone and screens":"il telefono e gli schermi",
+"Screens are taking the attention that your goals need. This is the cheapest thing to change and you will feel it within a week.":"Gli schermi si prendono l'attenzione che serve ai tuoi obiettivi. È la cosa più economica da cambiare e la sentirai in una settimana.",
+"The app you open without thinking. Take it off your phone for 30 days.":"L'app che apri senza pensarci. Toglila dal telefono per 30 giorni.",
+"Tonight, charge your phone outside the bedroom.":"Stasera metti il telefono in carica fuori dalla camera.",
+"One half day a week with the phone switched off, given to this area.":"Mezza giornata alla settimana con il telefono spento, dedicata a quest'area.",
+"saying yes when you mean no":"dire di sì quando vorresti dire di no",
+"Each yes given out of habit is paid for by your core 4. Your year improves at the speed at which you learn to say no.":"Ogni sì dato per abitudine lo pagano le tue 4 aree chiave. Il tuo anno migliora alla velocità con cui impari a dire di no.",
+"One yes you have already given and regret. Take it back kindly.":"Un sì che hai già dato e di cui ti penti. Ritiralo con gentilezza.",
+"Write the sentence you will use to say no, and use it once this week.":"Scrivi la frase con cui dirai di no e usala una volta questa settimana.",
+"Wait 24 hours before accepting any new request.":"Aspetta 24 ore prima di accettare qualsiasi nuova richiesta.",
+"putting things off, often out of fear":"rimandare, spesso per paura",
+"You already know what to do. What is missing is a first step small enough to take while you are still afraid.":"Sai già che cosa fare. Manca un primo passo abbastanza piccolo da farlo anche con la paura.",
+"The preparation you use to delay the real step.":"La preparazione che usi per rimandare il passo vero.",
+"Choose the thing you have avoided longest here and give it 20 minutes in the next 48 hours.":"Scegli la cosa che eviti da più tempo in quest'area e dedicale 20 minuti entro 48 ore.",
+"Do the most uncomfortable task of this area first, every Monday morning.":"Ogni lunedì mattina, fai per prima la cosa più scomoda di quest'area.",
+"carrying it all alone":"portare tutto in solitudine",
+"You are trying to do alone something that needs other people. More effort will not replace that.":"Stai cercando di fare in solitudine qualcosa che ha bisogno di altre persone. Più sforzo non basterà.",
+"The idea that asking for help is a weakness.":"L'idea che chiedere aiuto sia una debolezza.",
+"Write to one person today, tell them this goal and ask for one specific thing.":"Scrivi oggi a una persona, raccontale questo obiettivo e chiedile una cosa precisa.",
+"A 15 minute call each week with someone who asks you if you did it.":"Una chiamata di 15 minuti a settimana con qualcuno che ti chiede se l'hai fatto.",
+"energy, stress and rest":"energia, stress e riposo",
+"Your energy comes before your plans. With poor rest, every other goal here will feel twice as heavy.":"La tua energia viene prima dei tuoi piani. Se riposi male, ogni altro obiettivo peserà il doppio.",
+"Work and screens in the last hour before bed.":"Lavoro e schermi nell'ultima ora prima di dormire.",
+"Tonight choose your bedtime and take five slow minutes of breathing before it.":"Stasera scegli l'ora in cui andare a letto e, prima, respira lentamente per cinque minuti.",
+"One evening a week with nothing planned, protected like a meeting.":"Una sera alla settimana senza programmi, protetta come un appuntamento.",
+"too many directions at once":"troppe direzioni insieme",
+"Your attention is divided more than your ability is limited. Finishing one thing will teach you more than starting three.":"La tua attenzione è divisa, e questo pesa più di qualsiasi limite di capacità. Finire una cosa ti insegnerà più che iniziarne tre.",
+"One open project here. Close it or pause it in writing.":"Un progetto aperto in quest'area. Chiudilo o mettilo in pausa per iscritto.",
+"List everything open in this area and cross out all but one.":"Fai l'elenco di tutto ciò che è aperto in quest'area e cancella tutto tranne una cosa.",
+"Choose one result for this area every Monday, and finish it before starting another.":"Ogni lunedì scegli un solo risultato per quest'area e finiscilo prima di iniziarne un altro.",
+"staying consistent":"la costanza",
+"You start well and lose the thread. You need a promise so small that you keep it on your worst day.":"Inizi bene e poi perdi il filo. Ti serve una promessa così piccola da mantenerla anche nel giorno peggiore.",
+"The all or nothing plan that lasts two weeks.":"Il piano tutto o niente che dura due settimane.",
+"Choose a ten minute version of this goal and do it for seven days in a row.":"Scegli una versione da dieci minuti di questo obiettivo e falla per sette giorni di fila.",
+"Same day, same time, same place. If you miss once, never miss twice.":"Stesso giorno, stessa ora, stesso posto. Se salti una volta, non saltare la seguente.",
+"wanting it perfect, or fearing judgement":"volere tutto perfetto, o temere il giudizio",
+"Your standards are protecting you from being seen. Something finished and imperfect will move you further.":"I tuoi standard ti proteggono dall'essere visto dagli altri. Qualcosa di finito e imperfetto ti porterà più lontano.",
+"The last 20 percent of polishing that nobody notices.":"L'ultimo 20 per cento di ritocchi che nessuno nota.",
+"Show something unfinished to one person this week.":"Mostra a una persona, questa settimana, qualcosa di non finito.",
+"Publish, send or share one imperfect thing every week.":"Pubblica, invia o condividi una cosa imperfetta ogni settimana.",
+"clients, prices and being visible":"clienti, prezzi e visibilità",
+"The work itself is probably fine. The missing piece is asking: more people need to hear a clear offer from you.":"Il lavoro in sé probabilmente va bene. Manca la richiesta: più persone devono ricevere da te un'offerta chiara.",
+"Discounts and free work that you offer before anyone asks.":"Sconti e lavoro gratuito che offri prima che qualcuno li chieda.",
+"Make one clear offer, with a price, to three people this week.":"Fai un'offerta chiara, con un prezzo, a tre persone questa settimana.",
+"Contact five people every week, on the same day.":"Contatta cinque persone ogni settimana, lo stesso giorno.",
+"Your starting point":"Il tuo punto di partenza",
+"The thread through your answers":"Il filo che unisce le tue risposte",
+"Today and your best self":"Oggi e la tua versione migliore",
+"What to stop first":"Che cosa fermare per prima",
+"Who helps you":"Chi ti aiuta",
+"Where to begin":"Da dove iniziare",
+"The conclusion":"La conclusione",
+"Please read this first":"Leggi prima questo",
+"The same theme appears in {0} of your answers: {1}.":"Lo stesso tema compare in {0} delle tue risposte: {1}.",
+"One theme stands out in what you wrote: {0}.":"Da quello che hai scritto emerge un tema: {0}.",
+"You wrote: {0}.":"Hai scritto: {0}.",
+"A second theme sits beside it: {0}. {1}":"Accanto ce n'è un secondo: {0}. {1}",
+"At your best, you describe this: “{0}”.":"Quando dai il meglio di te, descrivi questo: “{0}”.",
+"Today you admit this: “{0}”.":"Oggi ammetti questo: “{0}”.",
+"The distance between those two sentences is your real work for 2027. Choose one behaviour from the second and replace it with one from the first.":"La distanza tra queste due frasi è il tuo vero lavoro per il 2027. Scegli un comportamento della seconda e sostituiscilo con uno della prima.",
+"You are tired of this: “{0}”. Remove it before you add any new habit. The plan below starts from there.":"Non ne puoi più di questo: “{0}”. Toglilo prima di aggiungere nuove abitudini. Il piano qui sotto parte da lì.",
+"You asked for this support: “{0}”. If you named a person, contact them within 48 hours. If you did not, choose the name now, because support without a name rarely arrives.":"Hai chiesto questo sostegno: “{0}”. Se hai scritto un nome, contatta quella persona entro 48 ore. Se manca, sceglilo adesso, perché un sostegno senza nome arriva di rado.",
+"Your lowest score is in {0}, but you wrote most about {1}. That is where your energy already is, so consider moving it to the first quarter.":"Il voto più basso è in {0}, ma hai scritto soprattutto di {1}. La tua energia è già lì: valuta di anticiparla al primo trimestre.",
+"Stop: “{0}”.":"Smetti: “{0}”.",
+"Ask for: “{0}”.":"Chiedi: “{0}”.",
+"Do: “{0}”.":"Fai: “{0}”.",
+"Become: “{0}”.":"Diventa: “{0}”.",
+"Give that action a date and a number, so that on 31 December 2027 you can answer with a simple yes or no.":"Dai a quell'azione una data e un numero, così il 31 dicembre 2027 potrai rispondere con un semplice sì o no.",
+"Your action already has a number in it. Write it where you will see it every morning.":"La tua azione contiene già un numero. Scrivila dove la vedrai ogni mattina.",
+"You wrote very little, so this reading rests mostly on your scores. Go back and answer the questions for each area, and the plan will be built from your own words.":"Hai scritto poco, quindi questa lettura si basa soprattutto sui voti. Torna alle domande e rispondi per ogni area: il piano nascerà dalle tue parole.",
+"Some of what you wrote sounds very heavy, and it matters more than any plan. Please talk to someone you trust today. If you may be in danger, call your local emergency number now (112 in Europe).":"Alcune cose che hai scritto sembrano molto pesanti e contano più di qualsiasi piano. Parla oggi con una persona di cui ti fidi. Se pensi di essere in pericolo, chiama subito il numero di emergenza del tuo Paese (112 in Europa).",
+"Goal":"Obiettivo",
+"Be the person you described: “{0}”. By the end of these three months, rate this area at least {1}, on the way to {2}.":"Vivi come la persona che hai descritto: “{0}”. Alla fine di questi tre mesi, dai a quest'area almeno {1}, in cammino verso {2}.",
+"By the end of these three months, rate this area at least {0}, on the way to {1}.":"Alla fine di questi tre mesi, dai a quest'area almeno {0}, in cammino verso {1}.",
+"In your words: “{0}”.":"Con parole tue: “{0}”.",
+"Get the support you named: “{0}”. Contact one person this week.":"Trova il sostegno che hai indicato: “{0}”. Contatta una persona questa settimana.",
+"Repeat something from your best days: “{0}”. Same day, same time.":"Ripeti qualcosa dei tuoi giorni migliori: “{0}”. Stesso giorno, stessa ora.",
+"Still open. Decide it this week.":"Ancora da scegliere. Decidila questa settimana.",
 "Your PDF is ready":"Il tuo PDF è pronto",
 "Write or speak your answer for each of your 4 areas:":"Rispondi o parla per ognuna delle tue 4 aree:",
 "I need to become someone who…":"devo diventare una persona che…",
@@ -293,7 +377,7 @@ const TR={it:{
 "The reading below comes from your scores. Claude can write a deeper one from your answers.":"La lettura qui sotto nasce dai tuoi voti. Claude può scriverne una più profonda partendo dalle tue risposte.",
 "The one thing":"La cosa più importante",
 "Still open. Decide it before January.":"Ancora da scegliere. Decidila prima di gennaio.",
-"What your wheel says":"Che cosa dice la tua ruota",
+"Your analysis":"La tua analisi",
 "One area leads each quarter":"Un'area guida ogni trimestre",
 "Let go first, then add. Every line is yours to edit.":"Prima lascia andare, poi aggiungi. Puoi modificare ogni riga.",
 "Let go of":"Lascia andare",
@@ -340,6 +424,89 @@ const TR={it:{
 "Four steps to your year":"Quattro passi per il tuo anno",
 "Language":"Lingua"},
 es:{
+"time that never seems to be enough":"el tiempo que nunca alcanza",
+"Your calendar is deciding for you. Until something leaves it, no new goal has a place to live.":"Tu agenda está decidiendo por ti. Hasta que no quites algo, ningún objetivo nuevo tendrá espacio.",
+"One weekly commitment that takes time and gives nothing back.":"Un compromiso semanal que te quita tiempo y no te devuelve nada.",
+"Open your calendar today, cancel one thing and give that hour to this area.":"Abre la agenda hoy, cancela una cosa y dale esa hora a esta área.",
+"Block two hours for this area on Sunday, before the week fills up.":"El domingo reserva dos horas para esta área, antes de que se llene la semana.",
+"the phone and screens":"el móvil y las pantallas",
+"Screens are taking the attention that your goals need. This is the cheapest thing to change and you will feel it within a week.":"Las pantallas se llevan la atención que necesitan tus objetivos. Es lo más barato de cambiar y lo notarás en una semana.",
+"The app you open without thinking. Take it off your phone for 30 days.":"La app que abres sin pensar. Quítala del móvil durante 30 días.",
+"Tonight, charge your phone outside the bedroom.":"Esta noche deja el móvil cargando fuera del dormitorio.",
+"One half day a week with the phone switched off, given to this area.":"Medio día a la semana con el móvil apagado, dedicado a esta área.",
+"saying yes when you mean no":"decir que sí cuando quieres decir que no",
+"Each yes given out of habit is paid for by your core 4. Your year improves at the speed at which you learn to say no.":"Cada sí que das por costumbre lo pagan tus 4 áreas clave. Tu año mejora a la velocidad con la que aprendes a decir que no.",
+"One yes you have already given and regret. Take it back kindly.":"Un sí que ya has dado y del que te arrepientes. Retíralo con amabilidad.",
+"Write the sentence you will use to say no, and use it once this week.":"Escribe la frase con la que dirás que no y úsala una vez esta semana.",
+"Wait 24 hours before accepting any new request.":"Espera 24 horas antes de aceptar cualquier petición nueva.",
+"putting things off, often out of fear":"aplazar las cosas, muchas veces por miedo",
+"You already know what to do. What is missing is a first step small enough to take while you are still afraid.":"Ya sabes qué hacer. Falta un primer paso lo bastante pequeño para darlo incluso con miedo.",
+"The preparation you use to delay the real step.":"La preparación que usas para retrasar el paso de verdad.",
+"Choose the thing you have avoided longest here and give it 20 minutes in the next 48 hours.":"Elige lo que llevas más tiempo evitando en esta área y dedícale 20 minutos en las próximas 48 horas.",
+"Do the most uncomfortable task of this area first, every Monday morning.":"Cada lunes por la mañana, haz primero la tarea más incómoda de esta área.",
+"carrying it all alone":"cargar con todo a solas",
+"You are trying to do alone something that needs other people. More effort will not replace that.":"Estás intentando hacer a solas algo que necesita a otras personas. Más esfuerzo no bastará.",
+"The idea that asking for help is a weakness.":"La idea de que pedir ayuda es una debilidad.",
+"Write to one person today, tell them this goal and ask for one specific thing.":"Escribe hoy a una persona, cuéntale este objetivo y pídele una cosa concreta.",
+"A 15 minute call each week with someone who asks you if you did it.":"Una llamada de 15 minutos a la semana con alguien que te pregunte si lo has hecho.",
+"energy, stress and rest":"energía, estrés y descanso",
+"Your energy comes before your plans. With poor rest, every other goal here will feel twice as heavy.":"Tu energía va antes que tus planes. Si descansas mal, cualquier otro objetivo pesará el doble.",
+"Work and screens in the last hour before bed.":"Trabajo y pantallas en la última hora antes de dormir.",
+"Tonight choose your bedtime and take five slow minutes of breathing before it.":"Esta noche elige la hora de acostarte y, antes, respira despacio durante cinco minutos.",
+"One evening a week with nothing planned, protected like a meeting.":"Una noche a la semana sin planes, protegida como una reunión.",
+"too many directions at once":"demasiadas direcciones a la vez",
+"Your attention is divided more than your ability is limited. Finishing one thing will teach you more than starting three.":"Tu atención está dividida, y eso pesa más que cualquier límite de capacidad. Terminar una cosa te enseñará más que empezar tres.",
+"One open project here. Close it or pause it in writing.":"Un proyecto abierto en esta área. Ciérralo o ponlo en pausa por escrito.",
+"List everything open in this area and cross out all but one.":"Haz una lista de todo lo que tienes abierto en esta área y tacha todo menos una cosa.",
+"Choose one result for this area every Monday, and finish it before starting another.":"Cada lunes elige un solo resultado para esta área y termínalo antes de empezar otro.",
+"staying consistent":"la constancia",
+"You start well and lose the thread. You need a promise so small that you keep it on your worst day.":"Empiezas bien y luego pierdes el hilo. Necesitas una promesa tan pequeña que la cumplas incluso en tu peor día.",
+"The all or nothing plan that lasts two weeks.":"El plan de todo o nada que dura dos semanas.",
+"Choose a ten minute version of this goal and do it for seven days in a row.":"Elige una versión de diez minutos de este objetivo y hazla siete días seguidos.",
+"Same day, same time, same place. If you miss once, never miss twice.":"Mismo día, misma hora, mismo lugar. Si fallas una vez, no falles la siguiente.",
+"wanting it perfect, or fearing judgement":"quererlo todo perfecto, o temer el juicio",
+"Your standards are protecting you from being seen. Something finished and imperfect will move you further.":"Tu exigencia te protege de que te vean. Algo terminado e imperfecto te llevará más lejos.",
+"The last 20 percent of polishing that nobody notices.":"El último 20 por ciento de retoques que nadie nota.",
+"Show something unfinished to one person this week.":"Enséñale a una persona, esta semana, algo sin terminar.",
+"Publish, send or share one imperfect thing every week.":"Publica, envía o comparte una cosa imperfecta cada semana.",
+"clients, prices and being visible":"clientes, precios y visibilidad",
+"The work itself is probably fine. The missing piece is asking: more people need to hear a clear offer from you.":"El trabajo en sí probablemente está bien. Falta pedir: más personas tienen que recibir de ti una oferta clara.",
+"Discounts and free work that you offer before anyone asks.":"Descuentos y trabajo gratis que ofreces antes de que nadie los pida.",
+"Make one clear offer, with a price, to three people this week.":"Haz una oferta clara, con precio, a tres personas esta semana.",
+"Contact five people every week, on the same day.":"Contacta a cinco personas cada semana, el mismo día.",
+"Your starting point":"Tu punto de partida",
+"The thread through your answers":"El hilo que une tus respuestas",
+"Today and your best self":"Hoy y tu mejor versión",
+"What to stop first":"Qué dejar primero",
+"Who helps you":"Quién te ayuda",
+"Where to begin":"Por dónde empezar",
+"The conclusion":"La conclusión",
+"Please read this first":"Lee esto primero",
+"The same theme appears in {0} of your answers: {1}.":"El mismo tema aparece en {0} de tus respuestas: {1}.",
+"One theme stands out in what you wrote: {0}.":"De lo que has escrito destaca un tema: {0}.",
+"You wrote: {0}.":"Has escrito: {0}.",
+"A second theme sits beside it: {0}. {1}":"Al lado hay un segundo tema: {0}. {1}",
+"At your best, you describe this: “{0}”.":"En tu mejor momento, describes esto: “{0}”.",
+"Today you admit this: “{0}”.":"Hoy reconoces esto: “{0}”.",
+"The distance between those two sentences is your real work for 2027. Choose one behaviour from the second and replace it with one from the first.":"La distancia entre esas dos frases es tu verdadero trabajo para 2027. Elige un comportamiento de la segunda y cámbialo por uno de la primera.",
+"You are tired of this: “{0}”. Remove it before you add any new habit. The plan below starts from there.":"Ya no aguantas esto: “{0}”. Quítalo antes de añadir hábitos nuevos. El plan de abajo empieza ahí.",
+"You asked for this support: “{0}”. If you named a person, contact them within 48 hours. If you did not, choose the name now, because support without a name rarely arrives.":"Has pedido este apoyo: “{0}”. Si has escrito un nombre, contacta con esa persona en 48 horas. Si falta, elígelo ahora, porque un apoyo sin nombre rara vez llega.",
+"Your lowest score is in {0}, but you wrote most about {1}. That is where your energy already is, so consider moving it to the first quarter.":"Tu nota más baja está en {0}, pero has escrito sobre todo de {1}. Tu energía ya está ahí: valora adelantarla al primer trimestre.",
+"Stop: “{0}”.":"Deja: “{0}”.",
+"Ask for: “{0}”.":"Pide: “{0}”.",
+"Do: “{0}”.":"Haz: “{0}”.",
+"Become: “{0}”.":"Conviértete en: “{0}”.",
+"Give that action a date and a number, so that on 31 December 2027 you can answer with a simple yes or no.":"Ponle a esa acción una fecha y un número, para que el 31 de diciembre de 2027 puedas responder con un simple sí o no.",
+"Your action already has a number in it. Write it where you will see it every morning.":"Tu acción ya tiene un número. Escríbela donde la veas cada mañana.",
+"You wrote very little, so this reading rests mostly on your scores. Go back and answer the questions for each area, and the plan will be built from your own words.":"Has escrito poco, así que esta lectura se basa sobre todo en tus notas. Vuelve a las preguntas y responde por cada área: el plan nacerá de tus palabras.",
+"Some of what you wrote sounds very heavy, and it matters more than any plan. Please talk to someone you trust today. If you may be in danger, call your local emergency number now (112 in Europe).":"Algunas cosas que has escrito parecen muy duras e importan más que cualquier plan. Habla hoy con alguien de confianza. Si crees que estás en peligro, llama ahora al número de emergencias de tu país (112 en Europa).",
+"Goal":"Objetivo",
+"Be the person you described: “{0}”. By the end of these three months, rate this area at least {1}, on the way to {2}.":"Vive como la persona que has descrito: “{0}”. Al final de estos tres meses, ponle a esta área al menos un {1}, camino del {2}.",
+"By the end of these three months, rate this area at least {0}, on the way to {1}.":"Al final de estos tres meses, ponle a esta área al menos un {0}, camino del {1}.",
+"In your words: “{0}”.":"Con tus palabras: “{0}”.",
+"Get the support you named: “{0}”. Contact one person this week.":"Consigue el apoyo que has nombrado: “{0}”. Contacta con una persona esta semana.",
+"Repeat something from your best days: “{0}”. Same day, same time.":"Repite algo de tus mejores días: “{0}”. Mismo día, misma hora.",
+"Still open. Decide it this week.":"Aún por elegir. Decídelo esta semana.",
 "Your PDF is ready":"Tu PDF está listo",
 "Write or speak your answer for each of your 4 areas:":"Responde o habla para cada una de tus 4 áreas:",
 "I need to become someone who…":"tengo que convertirme en alguien que…",
@@ -474,7 +641,7 @@ es:{
 "The reading below comes from your scores. Claude can write a deeper one from your answers.":"La lectura de abajo sale de tus notas. Claude puede escribir una más profunda a partir de tus respuestas.",
 "The one thing":"Lo más importante",
 "Still open. Decide it before January.":"Aún por elegir. Decídelo antes de enero.",
-"What your wheel says":"Lo que dice tu rueda",
+"Your analysis":"Tu análisis",
 "One area leads each quarter":"Un área guía cada trimestre",
 "Let go first, then add. Every line is yours to edit.":"Primero suelta, luego añade. Puedes cambiar cada línea.",
 "Let go of":"Suelta",
@@ -530,12 +697,13 @@ const SRC=[AREAS,OPEN].map(l=>l.map(o=>({...o})));
 function setLang(l){LG=l;document.documentElement.lang=l;[AREAS,OPEN].forEach((x,k)=>x.forEach((o,i)=>{for(const f in o)if(f!=='id')o[f]=_(SRC[k][i][f])}))}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const KEY='core4-2027',site=!window.claude;
-const blank=()=>({v:1,lang:guess(),pg:0,lead:false,t:0,step:0,cur:'spirit',qi:0,scores:{},core:[],target:{},ans:{},coach:{},plan:{},read:''});
+const blank=()=>({v:1,lang:guess(),pg:0,lead:false,stale:false,t:0,step:0,cur:'spirit',qi:0,scores:{},core:[],target:{},ans:{},coach:{},plan:{},read:''});
 let S=blank(),touched=false,sample=null,dict=null,down=null,docRef=null,remoteOK=false,saveT,stopMic=null,wiped=false;
 const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
+const isDef=(id,f,v)=>{const e=SRC[0].find(a=>a.id===id)[f];return!!e&&[e,TR.it[e],TR.es[e]].includes(v)};
 function clean(o){o=obj(o);const r=blank(),num=x=>{x=Math.round(+x);return x>=1&&x<=10?x:0};
- r.t=+o.t||0;if(LANGS[o.lang])r.lang=o.lang;r.lead=o.lead===true;r.pg=[0,1,2].includes(o.pg)?o.pg:(o.seen??Object.keys(obj(o.scores)).length>0)?2:0;r.step=Math.min(3,Math.max(0,o.step|0));r.qi=Math.min(5,Math.max(0,o.qi|0));if(A[o.cur])r.cur=o.cur;
- for(const a of AREAS){const s=num(obj(o.scores)[a.id]),t=num(obj(o.target)[a.id]);if(s)r.scores[a.id]=s;if(t)r.target[a.id]=t;const p=obj(obj(o.plan)[a.id]);if(p.go!=null)r.plan[a.id]={go:String(p.go),first:String(p.first??''),week:String(p.week??'')}}
+ r.t=+o.t||0;if(LANGS[o.lang])r.lang=o.lang;r.lead=o.lead===true;r.stale=o.stale===true;r.pg=[0,1,2].includes(o.pg)?o.pg:(o.seen??Object.keys(obj(o.scores)).length>0)?2:0;r.step=Math.min(3,Math.max(0,o.step|0));r.qi=Math.min(5,Math.max(0,o.qi|0));if(A[o.cur])r.cur=o.cur;
+ for(const a of AREAS){const s=num(obj(o.scores)[a.id]),t=num(obj(o.target)[a.id]);if(s)r.scores[a.id]=s;if(t)r.target[a.id]=t;const p=obj(obj(o.plan)[a.id]);for(const f of['goal','go','first','week'])if(typeof p[f]==='string'&&!isDef(a.id,f,p[f]))(r.plan[a.id]??={})[f]=p[f]}
  r.core=[...new Set(Array.isArray(o.core)?o.core:[])].filter(i=>A[i]&&r.scores[i]).slice(0,4);
  for(const k of['ans','coach'])for(const[i,v]of Object.entries(obj(o[k])))if(typeof v==='string')r[k][i]=v;
  if(!r.ans.who){const w=Object.keys(r.ans).filter(k=>k.startsWith('who_')&&r.ans[k].trim());if(w.length)r.ans.who=w.map(k=>r.ans[k].trim()).join('\n')}
@@ -607,7 +775,7 @@ function ask(){const q=curQ();
  ${steps()}`;ready()}
 const MIC='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>',STOP='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.500"/></svg>';
 const say=t=>{if($('msg'))$('msg').textContent=t};
-function addText(id,t){t=t.trim();if(!t)return;const o=(S.ans[id]||'').trimEnd();S.ans[id]=o?o+' '+t:t;save();const e=$('ans');if(e?.dataset.ans===id)e.value=S.ans[id]}
+function addText(id,t){t=t.trim();if(!t)return;const o=(S.ans[id]||'').trimEnd();S.ans[id]=o?o+' '+t:t;S.stale=true;save();const e=$('ans');if(e?.dataset.ans===id)e.value=S.ans[id]}
 function micUI(on){const b=$('mic');if(b){b.innerHTML=on?STOP:MIC;b.setAttribute('aria-label',on?_('Stop'):_('Speak my answer'));b.title=b.getAttribute('aria-label');b.classList.toggle('live',on)}if(!on)say('')}
 let dictId='';
 function mic(){if(stopMic){stopMic();return}const id=curQ().id;
@@ -627,19 +795,65 @@ async function coach(b){const q=curQ(),e=$('ans');if(!(S.ans[q.id]||'').trim()){
 /* ---------- step 4: analysis and plan ---------- */
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+_(" and ")+a.at(-1);
 const cap=(s,n=220)=>{s=s.trim().replace(/\s+/g,' ');return s.length>n?s.slice(0,n).replace(/\s\S*$/,'')+'…':s};
-function analysis(){const v=AREAS.map(a=>S.scores[a.id]),hi=Math.max(...v),lo=Math.min(...v),avg=(v.reduce((x,y)=>x+y)/7).toFixed(1),top=AREAS.filter(a=>S.scores[a.id]===hi&&!S.core.includes(a.id)).map(a=>a.n),f=S.core[0],gap=S.core.reduce((s,i)=>s+S.target[i]-S.scores[i],0),o=[],z=i=>(S.ans[i]||'').trim();
- o.push(_('Your average today is {0} out of 10. ',LG==='en'?avg:avg.replace('.',','))+(hi-lo>=5?_("The distance between your strongest and weakest area is {0} points, so one part of your life is carrying the others. That works for a while and then it gets expensive.",hi-lo):hi-lo>=3?_("Your wheel is uneven by {0} points. A few focused changes will be felt everywhere.",hi-lo):lo>=7?_("Your wheel is balanced and high. Your risk this year is comfort, so choose goals that ask something of you."):_("Your wheel is fairly even. You may feel generally flat, with no single crisis pointing at what to change. Going deep on one area at a time will help.")));
- if(top.length&&hi>=6)o.push(_(top.length>1?"{0} are your anchor at {1}. You already know how to build something that works there. Use the same discipline on your core 4.":"{0} is your anchor at {1}. You already know how to build something that works there. Use the same discipline on your core 4.",list(top),hi));
- o.push(_("Start with {0}, which leads the first three months. You want to move it from {1} to {2}.",A[f].n,S.scores[f],S.target[f]));
- if(gap===0)o.push(_("Your goals match your scores today. Raise at least one of them if you want this year to ask for change."));
- else if(gap>=17)o.push(_("You are asking for {0} points of growth in one year. That is a lot to hold at once. If everything becomes urgent by March, protect the first area and let the others wait for their quarter.",gap));
- if(z('tired'))o.push(_("You wrote that you are tired of this: “{0}”. Remove that before you add any new habit.",cap(z('tired'))));
- if(z('amateur')&&z('pro'))o.push(_("Compare your pro and amateur answers below. The gap between them is your real work for 2027, and most of it can start this week."));
- if(!z('support'))o.push(_("You left the support question empty. People who plan alone often quit alone, so name one person before you close this page."));
- if(!z('one'))o.push(_("You have not named the one thing that would make the year. Go back and decide it. Everything else gets easier to refuse."));
- if(lo<=2)o.push(_("A {0} deserves real care. If this area has been heavy for a while, speak to someone you trust or a qualified professional alongside this plan.",lo));
- return o.join('\n\n')}
-const getPlan=i=>S.plan[i]||{go:A[i].go,first:A[i].first,week:A[i].week};
+/* ---------- reading what the person wrote ---------- */
+const THEMES=[
+{id:"time",re:/(?<!\p{L})(?:no time|enough time|more time|lack of time|always busy|too busy|overwork\p{L}*|too much work|always working|non ho tempo|poco tempo|più tempo|mancanza di tempo|troppo lavoro|lavoro troppo|sempre occupat\p{L}|no tengo tiempo|poco tiempo|más tiempo|falta de tiempo|demasiado trabajo|trabajo demasiado|siempre ocupad\p{L})(?!\p{L})/iu,l:"time that never seems to be enough",c:"Your calendar is deciding for you. Until something leaves it, no new goal has a place to live.",go:"One weekly commitment that takes time and gives nothing back.",first:"Open your calendar today, cancel one thing and give that hour to this area.",week:"Block two hours for this area on Sunday, before the week fills up."},
+{id:"phone",re:/(?<!\p{L})(?:phone|scroll\p{L}*|social media|instagram|tiktok|netflix|telefono|cellulare|scherm\p{L}|móvil|teléfono|redes sociales|pantallas?)(?!\p{L})/iu,l:"the phone and screens",c:"Screens are taking the attention that your goals need. This is the cheapest thing to change and you will feel it within a week.",go:"The app you open without thinking. Take it off your phone for 30 days.",first:"Tonight, charge your phone outside the bedroom.",week:"One half day a week with the phone switched off, given to this area."},
+{id:"yes",re:/(?<!\p{L})(?:say(?:ing)? yes|say(?:ing)? no|pleas(?:e|ing) (?:people|everyone|others)|people.?pleas\p{L}*|boundar\p{L}*|dire (?:di |sempre )?(?:sì|si|no)|confini|accontentare|compiacere|decir (?:que )?(?:sí|si|no)|límites|complacer)(?!\p{L})/iu,l:"saying yes when you mean no",c:"Each yes given out of habit is paid for by your core 4. Your year improves at the speed at which you learn to say no.",go:"One yes you have already given and regret. Take it back kindly.",first:"Write the sentence you will use to say no, and use it once this week.",week:"Wait 24 hours before accepting any new request."},
+{id:"delay",re:/(?<!\p{L})(?:procrastin\p{L}*|postpon\p{L}*|put(?:ting)? (?:it |things )?off|excuses?|avoid\p{L}*|afraid|(?<!without )(?:fears?|being scared)|scared|rimand\p{L}*|scuse|evit\p{L}*|(?<!senza )paur\p{L}|aplaz\p{L}*|excusas?|(?<!sin )miedos?|posterg\p{L}*)(?!\p{L})/iu,l:"putting things off, often out of fear",c:"You already know what to do. What is missing is a first step small enough to take while you are still afraid.",go:"The preparation you use to delay the real step.",first:"Choose the thing you have avoided longest here and give it 20 minutes in the next 48 hours.",week:"Do the most uncomfortable task of this area first, every Monday morning."},
+{id:"alone",re:/(?<!\p{L})(?:alone|lonely|loneliness|by myself|on my own|isolat\p{L}*|da sol[oa]|solitudin\p{L}|a solas|soledad|yo sol[oa]|aislad\p{L})(?!\p{L})/iu,l:"carrying it all alone",c:"You are trying to do alone something that needs other people. More effort will not replace that.",go:"The idea that asking for help is a weakness.",first:"Write to one person today, tell them this goal and ask for one specific thing.",week:"A 15 minute call each week with someone who asks you if you did it."},
+{id:"energy",re:/(?<!\p{L})(?:tired(?! of)|exhaust\p{L}*|burn.?out|sleep\p{L}*|energy|stress\p{L}*|anxi\p{L}*|stanc[oah]\p{L}?(?! di)|esaust\p{L}*|dorm\p{L}*|sonno|energi[ae]|ansia|cansad[oa]s?(?! de)|agotad\p{L}*|sueño|energía|estrés|ansiedad)(?!\p{L})/iu,l:"energy, stress and rest",c:"Your energy comes before your plans. With poor rest, every other goal here will feel twice as heavy.",go:"Work and screens in the last hour before bed.",first:"Tonight choose your bedtime and take five slow minutes of breathing before it.",week:"One evening a week with nothing planned, protected like a meeting."},
+{id:"focus",re:/(?<!\p{L})(?:too many (?:projects|things|ideas)|scattered|distract\p{L}*|focus\p{L}*|clarity|confus\p{L}*|tropp[ei] (?:cose|progetti|idee)|dispers\p{L}*|distra\p{L}*|concentra\p{L}*|chiarezza|demasiad[oa]s (?:cosas|proyectos|ideas)|enfo[cq]\p{L}*|claridad)(?!\p{L})/iu,l:"too many directions at once",c:"Your attention is divided more than your ability is limited. Finishing one thing will teach you more than starting three.",go:"One open project here. Close it or pause it in writing.",first:"List everything open in this area and cross out all but one.",week:"Choose one result for this area every Monday, and finish it before starting another."},
+{id:"steady",re:/(?<!\p{L})(?:consisten\p{L}*|disciplin\p{L}*|routines?|habits?|give up|giving up|quit\p{L}*|costan\p{L}*|abitudin\p{L}|moll(?:o|are|a)|constan\p{L}*|hábitos?|rutinas?|abandon\p{L}*)(?!\p{L})/iu,l:"staying consistent",c:"You start well and lose the thread. You need a promise so small that you keep it on your worst day.",go:"The all or nothing plan that lasts two weeks.",first:"Choose a ten minute version of this goal and do it for seven days in a row.",week:"Same day, same time, same place. If you miss once, never miss twice."},
+{id:"perfect",re:/(?<!\p{L})(?:perfect\p{L}*|good enough|impost[eo]r|compar(?:e|ing)|judg\p{L}*|perfett\p{L}*|perfezion\p{L}*|non abbastanza|confront\p{L}*|giudi\p{L}*|perfeccion\p{L}*|compararme|juzg\p{L}*|juicio)(?!\p{L})/iu,l:"wanting it perfect, or fearing judgement",c:"Your standards are protecting you from being seen. Something finished and imperfect will move you further.",go:"The last 20 percent of polishing that nobody notices.",first:"Show something unfinished to one person this week.",week:"Publish, send or share one imperfect thing every week."},
+{id:"sell",re:/(?<!\p{L})(?:pric(?:e|es|ing)|undercharg\p{L}*|sell\p{L}*|sales|clients?|customers?|visib\p{L}*|prezz\p{L}|vend\p{L}*|client[ei]|precios?|clientes?|ventas?)(?!\p{L})/iu,l:"clients, prices and being visible",c:"The work itself is probably fine. The missing piece is asking: more people need to hear a clear offer from you.",go:"Discounts and free work that you offer before anyone asks.",first:"Make one clear offer, with a price, to three people this week.",week:"Contact five people every week, on the same day."}];
+const WORDS={spirit:'spiritualit(?:y|à)|spiritual|espiritualidad',rel:'relationships?|relazion[ei]|relaci(?:ones|ón)',health:'health|salute|salud',fun:'fun|divertimento|diversión',create:'creativity|creatività|creatividad',money:'financ(?:es|e|ial)|finanz[ae]s?',work:'career(?: and purpose)?|purpose|lavoro e scopo|carriera|trabajo y propósito|carrera|propósito'};
+const CRISIS=/(?<!\p{L})(?:suicid\p{L}*|kill myself|end my life|want to die|hurt myself|self.?harm|uccidermi|togliermi la vita|voglio morire|farmi del male|matarme|quitarme la vida|quiero morir|hacerme daño)(?!\p{L})/iu;
+const tidy=t=>t.replace(/\s+/g,' ').replace(/^[\s,.:;–-]+/,'').replace(/^(?:and|e|y)\s+/i,'').replace(/[\s,.:;]*(?:\s(?:and|for|in|about|my|the|e|per|nelle?|la|le|il|y|para|en|las?|mis?))*[\s,.:;–-]*$/i,'').trim();
+/* Removes the opening formula, so "I am tired of giving discounts" is quoted as "giving discounts" */
+const LEAD=/^(?:(?:i(?:'m| am| feel)?|io) )?(?:really |so )?(?:(?:tired|sick) of|(?:i )?(?:need to|want to|have to|must) (?:become|be)|i need(?: this support)?|i want|at my best,? i|i settle for less when|non ne posso più(?: di| del| della)?|sono stanc[oa](?: di| del| della)?|(?:devo|voglio) (?:diventare|essere)|ho bisogno(?: di questo sostegno| di| del| della)?|mi serv(?:e|ono)|quando do il meglio di me|mi accontento quando|ya no aguanto(?: más)?|estoy (?:hart|cansad)[oa] de|(?:tengo que|quiero) (?:convertirme en|ser)|necesito(?: este apoyo)?|cuando doy lo mejor de mí|me conformo cuando)(?=[\s,.:;…]|$)[\s,.:;…]*/iu;
+const quote=(t,n=170)=>{t=tidy(t);const cut=tidy(t.replace(LEAD,''));if(cut.length>4)t=cut;const f=t.split(/(?<=[.!?])\s/)[0];if(f.length>24&&f.length<t.length)t=f;return cap(tidy(t),n).replace(/["“”]/g,"'").replace(/[.]+$/,'')};
+/* Splits one answer into what was said about each area ("Finances: ... Creativity: ...") */
+function split(txt){const out={},re=new RegExp('(?<!\\p{L})(?:'+AREAS.map(a=>`(?<${a.id}>${WORDS[a.id]})`).join('|')+')(?!\\p{L})','giu');let cur='',from=0;
+ const add=to=>{const t=tidy(txt.slice(from,to));if(t.length>3)out[cur]=(out[cur]?out[cur]+' ':'')+t};
+ for(const m of txt.matchAll(re)){const id=Object.keys(m.groups).find(k=>m.groups[k]);if(!S.core.includes(id)||id===cur)continue;add(m.index);cur=id;from=m.index+m[0].length}
+ add(txt.length);return out}
+function study(){const parts={},all=OPEN.map(q=>(S.ans[q.id]||'').trim());for(const q of OPEN)if(q.id!=='one')parts[q.id]=split((S.ans[q.id]||'').trim());
+ const hits=THEMES.map(t=>{const w=OPEN.filter(q=>['tired','amateur','support'].includes(q.id)&&t.re.test(S.ans[q.id]||''));return{t,n:w.length,w:w.map(q=>q.id)}}).filter(h=>h.n).sort((a,b)=>b.n-a.n);
+ const words=all.join(' ').split(/\s+/).filter(Boolean).length,vol={};for(const i of S.core)vol[i]=Object.values(parts).reduce((n,p)=>n+(p[i]||'').length,0);
+ return{parts,hits,words,vol,crisis:CRISIS.test(all.join(' '))}}
+/* The sentence in which a theme shows up */
+const where=(t,id)=>{const own=Object.values(split(S.ans[id]||'')),x=(own.length>1&&own.find(p=>t.re.test(p))||S.ans[id]||'').split(/(?<=[.!?\n;,])\s*/).find(p=>t.re.test(p))||'';return x.trim().length>5?quote(x,130):''};
+/* One theme per area: first from what was said about that area, then from the general answers, without repeating */
+function themes(st){const map={},used=new Set(),K=['tired','amateur','support'];
+ for(const i of S.core)for(const x of K){const t=st.parts[x]?.[i],h=t&&THEMES.find(h=>h.re.test(t));if(h){map[i]=h;used.add(h.id);break}}
+ for(const i of S.core)if(!map[i]&&!K.some(x=>(st.parts[x]?.[i]||'').length>11)){const h=st.hits.find(h=>!used.has(h.t.id));if(h){map[i]=h.t;used.add(h.t.id)}}
+ return map}
+function wordsPlan(i){const st=study(),k=S.core.indexOf(i),p=x=>st.parts[x]?.[i]||(k===0&&Object.keys(st.parts[x]||{}).join()===''?st.parts[x]?.['']:'')||'',mid=Math.min(S.target[i],Math.ceil((S.scores[i]+S.target[i])/2));
+ const th=themes(st)[i],src=th||A[i],T=x=>th?_(x):x;
+ const goal=p('who').length>8?_('Be the person you described: “{0}”. By the end of these three months, rate this area at least {1}, on the way to {2}.',quote(p('who')),mid,S.target[i]):_('By the end of these three months, rate this area at least {0}, on the way to {1}.',mid,S.target[i]);
+ const stop=p('tired').length>8?p('tired'):p('amateur').length>8?p('amateur'):'';
+ return{goal,go:stop?_('In your words: “{0}”.',quote(stop))+(th?' '+T(src.go):''):T(src.go),
+  first:p('support').length>8?_('Get the support you named: “{0}”. Contact one person this week.',quote(p('support')))+(th?' '+T(src.first):''):T(src.first),
+  week:p('pro').length>8&&!th?_('Repeat something from your best days: “{0}”. Same day, same time.',quote(p('pro'))):T(src.week)}}
+function analysis(){const v=AREAS.map(a=>S.scores[a.id]),hi=Math.max(...v),lo=Math.min(...v),avg=(v.reduce((x,y)=>x+y)/7).toFixed(1),top=AREAS.filter(a=>S.scores[a.id]===hi&&!S.core.includes(a.id)).map(a=>a.n),f=S.core[0],gap=S.core.reduce((s,i)=>s+S.target[i]-S.scores[i],0),st=study(),z=i=>{const t=(S.ans[i]||'').trim();return i==='support'||i==='one'||t.split(/\s+/).length>1?t:''},per=x=>S.core.filter(i=>st.parts[x]?.[i]),cite=(x,n=260)=>per(x).length>1?per(x).map(i=>`${A[i].n}: ${quote(st.parts[x][i],90)}`).join('; '):quote(z(x),n),lead=x=>quote(st.parts[x]?.[f]||(per(x).length?st.parts[x][per(x)[0]]:z(x)),130),o=[],H=(t,...p)=>{p=p.filter(Boolean);if(p.length)o.push('## '+_(t),...p)};
+ if(st.crisis)H('Please read this first',_("Some of what you wrote sounds very heavy, and it matters more than any plan. Please talk to someone you trust today. If you may be in danger, call your local emergency number now (112 in Europe)."));
+ if(st.words<25)o.push(_("You wrote very little, so this reading rests mostly on your scores. Go back and answer the questions for each area, and the plan will be built from your own words."));
+ const [h,h2]=st.hits;if(h){const w=h.w.map(id=>where(h.t,id)).filter((x,k,a)=>x&&a.indexOf(x)===k).slice(0,2);
+  H('The thread through your answers',(h.n>1?_('The same theme appears in {0} of your answers: {1}.',h.n,_(h.t.l)):_('One theme stands out in what you wrote: {0}.',_(h.t.l)))+(w.length?' '+_('You wrote: {0}.',w.map(x=>'“'+x+'”').join(_(' and '))):'')+' '+_(h.t.c),h2&&h2.n>1?_('A second theme sits beside it: {0}. {1}',_(h2.t.l),_(h2.t.c)):'')}
+ if(z('pro')&&z('amateur'))H('Today and your best self',_('At your best, you describe this: “{0}”.',cite('pro'))+' '+_('Today you admit this: “{0}”.',cite('amateur')),_('The distance between those two sentences is your real work for 2027. Choose one behaviour from the second and replace it with one from the first.'));
+ if(z('tired'))H('What to stop first',_('You are tired of this: “{0}”. Remove it before you add any new habit. The plan below starts from there.',cite('tired')));
+ H('Who helps you',z('support')?_('You asked for this support: “{0}”. If you named a person, contact them within 48 hours. If you did not, choose the name now, because support without a name rarely arrives.',cite('support')):_("You left the support question empty. People who plan alone often quit alone, so name one person before you close this page."));
+ const most=[...S.core].sort((a,b)=>st.vol[b]-st.vol[a])[0];
+ H('Your starting point',_('Your average today is {0} out of 10. ',LG==='en'?avg:avg.replace('.',','))+(hi-lo>=5?_("The distance between your strongest and weakest area is {0} points, so one part of your life is carrying the others. That works for a while and then it gets expensive.",hi-lo):hi-lo>=3?_("Your wheel is uneven by {0} points. A few focused changes will be felt everywhere.",hi-lo):lo>=7?_("Your wheel is balanced and high. Your risk this year is comfort, so choose goals that ask something of you."):_("Your wheel is fairly even. You may feel generally flat, with no single crisis pointing at what to change. Going deep on one area at a time will help.")),
+  top.length&&hi>=6?_(top.length>1?"{0} are your anchor at {1}. You already know how to build something that works there. Use the same discipline on your core 4.":"{0} is your anchor at {1}. You already know how to build something that works there. Use the same discipline on your core 4.",list(top),hi):'');
+ H('Where to begin',_("Start with {0}, which leads the first three months. You want to move it from {1} to {2}.",A[f].n,S.scores[f],S.target[f])+(most!==f&&st.vol[most]>st.vol[f]*1.5+40?' '+_('Your lowest score is in {0}, but you wrote most about {1}. That is where your energy already is, so consider moving it to the first quarter.',A[f].n,A[most].n):''),
+  gap===0?_("Your goals match your scores today. Raise at least one of them if you want this year to ask for change."):gap>=17?_("You are asking for {0} points of growth in one year. That is a lot to hold at once. If everything becomes urgent by March, protect the first area and let the others wait for their quarter.",gap):'',
+  lo<=2&&!st.crisis?_("A {0} deserves real care. If this area has been heavy for a while, speak to someone you trust or a qualified professional alongside this plan.",lo):'');
+ H('The conclusion',[z('tired')&&_('Stop: “{0}”.',lead('tired')),z('support')&&_('Ask for: “{0}”.',lead('support')),z('who')&&_('Become: “{0}”.',lead('who')),z('one')&&_('Do: “{0}”.',quote(z('one'),160))].filter(Boolean).join('\n'),
+  z('one')?(/\d/.test(z('one'))?_('Your action already has a number in it. Write it where you will see it every morning.'):_('Give that action a date and a number, so that on 31 December 2027 you can answer with a simple yes or no.')):_("You have not named the one thing that would make the year. Go back and decide it. Everything else gets easier to refuse."));
+ return o.join('\n')}
+const getPlan=i=>({...wordsPlan(i),...S.plan[i]});
 const gated=()=>site&&!S.lead;
 const PRIV={en:'../privacy-policy/',it:'../it/informativa-privacy/',es:'../es/politica-de-privacidad/'};
 const gate=()=>`<section class="end" id="gate"><h2>${_('Get your full PDF')}</h2><p class="soft">${_('Enter your details and press OK. Then you can save your PDF.')}</p>
@@ -662,11 +876,11 @@ function sendLead(f){const m=$('leadmsg'),v=n=>f.elements[n].value.trim(),bad=!v
 document.addEventListener('submit',e=>{if(e.target.id==='lead'){e.preventDefault();sendLead(e.target)}});
 function plan(){const one=(S.ans.one||'').trim(),mine=OPEN.filter(q=>q.id!=='one'&&(S.ans[q.id]||'').trim());
  $('panel').innerHTML=`<div class="row"><button data-back>${_('Back')}</button>${sample?`<button class="main" id="aib" data-ai>${S.read?_("Write it again with Claude"):_('Get Claude’s analysis')}</button>`:''}${gated()?`<button class="main" data-gate>${_('Get your full PDF')}</button>`:`<button data-pdf class="${sample?'':'main'}">${_('Save as PDF')}</button>`}</div><p class="small" id="msg" role="status">${sample&&!S.read?_("The reading below comes from your scores. Claude can write a deeper one from your answers."):''}</p>`;
- $('plan').innerHTML=`<section class="one"><h2>${_('The one thing')}</h2><p>${one?esc(one):_("Still open. Decide it before January.")}</p></section>
- <section class="read"><h2>${_('What your wheel says')}</h2>${(S.read||analysis()).split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</section>
+ $('plan').innerHTML=`<section class="one"><h2>${_('The one thing')}</h2><p>${one?esc(one):_("Still open. Decide it this week.")}</p></section>
+ <section class="read"><h2>${_('Your analysis')}</h2>${(S.read||analysis()).split(/\n+/).filter(Boolean).map(p=>/^#+ /.test(p)?`<h3>${esc(p.replace(/^#+ /,''))}</h3>`:`<p>${esc(p)}</p>`).join('')}</section>
  <section style="margin-top:48px"><h2>${_("One area leads each quarter")}</h2><p class="soft" style="margin-top:8px">${_("Let go first, then add. Every line is yours to edit.")}</p>
  <div class="qs">${S.core.map((i,k)=>{const p=getPlan(i);return`<article class="q"><header><div><p class="small">${_(QTR[k])}</p><h3>${A[i].n}</h3></div><strong>${S.scores[i]} → ${S.target[i]}</strong></header>
- ${[['go',_('Let go of')],['first',_('First step')],['week',_('Every week')]].map(([f,l])=>`<label>${l}<textarea rows="1" id="p_${i}_${f}" data-plan="${i}" data-f="${f}">${esc(p[f])}</textarea></label>`).join('')}${k?`<div><button data-up="${k}">${_("Move earlier")}</button></div>`:''}</article>`}).join('')}</div></section>
+ ${[['goal',_('Goal')],['go',_('Let go of')],['first',_('First step')],['week',_('Every week')]].map(([f,l])=>`<label>${l}<textarea rows="1" id="p_${i}_${f}" data-plan="${i}" data-f="${f}">${esc(p[f])}</textarea></label>`).join('')}${k?`<div><button data-up="${k}">${_("Move earlier")}</button></div>`:''}</article>`}).join('')}</div></section>
  ${mine.length?`<section><h2>${_("In your own words")}</h2><div class="mine">${mine.map(q=>`<div><h3>${q.t}</h3><p class="soft" style="margin-top:8px">${esc(S.ans[q.id])}</p></div>`).join('')}</div></section>`:''}
  ${gated()?gate():`<section class="end" id="end"><h2>${site?_('Your PDF is ready'):_('Keep it where you will see it')}</h2><p class="soft">${_('Come back on the first day of each quarter, rate your wheel again and see what moved.')}</p>
  <div class="row"><button class="main" data-pdf>${_('Save as PDF')}</button><button data-copy>${_('Copy as text')}</button><button data-reset>${_('Start again')}</button></div><p class="small" id="msg2" role="status"></p>
@@ -675,10 +889,10 @@ function plan(){const one=(S.ans.one||'').trim(),mine=OPEN.filter(q=>q.id!=='one
 const fit=e=>{e.style.height='auto';e.style.height=e.scrollHeight+2+'px'};
 const answers=()=>QS().map(q=>`${q.t}\n${(S.ans[q.id]||'').trim()||_("(left empty)")}`).join('\n\n');
 async function ai(b){b.disabled=true;$('msg').textContent=_("Claude is reading everything you wrote. This can take a minute.");
- try{const v=await sample.json(`${VOICE}\n\n${facts()}\n<answers>\n${answers()}\n</answers>\n\nWrite their analysis and plan. Return only JSON: {"reading": string, "plan": {${S.core.map(i=>`"${i}":{"go":string,"first":string,"week":string}`).join(',')}}}.\nreading: 4 to 6 short paragraphs separated by blank lines, addressed as "you". Cover the pattern connecting the four areas, a contradiction or blind spot between their answers, what to stop first, whether the goals are realistic, and why the first area should lead. Quote their own words briefly.\ngo: one thing to let go of. first: one concrete step doable within a week. week: one weekly rhythm. Each under 25 words, built from their answers.`,{cache:false});
-  if(typeof v?.reading!=='string')throw 0;S.read=v.reading;for(const i of S.core){const p=v.plan?.[i];if(p&&['go','first','week'].every(f=>typeof p[f]==='string'))S.plan[i]={go:p.go,first:p.first,week:p.week}}save();if(S.step===3){plan();$('msg').textContent=_("Done. Your analysis and plan are updated below.")}}
+ try{const v=await sample.json(`${VOICE}\n\n${facts()}\n<answers>\n${answers()}\n</answers>\n\nWrite their final analysis and action plan. Everything must come from what they actually wrote. Read between the lines: compare the answers with each other and with the scores, and say what they may not have noticed. When you infer something, say it as a possibility.\nReturn only JSON: {"reading": string, "plan": {${S.core.map(i=>`"${i}":{"goal":string,"go":string,"first":string,"week":string}`).join(',')}}}.\nreading: 350 to 500 words addressed as "you", in short paragraphs, each on its own line. Put a heading line starting with "## " before each of these parts, translated into the output language: The pattern (the one thread that links the areas, with two short quotes as evidence), The contradiction (where two answers, or an answer and a score, pull against each other), What it costs you (what happens by December if nothing changes), What to stop first, Where to begin (which area should lead and why, even if it is not the first in the list, and whether the goals are realistic), The conclusion (three firm sentences they can act on tomorrow).\nplan: goal is one measurable result for that area's three months, with a number or a date, built from their words. go is one specific thing they mentioned to let go of. first is one concrete step doable within seven days, naming the person or thing they mentioned. week is one weekly rhythm. Each under 30 words. If they wrote nothing about an area, draw on the general pattern and never invent facts about their life.`,{cache:false,modelTier:'complex'});
+  if(typeof v?.reading!=='string')throw 0;S.read=v.reading;S.stale=false;for(const i of S.core){const p=v.plan?.[i];if(p&&['goal','go','first','week'].every(f=>typeof p[f]==='string'))S.plan[i]={goal:p.goal,go:p.go,first:p.first,week:p.week}}save();if(S.step===3){plan();$('msg').textContent=_("Done. Your analysis and plan are updated below.")}}
  catch(x){if(S.step===3){$('msg').textContent=x?.code==='rate_limited'?_("Claude is busy. Try again in a minute."):_("Claude could not finish this time. Your plan below still works.");b.disabled=false}}}
-const asText=()=>`${_('My core 4 for 2027').toUpperCase()}\n\n${_('The one thing')}: ${(S.ans.one||'').trim()||_('still open')}\n\n${_('Scores')}: ${AREAS.map(a=>a.n+' '+S.scores[a.id]).join(', ')}\n\n${S.read||analysis()}\n\n${S.core.map((i,k)=>{const p=getPlan(i);return`${_(QTR[k])}: ${A[i].n}, ${S.scores[i]} ${_('to')} ${S.target[i]}\n${_('Let go of')}: ${p.go}\n${_('First step')}: ${p.first}\n${_('Every week')}: ${p.week}`}).join('\n\n')}\n\n${_('My answers').toUpperCase()}\n\n${answers()}`;
+const asText=()=>`${_('My core 4 for 2027').toUpperCase()}\n\n${_('The one thing')}: ${(S.ans.one||'').trim()||_('still open')}\n\n${_('Scores')}: ${AREAS.map(a=>a.n+' '+S.scores[a.id]).join(', ')}\n\n${(S.read||analysis()).replace(/^#+ (.*)$/gm,(m,t)=>'\n'+t.toUpperCase())}\n\n${S.core.map((i,k)=>{const p=getPlan(i);return`${_(QTR[k])}: ${A[i].n}, ${S.scores[i]} ${_('to')} ${S.target[i]}\n${_('Goal')}: ${p.goal}\n${_('Let go of')}: ${p.go}\n${_('First step')}: ${p.first}\n${_('Every week')}: ${p.week}`}).join('\n\n')}\n\n${_('My answers').toUpperCase()}\n\n${answers()}`;
 const note=t=>{for(const i of['msg','msg2'])if($(i))$(i).textContent=t};
 const lib=()=>window.jspdf?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='../assets/journaling/jspdf.umd.min.js';s.onload=r;s.onerror=j;document.head.append(s)});
 async function pdf(){note(_("Preparing your PDF"));try{await lib();const d=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),T=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[–—]/g,'-').replace(/→/g,'to').replace(/[^\n\x20-\x7e\xa0-\xff]/g,'');let y=56;
@@ -687,8 +901,8 @@ async function pdf(){note(_("Preparing your PDF"));try{await lib();const d=new w
   const cx=297,cy=y+135,q0=16,q1=112;AREAS.forEach((a,i)=>{const s=S.scores[a.id],poly=(r,m,c)=>{const p=[];for(let k=0;k<=16;k++){const g=mid(i)-W/2+.012+(W-.024)*k/16;p.push([cx+r*Math.cos(g),cy+r*Math.sin(g)])}for(let k=16;k>=0;k--){const g=mid(i)-W/2+.012+(W-.024)*k/16;p.push([cx+q0*Math.cos(g),cy+q0*Math.sin(g)])}m==='F'?d.setFillColor(...c):d.setDrawColor(...c);d.lines(p.slice(1).map((v,k)=>[v[0]-p[k][0],v[1]-p[k][1]]),p[0][0],p[0][1],[1,1],m,true)};
    poly(q1,'F',[237,242,241]);poly(q0+(q1-q0)*s/10,'F',S.core.includes(a.id)?[220,165,76]:[114,154,148]);
    d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(25,40,38);const c=Math.cos(mid(i));d.text(`${a.n} ${s}`,cx+(q1+12)*c,cy+(q1+12)*Math.sin(mid(i))+3,{align:Math.abs(c)<.2?'center':c>0?'left':'right'})});y=cy+155;
-  w(_("What your wheel says"),{s:17,b:1});(S.read||analysis()).split(/\n+/).filter(Boolean).forEach(p=>w(p));y+=8;
-  S.core.forEach((i,k)=>{const p=getPlan(i);if(y>660){d.addPage();y=56}w(`${_(QTR[k])}: ${A[i].n}, ${S.scores[i]} ${_('to')} ${S.target[i]}`,{s:15,b:1,c:[70,110,104]});w(_('Let go of')+': '+p.go,{g:2});w(_('First step')+': '+p.first,{g:2});w(_('Every week')+': '+p.week,{g:12})});
+  w(_("Your analysis"),{s:17,b:1});(S.read||analysis()).split(/\n+/).filter(Boolean).forEach(p=>/^#+ /.test(p)?w(p.replace(/^#+ /,''),{b:1,s:12.5,c:[70,110,104],g:2}):w(p));y+=8;
+  S.core.forEach((i,k)=>{const p=getPlan(i);if(y>660){d.addPage();y=56}w(`${_(QTR[k])}: ${A[i].n}, ${S.scores[i]} ${_('to')} ${S.target[i]}`,{s:15,b:1,c:[70,110,104]});w(_('Goal')+': '+p.goal,{g:2});w(_('Let go of')+': '+p.go,{g:2});w(_('First step')+': '+p.first,{g:2});w(_('Every week')+': '+p.week,{g:12})});
   y+=6;w(_("My answers"),{s:17,b:1});QS().forEach(q=>{if(!(S.ans[q.id]||'').trim())return;if(y>740){d.addPage();y=56}w(q.t,{b:1,g:2});w(S.ans[q.id],{g:10})});
   if(down)await down.save({filename:'core-4-2027.pdf',data:d.output('blob')});else if(site)d.save('core-4-2027.pdf');else throw 0;note(_("Your PDF is ready."))}
  catch{note(_("The PDF could not be saved here. Use Copy as text instead."))}}
@@ -704,7 +918,7 @@ const HEAD=()=>[[_('Step {0} of 4',1),_("How is your life today?"),_("Choose an 
  [_('Step {0} of 4',4),_("Your plan for 2027"),_("Read it slowly. Change any line you like, then save it.")]][S.step];
 function forward(){tell('');if(S.pg===1){S.pg=2;save();draw();top();return}if(S.step===0){const m=missing();if(m.length){S.cur=m[0].id;wheel();rate();tell(m.length===7?_("Please rate all seven areas first. Start here: choose a number from 1 to 10."):_('Almost there. Please also rate: {0}.',list(m.map(a=>a.n))));document.querySelector('.now').scrollIntoView({block:'center'});return}go(1)}
  else if(S.step===1){if(S.core.length<4){tell(_('Please choose {0} more, so that you have four areas.',4-S.core.length));return}S.qi=0;go(2)}
- else if(S.step===2){stopMic?.();if(S.qi<QS().length-1){S.qi++;save();draw();top()}else go(3)}else pdf()}
+ else if(S.step===2){stopMic?.();if(S.qi<QS().length-1){S.qi++;save();draw();top()}else{go(3);if(sample&&$('aib')&&(!S.read||S.stale)&&OPEN.some(q=>(S.ans[q.id]||'').trim()))ai($('aib'))}}else pdf()}
 function back(){tell('');stopMic?.();clearTimeout(adv);if(S.pg===1){S.pg=0;save();draw();top()}else if(S.step===0){S.pg=1;save();draw();top()}else if(S.step===2&&S.qi>0){S.qi--;save();draw();top()}else go(S.step-1)}
 const top=()=>{scrollTo(0,0);$('title')?.focus({preventScroll:true})};
 function draw(){if(LG!==S.lang)setLang(S.lang);const pg=S.pg,on=pg===2;document.body.className=pg?'':'cover';$('intro').hidden=pg!==0;$('steps').hidden=pg!==1;$('head').hidden=$('two').hidden=!on;$('nav').hidden=pg===0;
@@ -723,7 +937,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(d.up){const k=+d.up;[S.core[k-1],S.core[k]]=[S.core[k],S.core[k-1]];const y=scrollY;save();draw();scrollTo(0,y)}
  else if('copy'in d)navigator.clipboard.writeText(asText()).then(()=>note(_("Copied.")),()=>note(_("Copying was blocked by your browser.")));
  else if('reset'in d){if(!d.sure){d.sure=1;b.textContent=_("Tap again to erase everything");setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent=_("Start again")}},4000)}else{{const l=S.lang;S=blank();S.lang=l;S.pg=1}save();draw();scrollTo(0,0)}}});
-document.addEventListener('input',e=>{const d=e.target.dataset;if(d.goal){const i=d.goal,v=Math.max(S.scores[i],+e.target.value);e.target.value=v;S.target[i]=v;$('o_'+i).textContent=_('Goal {0}',v);$('s_'+i).style.setProperty('--b',pos(v));save();return}if(d.ans){S.ans[d.ans]=e.target.value;save()}else if(d.plan){S.plan[d.plan]={...getPlan(d.plan),[d.f]:e.target.value};fit(e.target);save()}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.goal){const i=d.goal,v=Math.max(S.scores[i],+e.target.value);e.target.value=v;S.target[i]=v;$('o_'+i).textContent=_('Goal {0}',v);$('s_'+i).style.setProperty('--b',pos(v));save();return}if(d.ans){S.ans[d.ans]=e.target.value;S.stale=true;save()}else if(d.plan){S.plan[d.plan]={...S.plan[d.plan],[d.f]:e.target.value};fit(e.target);save()}});
 let ww=innerWidth;addEventListener('resize',()=>{if(ww!==innerWidth){ww=innerWidth;document.querySelectorAll('[data-plan]').forEach(fit)}});
 /* ---------- start ---------- */
 const redraw=()=>{const f=document.activeElement?.id,e=f&&$(f),c=e?.selectionStart;draw();if(f&&$(f)){$(f).focus({preventScroll:true});try{$(f).setSelectionRange(c,c)}catch{}}};
