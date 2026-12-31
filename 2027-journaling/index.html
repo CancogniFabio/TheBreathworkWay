@@ -114,7 +114,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 .guide{background:var(--panel);padding:16px 20px}.guide ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}.guide li{color:var(--soft)}.guide b{color:#f3c878;font-weight:500}
 #lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#lead label{display:grid;gap:6px;font-size:16px}#lead .wide{grid-column:1/-1}
 #lead input:not([type=checkbox]){width:100%;min-height:52px;padding:10px 14px;font:18px Archivo,Arial,sans-serif;color:var(--ink);background:#0b1716;border:1px solid var(--green);border-radius:0}
-#lead .ck{grid-template-columns:26px minmax(0,1fr);align-items:start;gap:12px;color:var(--soft);cursor:pointer}.ck input{width:24px;height:24px;margin:0;accent-color:var(--gold)}#lead .hp{position:absolute;left:-9999px;width:1px!important}#lead button{justify-self:start;min-width:130px}
+#lead .ck{grid-template-columns:26px minmax(0,1fr);align-items:start;gap:12px;color:var(--soft);cursor:pointer}.ck input{width:24px;height:24px;margin:0;accent-color:var(--gold)}#lead button{justify-self:start;min-width:130px}
 #leadmsg{color:#f3c878;font-weight:500}#leadmsg:empty{display:none}.end .small a{color:inherit}
 .end{background:var(--panel);padding:clamp(20px,3vw,34px);display:grid;gap:16px}
 @media(max-width:480px){#lead{grid-template-columns:minmax(0,1fr)}}
@@ -159,6 +159,7 @@ const QTR=['January to March','April to June','July to September','October to De
 
 /* Translations: English text on the left, Italian and Spanish on the right */
 const TR={it:{
+"Your PDF is ready":"Il tuo PDF è pronto",
 "Write or speak your answer for each of your 4 areas:":"Rispondi o parla per ognuna delle tue 4 aree:",
 "I need to become someone who…":"devo diventare una persona che…",
 "I need this support…":"ho bisogno di questo sostegno…",
@@ -339,6 +340,7 @@ const TR={it:{
 "Four steps to your year":"Quattro passi per il tuo anno",
 "Language":"Lingua"},
 es:{
+"Your PDF is ready":"Tu PDF está listo",
 "Write or speak your answer for each of your 4 areas:":"Responde o habla para cada una de tus 4 áreas:",
 "I need to become someone who…":"tengo que convertirme en alguien que…",
 "I need this support…":"necesito este apoyo…",
@@ -643,17 +645,20 @@ const PRIV={en:'../privacy-policy/',it:'../it/informativa-privacy/',es:'../es/po
 const gate=()=>`<section class="end" id="gate"><h2>${_('Get your full PDF')}</h2><p class="soft">${_('Enter your details and press OK. Then you can save your PDF.')}</p>
  <form id="lead" novalidate><label>${_('First name')}<input id="l_fn" name="FIRSTNAME" autocomplete="given-name" required maxlength="100"></label><label>${_('Last name')}<input id="l_ln" name="LASTNAME" autocomplete="family-name" required maxlength="100"></label><label class="wide">Email<input id="l_em" name="EMAIL" type="email" inputmode="email" autocomplete="email" required maxlength="200"></label>
  <label class="wide ck"><input type="checkbox" id="l_ok" name="OPT_IN" value="1"><span>${_('I would also like to receive emails from The Breathwork Way. I can unsubscribe at any time.')}</span></label>
- <input name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><button class="main" id="l_go">OK</button></form><p id="leadmsg" role="status"></p>
+ <button class="main" id="l_go">OK</button></form><p id="leadmsg" role="status"></p>
  <p class="small">${_('Only your name, email and chosen language are sent. Your answers and scores stay with you.')} <a href="${PRIV[LG]}" target="_blank" rel="noopener">${_('Privacy policy')}</a></p></section>`;
-let tries=0;
-async function sendLead(f){const m=$('leadmsg'),v=n=>f.elements[n].value.trim();if(v('_gotcha'))return;
- if(!v('FIRSTNAME')||!v('LASTNAME')||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('EMAIL'))){m.textContent=_('Please fill in first name, last name and a valid email.');[...f.elements].find(e=>e.required&&!e.checkValidity()||e.required&&!e.value.trim())?.focus();return}
- $('l_go').disabled=true;m.textContent=_('One moment');const d=new FormData(),ok=f.elements.OPT_IN.checked;
- for(const n of['FIRSTNAME','LASTNAME','EMAIL'])d.append(n,v(n));
- try{if(BREVO){if(ok)d.append('OPT_IN','1');d.append('email_address_check','');d.append('locale',LG);await fetch(BREVO,{method:'POST',body:d,mode:'no-cors'})}
-  else{d.append('email',v('EMAIL'));d.append('newsletter',ok?'yes':'no');d.append('language',LANGS[LG][0]);d.append('_subject','Journaling 2027: new PDF request');const x=await fetch(FORMSPREE,{method:'POST',body:d,headers:{Accept:'application/json'}});if(!x.ok)throw 0}}
- catch{if(++tries<2){$('l_go').disabled=false;m.textContent=_('Something went wrong. Check your connection and press OK again.');return}}
- S.lead=true;save();plan();note(_('Thank you, your PDF is ready to save.'));$('end').scrollIntoView({block:'center'});$('end').querySelector('[data-pdf]').focus({preventScroll:true})}
+const PEND='core4-lead';
+/* Sends the details in the background, up to 3 times. If it still fails, they are kept and sent at the next visit. */
+async function deliver(){let L=null;try{L=JSON.parse(localStorage.getItem(PEND))}catch{}L=L||deliver.now;if(!L)return;
+ for(let k=0;k<3;k++){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000),d=new FormData();for(const n of['FIRSTNAME','LASTNAME','EMAIL'])d.append(n,L[n]);
+  try{if(BREVO){if(L.ok)d.append('OPT_IN','1');d.append('email_address_check','');d.append('locale',L.lang);await fetch(BREVO,{method:'POST',body:d,mode:'no-cors',signal:c.signal})}
+   else{d.append('email',L.EMAIL);d.append('newsletter',L.ok?'yes':'no');d.append('language',LANGS[L.lang][0]);d.append('_subject','Journaling 2027: new PDF request');const x=await fetch(FORMSPREE,{method:'POST',body:d,headers:{Accept:'application/json'},signal:c.signal});if(!x.ok)throw 0}
+   clearTimeout(t);deliver.now=null;try{localStorage.removeItem(PEND)}catch{}return}
+  catch{clearTimeout(t);await new Promise(r=>setTimeout(r,2000*(k+1)))}}}
+function sendLead(f){const m=$('leadmsg'),v=n=>f.elements[n].value.trim(),bad=!v('FIRSTNAME')?'l_fn':!v('LASTNAME')?'l_ln':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('EMAIL'))?'l_em':'';
+ if(bad){m.textContent=_('Please fill in first name, last name and a valid email.');$(bad).focus();return}
+ const L=deliver.now={FIRSTNAME:v('FIRSTNAME'),LASTNAME:v('LASTNAME'),EMAIL:v('EMAIL'),ok:f.elements.OPT_IN.checked,lang:LG};try{localStorage.setItem(PEND,JSON.stringify(L))}catch{}
+ deliver();S.lead=true;save();plan();$('end').scrollIntoView({block:'center'});$('end').querySelector('[data-pdf]').focus({preventScroll:true})}
 document.addEventListener('submit',e=>{if(e.target.id==='lead'){e.preventDefault();sendLead(e.target)}});
 function plan(){const one=(S.ans.one||'').trim(),mine=OPEN.filter(q=>q.id!=='one'&&(S.ans[q.id]||'').trim());
  $('panel').innerHTML=`<div class="row"><button data-back>${_('Back')}</button>${sample?`<button class="main" id="aib" data-ai>${S.read?_("Write it again with Claude"):_('Get Claude’s analysis')}</button>`:''}${gated()?`<button class="main" data-gate>${_('Get your full PDF')}</button>`:`<button data-pdf class="${sample?'':'main'}">${_('Save as PDF')}</button>`}</div><p class="small" id="msg" role="status">${sample&&!S.read?_("The reading below comes from your scores. Claude can write a deeper one from your answers."):''}</p>`;
@@ -663,10 +668,10 @@ function plan(){const one=(S.ans.one||'').trim(),mine=OPEN.filter(q=>q.id!=='one
  <div class="qs">${S.core.map((i,k)=>{const p=getPlan(i);return`<article class="q"><header><div><p class="small">${_(QTR[k])}</p><h3>${A[i].n}</h3></div><strong>${S.scores[i]} → ${S.target[i]}</strong></header>
  ${[['go',_('Let go of')],['first',_('First step')],['week',_('Every week')]].map(([f,l])=>`<label>${l}<textarea rows="1" id="p_${i}_${f}" data-plan="${i}" data-f="${f}">${esc(p[f])}</textarea></label>`).join('')}${k?`<div><button data-up="${k}">${_("Move earlier")}</button></div>`:''}</article>`}).join('')}</div></section>
  ${mine.length?`<section><h2>${_("In your own words")}</h2><div class="mine">${mine.map(q=>`<div><h3>${q.t}</h3><p class="soft" style="margin-top:8px">${esc(S.ans[q.id])}</p></div>`).join('')}</div></section>`:''}
- ${gated()?gate():`<section class="end" id="end"><h2>${_('Keep it where you will see it')}</h2><p class="soft">${_('Come back on the first day of each quarter, rate your wheel again and see what moved.')}</p>
+ ${gated()?gate():`<section class="end" id="end"><h2>${site?_('Your PDF is ready'):_('Keep it where you will see it')}</h2><p class="soft">${_('Come back on the first day of each quarter, rate your wheel again and see what moved.')}</p>
  <div class="row"><button class="main" data-pdf>${_('Save as PDF')}</button><button data-copy>${_('Copy as text')}</button><button data-reset>${_('Start again')}</button></div><p class="small" id="msg2" role="status"></p>
  ${site?`<p>${_('Want help with the first quarter?')} <a href="${CALL}" target="_blank" rel="noopener" style="color:var(--gold)">${_('Book a free 20 minute call')}</a>. ${_('Bring your PDF with you.')}</p>`:''}</section>`}`;
- document.querySelectorAll('[data-plan]').forEach(fit);ready()}
+ document.querySelectorAll('[data-plan]').forEach(fit);ready();if(site)lib().catch(()=>{})}
 const fit=e=>{e.style.height='auto';e.style.height=e.scrollHeight+2+'px'};
 const answers=()=>QS().map(q=>`${q.t}\n${(S.ans[q.id]||'').trim()||_("(left empty)")}`).join('\n\n');
 async function ai(b){b.disabled=true;$('msg').textContent=_("Claude is reading everything you wrote. This can take a minute.");
@@ -722,7 +727,7 @@ document.addEventListener('input',e=>{const d=e.target.dataset;if(d.goal){const 
 let ww=innerWidth;addEventListener('resize',()=>{if(ww!==innerWidth){ww=innerWidth;document.querySelectorAll('[data-plan]').forEach(fit)}});
 /* ---------- start ---------- */
 const redraw=()=>{const f=document.activeElement?.id,e=f&&$(f),c=e?.selectionStart;draw();if(f&&$(f)){$(f).focus({preventScroll:true});try{$(f).setSelectionRange(c,c)}catch{}}};
-function start(hot){let l=null;try{l=JSON.parse(localStorage.getItem(KEY))}catch{}S=clean(hot?.s||l);draw();connect()}
+function start(hot){if(site)deliver();let l=null;try{l=JSON.parse(localStorage.getItem(KEY))}catch{}S=clean(hot?.s||l);draw();connect()}
 async function connect(){if(site)return;const use=n=>claude.use(n).catch(()=>null);
  use('sample').then(s=>{sample=s;if(s&&S.pg===2&&S.step>1&&!stopMic)redraw()});
  use('downloads').then(d=>down=d);
